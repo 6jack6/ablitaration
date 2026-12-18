@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="648" viewBox="0 0 1120 648">
+  <rect width="1120" height="648" fill="white" />
+  <text x="18" y="32" fill="#132e46" font-family="Arial, sans-serif" font-size="24" text-anchor="start" font-weight="bold">Logistic Regression</text>
+  <text x="660" y="32" fill="#132e46" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" font-weight="bold">Падение test ROC-AUC</text>
+  <text x="1100" y="32" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="end" font-weight="bold">Среднее</text>
+  <text x="382.5" y="68" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="normal">−0,05</text>
+  <line x1="382.50" y1="80.00" x2="382.50" y2="565.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="460.0" y="68" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="normal">0,00</text>
+  <line x1="460.00" y1="80.00" x2="460.00" y2="565.00" stroke="#132e46" stroke-width="1.4" />
+  <text x="537.5" y="68" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="normal">0,05</text>
+  <line x1="537.50" y1="80.00" x2="537.50" y2="565.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="615.0" y="68" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="normal">0,10</text>
+  <line x1="615.00" y1="80.00" x2="615.00" y2="565.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="692.5" y="68" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="normal">0,15</text>
+  <line x1="692.50" y1="80.00" x2="692.50" y2="565.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="770.0" y="68" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="normal">0,20</text>
+  <line x1="770.00" y1="80.00" x2="770.00" y2="565.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="847.5" y="68" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="normal">0,25</text>
+  <line x1="847.50" y1="80.00" x2="847.50" y2="565.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="925.0" y="68" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="normal">0,30</text>
+  <line x1="925.00" y1="80.00" x2="925.00" y2="565.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="1002.5" y="68" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="normal">0,35</text>
+  <line x1="1002.50" y1="80.00" x2="1002.50" y2="565.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="18" y="99" fill="#006f69" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold">D1   ·   baseline 0,890</text>
+  <text x="32" y="139" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="normal">zero_frac</text>
+  <line x1="715.60" y1="132.00" x2="733.42" y2="132.00" stroke="#006f69" stroke-width="3" />
+  <line x1="715.60" y1="125.00" x2="715.60" y2="139.00" stroke="#006f69" stroke-width="2" />
+  <line x1="733.42" y1="125.00" x2="733.42" y2="139.00" stroke="#006f69" stroke-width="2" />
+  <circle cx="727.03" cy="132" r="8" fill="#006f69" stroke="white" stroke-width="1.5" />
+  <text x="1100" y="139" fill="#006f69" font-family="Arial, sans-serif" font-size="21" text-anchor="end" font-weight="bold">0,1723</text>
+  <text x="32" y="179" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="normal">neighbor_alignment</text>
+  <line x1="464.55" y1="172.00" x2="631.59" y2="172.00" stroke="#006f69" stroke-width="3" />
+  <line x1="464.55" y1="165.00" x2="464.55" y2="179.00" stroke="#006f69" stroke-width="2" />
+  <line x1="631.59" y1="165.00" x2="631.59" y2="179.00" stroke="#006f69" stroke-width="2" />
+  <circle cx="535.19" cy="172" r="8" fill="#006f69" stroke="white" stroke-width="1.5" />
+  <text x="1100" y="179" fill="#006f69" font-family="Arial, sans-serif" font-size="21" text-anchor="end" font-weight="bold">0,0485</text>
+  <text x="32" y="219" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="normal">stable_rank_norm</text>
+  <line x1="455.87" y1="212.00" x2="540.29" y2="212.00" stroke="#006f69" stroke-width="3" />
+  <line x1="455.87" y1="205.00" x2="455.87" y2="219.00" stroke="#006f69" stroke-width="2" />
+  <line x1="540.29" y1="205.00" x2="540.29" y2="219.00" stroke="#006f69" stroke-width="2" />
+  <circle cx="494.26" cy="212" r="8" fill="#006f69" stroke="white" stroke-width="1.5" />
+  <text x="1100" y="219" fill="#006f69" font-family="Arial, sans-serif" font-size="21" text-anchor="end" font-weight="bold">0,0221</text>
+  <text x="32" y="259" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="normal">spectral_entropy_norm</text>
+  <line x1="447.76" y1="252.00" x2="525.88" y2="252.00" stroke="#006f69" stroke-width="3" />
+  <line x1="447.76" y1="245.00" x2="447.76" y2="259.00" stroke="#006f69" stroke-width="2" />
+  <line x1="525.88" y1="245.00" x2="525.88" y2="259.00" stroke="#006f69" stroke-width="2" />
+  <circle cx="477.27" cy="252" r="8" fill="#006f69" stroke="white" stroke-width="1.5" />
+  <text x="1100" y="259" fill="#006f69" font-family="Arial, sans-serif" font-size="21" text-anchor="end" font-weight="bold">0,0111</text>
+  <text x="32" y="299" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="normal">rms_embed</text>
+  <line x1="460.00" y1="292.00" x2="513.01" y2="292.00" stroke="#006f69" stroke-width="3" />
+  <line x1="460.00" y1="285.00" x2="460.00" y2="299.00" stroke="#006f69" stroke-width="2" />
+  <line x1="513.01" y1="285.00" x2="513.01" y2="299.00" stroke="#006f69" stroke-width="2" />
+  <circle cx="470.60" cy="292" r="8" fill="#006f69" stroke="white" stroke-width="1.5" />
+  <text x="1100" y="299" fill="#006f69" font-family="Arial, sans-serif" font-size="21" text-anchor="end" font-weight="bold">0,0068</text>
+  <text x="32" y="339" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="normal">rms_down</text>
+  <line x1="447.24" y1="332.00" x2="465.94" y2="332.00" stroke="#006f69" stroke-width="3" />
+  <line x1="447.24" y1="325.00" x2="447.24" y2="339.00" stroke="#006f69" stroke-width="2" />
+  <line x1="465.94" y1="325.00" x2="465.94" y2="339.00" stroke="#006f69" stroke-width="2" />
+  <circle cx="458.64" cy="332" r="8" fill="#006f69" stroke="white" stroke-width="1.5" />
+  <text x="1100" y="339" fill="#006f69" font-family="Arial, sans-serif" font-size="21" text-anchor="end" font-weight="bold">−0,0009</text>
+  <text x="32" y="379" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="normal">rms_o</text>
+  <line x1="446.26" y1="372.00" x2="461.14" y2="372.00" stroke="#006f69" stroke-width="3" />
+  <line x1="446.26" y1="365.00" x2="446.26" y2="379.00" stroke="#006f69" stroke-width="2" />
+  <line x1="461.14" y1="365.00" x2="461.14" y2="379.00" stroke="#006f69" stroke-width="2" />
+  <circle cx="457.48" cy="372" r="8" fill="#006f69" stroke="white" stroke-width="1.5" />
+  <text x="1100" y="379" fill="#006f69" font-family="Arial, sans-serif" font-size="21" text-anchor="end" font-weight="bold">−0,0016</text>
+  <text x="32" y="419" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="normal">spectral_concentration</text>
+  <line x1="378.11" y1="412.00" x2="460.00" y2="412.00" stroke="#006f69" stroke-width="3" />
+  <line x1="378.11" y1="405.00" x2="378.11" y2="419.00" stroke="#006f69" stroke-width="2" />
+  <line x1="460.00" y1="405.00" x2="460.00" y2="419.00" stroke="#006f69" stroke-width="2" />
+  <circle cx="441.93" cy="412" r="8" fill="#006f69" stroke="white" stroke-width="1.5" />
+  <text x="1100" y="419" fill="#006f69" font-family="Arial, sans-serif" font-size="21" text-anchor="end" font-weight="bold">−0,0117</text>
+  <text x="18" y="472" fill="#b43b13" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold">D2   ·   baseline 1,000</text>
+  <text x="32" y="512" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="normal">norm</text>
+  <line x1="906.56" y1="505.00" x2="970.16" y2="505.00" stroke="#b43b13" stroke-width="3" />
+  <line x1="906.56" y1="498.00" x2="906.56" y2="512.00" stroke="#b43b13" stroke-width="2" />
+  <line x1="970.16" y1="498.00" x2="970.16" y2="512.00" stroke="#b43b13" stroke-width="2" />
+  <circle cx="947.95" cy="505" r="8" fill="#b43b13" stroke="white" stroke-width="1.5" />
+  <text x="1100" y="512" fill="#b43b13" font-family="Arial, sans-serif" font-size="21" text-anchor="end" font-weight="bold">0,3148</text>
+  <text x="32" y="552" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="normal">zhao</text>
+  <line x1="749.13" y1="545.00" x2="801.88" y2="545.00" stroke="#b43b13" stroke-width="3" />
+  <line x1="749.13" y1="538.00" x2="749.13" y2="552.00" stroke="#b43b13" stroke-width="2" />
+  <line x1="801.88" y1="538.00" x2="801.88" y2="552.00" stroke="#b43b13" stroke-width="2" />
+  <circle cx="783.10" cy="545" r="8" fill="#b43b13" stroke="white" stroke-width="1.5" />
+  <text x="1100" y="552" fill="#b43b13" font-family="Arial, sans-serif" font-size="21" text-anchor="end" font-weight="bold">0,2085</text>
+  <text x="560" y="600" fill="#132e46" font-family="Arial, sans-serif" font-size="21" text-anchor="middle" font-weight="normal">Точка — среднее по пяти семействам. Отрезок — от минимума до максимума.</text>
+  <text x="560" y="632" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="normal">В каждом LOFO fold я 500 раз перемешал один признак внутри test family. Seed 42.</text>
+</svg>

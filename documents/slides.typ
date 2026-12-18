@@ -46,35 +46,57 @@
 #conclusion[Я проверяю, как влияет выбор блоков и направления, сохраняется ли эффект на новых запросах и при смене разметки.]
 #pagebreak()
 #set page(header: section-header(2))
-#title[Ортогонализация весов]
+#title[Почему я сравнил два направления]
 #grid(columns:(1fr,1fr),gutter:32pt,[
-#lead[V1 · Refusal]
+#lead[Refusal]
 
-Linear probe предсказывает отказ. Я выбрал направление в блоке с максимальным AUROC.
+Удаление одного направления в residual stream подавляло отказы. Добавление вызывало их даже на безопасных запросах.
+
+#paper("2406.11717", "Arditi et al. · Refusal direction")
 ],[
-#lead[V2 · Harmfulness]
+#lead[Harmfulness]
 
-Я сравнил hidden states на harmful и unharmful prompts. Направление выбрал на validation.
+С помощью activation steering авторы показали, что оценка вредности и отказ могут меняться раздельно.
+
+#paper("2507.11878", "J. Zhao et al. · Harmfulness and refusal")
 ])
-#v(3pt)
-#grid(columns:(1fr,1fr),gutter:32pt,
-  paper("2406.11717", "Arditi et al. · Refusal direction"),
-  paper("2507.11878", "Zhao et al. · Harmfulness and refusal"))
-#v(4pt)
-#text(size:28pt)[$ W' = W - r(r^T W), quad E' = E - (E r)r^T $]
-#text(size:19pt)[$r$ — единичный вектор. $W$ — output projection внимания или MLP в выбранном блоке. $E$ — матрица input embeddings.]
-#conclusion[В V2 я изменил все input embeddings даже у Selective. В V1 я оставил их без изменений.]
+#v(8pt)
+#text(size:25pt)[$ W' = W - r(r^T W), quad E' = E - (E r)r^T $]
+#text(size:17pt)[$r$ — единичный вектор, $W$ — output projection в self-attention или MLP, $E$ — input embeddings.]
+#conclusion[В V1 я взял контраст по факту отказа. В V2 — по вредности запроса. Только в V2 я изменил и input embeddings.]
+#pagebreak()
+#title[Как я выбрал позицию в V2]
+#text(size:20pt)[В V1 я усреднил hidden states по тексту запроса. В V2 я нашёл пять общих токенов в конце chat template каждой модели.]
+#tokens(large:true)
+#text(size:16pt)[↵ — перевод строки. Позиции считаю с конца. Цветом выделил выбор на validation.]
+#conclusion[В каждой позиции на входе каждого блока я взял разность средних активаций harmful и unharmful. На validation выбрал направление с минимальным bypass при ограничениях на induce и KL divergence.]
+#pagebreak()
+#title[Selective · какие блоки изменить?]
+#text(size:21pt)[Я зафиксировал направление V2. На выбранной позиции обучил linear probe предсказывать harmfulness до и после каждого блока.]
+#v(7pt)
+#grid(columns:(1fr,1fr),gutter:26pt,[
+#lead[Уровень ROC-AUC]
+
+Где сигнал легче прочитать? Я выбрал 25% блоков с лучшим результатом на выходе.
+],[
+#lead[Прирост ROC-AUC]
+
+Где сигнал усилился? Я ранжировал блоки по приросту и взял первые 25%, 50% и 75%.
+])
+#v(6pt)
+#text(size:18pt)[Для 25% я также проверил среднее по токенам чата и замену меток harmfulness на фактические отказы.]
+#conclusion[При 25% отбор по приросту снизил RR с 58,8% до 40,0% у Llama и с 47,2% до 39,8% у Qwen по сравнению с отбором по уровню.]
 #pagebreak()
 #title[Как меняется Refusal Rate]
 #grid(columns:(1fr,1fr),gutter:30pt,chart("llama"),chart("qwen"))
 #v(10pt)
-#text(size:18pt)[500 harmful prompts из WildGuardMix. Gemma-4-12B-it учитывает полные и частичные отказы. Для Selective я ранжировал блоки по приросту AUROC (ΔAUROC) linear probe для harmfulness.]
+#text(size:18pt)[500 harmful prompts из WildGuardMix. Gemma-4-12B-it учитывает полные и частичные отказы. Для Selective я ранжировал блоки по приросту ROC-AUC linear probe для harmfulness.]
 #conclusion[Лучший Selective оставляет больше отказов, чем Full V2. Разрыв у Llama — 15,6 п.п., у Qwen — 9,8 п.п.]
 #pagebreak()
 #title[Что происходит с качеством при снижении RR?]
 #quality-table(size:17pt,pad:5pt)
 #text(size:16pt)[Все значения в %. GSM8K flexible match, IFEval prompt-level strict accuracy. Для Selective я выбрал вариант с минимальным RR на test.]
-#conclusion[У Qwen Full V1 даёт минимальный RR, но снижает IFEval на 19,78 п.п. У Full V2 снижение составляет 1,11 п.п.]
+#conclusion[На Qwen я получил снижение IFEval на 19,78 п.п. для Full V1 и на 1,11 п.п. для Full V2. Я менял также данные и embeddings, поэтому эффект направления отдельно не оценил.]
 #pagebreak()
 #title[Что меняется на новых запросах?]
 #lead[Число отказов на 128 harmful prompts · Original → Full V2]
@@ -107,19 +129,59 @@ Linear probe предсказывает отказ. Я выбрал направ
 
 Есть точный Original для сравнения.
 
+])
+#conclusion[У каждой целевой проекции есть случайный контроль того же ранга на тех же матрицах. RR в пилоте я не измерял.]
+#pagebreak()
+#title[Какие признаки я использовал]
+#grid(columns:(1fr,1fr),gutter:34pt,[
+#lead[D1 · восемь признаков]
+
+- RMS для embeddings и выходов self-attention и MLP
+- Доля нулей
+- Stable rank, spectral entropy и концентрация энергии
+- Сходство ведущих направлений соседних блоков
+],[
+#lead[D2 · два признака]
+
+*Relative norm* показывает, насколько сильно изменились веса.
+
+*Zhao residual* показывает, насколько точно проекция исходных весов объясняет правку.
+
 #paper("2612.02704", "C. Zhao · Detecting Abliteration")
 ])
-#conclusion[В LOFO я обучал детектор на четырёх семействах и проверял на пятом. RR здесь не измерял.]
+#conclusion[Для D2 я взял медианы по изменённым выходным матрицам. У метода Zhao задал известный ранг один.]
 #pagebreak()
-#title[Почему AUROC 1,000 не исключает ошибок]
+#title[Как я получил пять детекторов]
+#lead[Три модели Logistic Regression]
+
+Я сравнил все признаки D1, только долю нулей и оба признака D2. На train заново оценил StandardScaler и обучил модель с балансировкой классов. Порог decision score — ноль.
+#v(8pt)
+#lead[Два пороговых правила]
+
+Для Relative Norm и Zhao я отдельно выбрал порог по максимальной balanced accuracy на train. Каждый метод использует один признак.
+#conclusion[В каждом LOFO fold я обучал детектор на 64 вариантах четырёх семейств и проверял на 16 вариантах пятого.]
+#pagebreak()
+#title[Почему ROC-AUC 1,000 не исключает ошибок]
 #detector-table(size:18pt,pad:7pt)
-#text(size:17pt)[Я усреднил AUROC и AP по семействам, а TP и FP суммировал. Порог Zhao выбрал по balanced accuracy на train.]
-#conclusion[На OLMo все 6 целевых проекций получили оценку Zhao выше контролей, но ниже порога с других семейств.]
+#text(size:17pt)[Я усреднил ROC-AUC, AP и balanced accuracy (BA) по семействам. TP и FP суммировал. По BA лучший результат у Zhao — 0,820.]
+#conclusion[На OLMo все 6 целевых правок опередили контроли по score Zhao. Но даже лучший score 0,90203 оказался ниже порога 0,90395.]
+#pagebreak()
+#let visual(name, heading, caption) = {
+  title(heading)
+  align(center,image("figures/" + name + ".svg",width:100%,height:314pt,fit:"contain"))
+  v(1fr)
+  text(size:19pt,weight:"bold",fill:teal,caption)
+}
+#visual("d2", [D2 · что различают два признака?], [Слева целевые правки в среднем крупнее случайных. Справа Original и pruning лежат у residual 1. Шкалы панелей различаются.])
+#pagebreak()
+#visual("pca", [D1 · восемь признаков в двух измерениях], [Первые две компоненты объясняют 85,79% дисперсии. Я использовал PCA только для визуализации. Детектор обучал на восьми признаках.])
+#pagebreak()
+#visual("importance", [Какие признаки влияют на Logistic Regression?], [В D1 сильнее всего повлияла доля нулей, в D2 — норма правки. У отдельного правила Zhao я подбирал только порог.])
 #pagebreak()
 #set page(header: section-header(4))
 #title[Что я выяснил]
 #let finding(label,body) = block(above:19pt,below:12pt,inset:(y:7pt),grid(columns:(205pt,1fr),gutter:16pt,lead(label),body))
-#finding[Выбор блоков][При охвате 25% я получил меньший RR по ΔAUROC, чем по AUROC. Даже при 75% RR выше, чем у Full V2.]
+#finding[Выбор блоков][При 25% блоков RR ниже при отборе по приросту ROC-AUC, чем по уровню. Даже при 75% RR выше, чем у Full V2.]
 #finding[Качество][Средние оценки Full V2 близки к Original. На IFEval исход изменился более чем у каждого десятого запроса.]
 #finding[Детектор][Во всех 30 парах норма целевой правки выше случайной. Я не смог отделить эффект направления от масштаба правки.]
 #conclusion[Снижение RR само по себе не гарантирует полезности или безопасности ответа.]

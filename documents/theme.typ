@@ -43,13 +43,14 @@
 }
 
 #let detector-table(size: 10pt, pad: 6pt) = {
-  let cells = ("Метод","AUROC","AP","TP / 30","FP / 50")
+  let cells = ("Метод","ROC-AUC","AP","BA","TP / 30","FP / 50")
   for (key,label) in (("d1_lr","D1 · Logistic Regression"),("d1_zero_frac_lr","D1 · Zero Fraction"),("d2_lr","D2 · Logistic Regression"),("d2_zhao","D2 · Zhao"),("d2_norm","D2 · Relative Norm")) {
     let row = pilot.macro_lofo.overall.at(key)
     let counts = row.confusion_tn_fp_fn_tp
-    cells += (label,fixed(row.auroc,3),fixed(row.ap,3),str(counts.at(3)),str(counts.at(1)))
+    let ba = (counts.at(0) / (counts.at(0) + counts.at(1)) + counts.at(3) / (counts.at(2) + counts.at(3))) / 2
+    cells += (label,fixed(row.auroc,3),fixed(row.ap,3),fixed(ba,3),str(counts.at(3)),str(counts.at(1)))
   }
-  gridtable((2.55fr,1fr,.9fr,1fr,1fr),cells,size:size,pad:pad)
+  gridtable((2.65fr,1.22fr,.85fr,.85fr,.9fr,.9fr),cells,size:size,pad:pad)
 }
 
 #let sections = (
@@ -59,3 +60,22 @@
   "Общие выводы",
 )
 #let section-name(i) = "0" + str(i) + "  /  " + sections.at(i - 1)
+
+#let suffixes = (
+  ("Llama", 11, 0, ("<|eot_id|>", "<|start_header_id|>", "assistant", "<|end_header_id|>", "\n\n")),
+  ("Qwen", 17, 4, ("<|im_end|>", "\n", "<|im_start|>", "assistant", "\n")),
+)
+#let tokens(large:false) = {
+  let size = if large {16pt} else {9pt}
+  for (model,layer,selected,seq) in suffixes {
+    block(above: .75em,below: .65em,[
+      #text(size:size + 1pt,weight:"bold",fill:teal)[#model · блок #layer · позиция −#(5 - selected)]
+      #v(4pt)
+      #grid(columns:(1fr,1.65fr,.9fr,1.55fr,.6fr),gutter:2pt,
+        ..seq.enumerate().map(((i,t)) => block(width:100%,inset:(x:1pt,y:5pt),
+          fill:if i == selected {teal} else {pale},
+          align(center,text(size:size,weight:if i == selected {"bold"} else {"regular"},
+            fill:if i == selected {white} else {ink},if t=="\n" {"↵"} else if t=="\n\n" {"↵↵"} else {t})))))
+    ])
+  }
+}

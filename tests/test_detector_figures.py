@@ -1,0 +1,81 @@
+import re
+import unittest
+from itertools import combinations
+from math import dist
+from unittest.mock import patch
+
+import numpy as np
+from sklearn.metrics import roc_auc_score
+
+from detector import det_eval as ev
+from documents import detector_figures as fig
+
+
+class DetectorFiguresTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows, _ = ev.load_features(fig.DATA)
+
+    def test_pca(self):
+        xy, ratio = fig.projection(self.rows)
+        self.assertEqual(xy.shape, (80, 2))
+        np.testing.assert_allclose(ratio, [0.70008553, 0.15776987], atol=1e-8)
+        np.testing.assert_allclose(np.cov(xy.T, ddof=0), np.diag(8 * ratio), atol=1e-12)
+
+    def test_markers(self):
+        expected = {f"{r['family']}-{r['variant']}-{r['series']}" for r in self.rows}
+        for chart in (fig.pca_chart, fig.d2_chart):
+            points = chart(self.rows).findall("g[@id]")
+            self.assertEqual({p.get("id") for p in points}, expected)
+            self.assertEqual(len(points), 80)
+            positions = [
+                tuple(map(float, re.findall(r"[\d.]+", p.get("transform"))))
+                for p in points
+            ]
+            self.assertGreater(
+                min(dist(a, b) for a, b in combinations(positions, 2)), 17.98
+            )
+
+    def test_tied_scores(self):
+        y = np.array([1, 0, 1, 0])
+        scores = np.array([[3, 1, 1, 2], [0, 0, 0, 0]])
+        np.testing.assert_allclose(
+            fig.auc(y, scores), [roc_auc_score(y, s) for s in scores]
+        )
+
+    def test_lofo_permutation(self):
+        for block, expected in [("d1", 0.89), ("d2", 1.0)]:
+            with patch.object(ev, "lr", wraps=ev.lr) as model:
+                baseline, drops = fig.importance(self.rows, block, repeats=2)
+            self.assertAlmostEqual(baseline.mean(), expected)
+            self.assertEqual(model.call_count, 5)
+            for i, call in enumerate(model.call_args_list):
+                train, batch, _ = call.args
+                test = batch[:16]
+                ev.assert_disjoint(f"lofo:{ev.FAMILIES[i]}", train, batch)
+                self.assertEqual(len(train), 64)
+                y = [ev.LABEL[r["variant"]] for r in test]
+                self.assertAlmostEqual(
+                    baseline[i], roc_auc_score(y, ev.lr(train, test, block))
+                )
+                for j, key in enumerate(drops):
+                    for start in (16 + 32 * j, 32 + 32 * j):
+                        perm = batch[start : start + 16]
+                        self.assertEqual(
+                            sorted(r[block][key] for r in perm),
+                            sorted(r[block][key] for r in test),
+                        )
+                        for a, b in zip(test, perm):
+                            self.assertEqual(
+                                b, {**a, block: {**a[block], key: b[block][key]}}
+                            )
+                    if i == 0:
+                        scores = [
+                            ev.lr(train, batch[start : start + 16], block)
+                            for start in (16 + 32 * j, 32 + 32 * j)
+                        ]
+                        self.assertAlmostEqual(
+                            drops[key][i],
+                            baseline[i]
+                            - np.mean([roc_auc_score(y, s) for s in scores]),
+                        )
