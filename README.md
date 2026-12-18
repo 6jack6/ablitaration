@@ -1,8 +1,8 @@
 # Selective Refusal Abliteration: Localizing the Safety Direction, Preserving Capabilities, and Detecting the Edit
 
-Сравниваем Full и Selective Abliteration на Llama 3.1 8B и Qwen 2.5 7B по Refusal Rate и качеству на MMLU, GSM8K и IFEval. Отдельно проверяем post-hoc detector на пяти семействах моделей по схеме leave-one-family-out.
+Сравниваем Full и Selective Abliteration на Llama 3.1 8B и Qwen 2.5 7B по Refusal Rate и качеству на MMLU, GSM8K и IFEval. Отдельно проверяем post-hoc detector на 110 вариантах пяти семейств по схеме leave-one-family-out.
 
-[Отчёт](report.pdf) · [Презентация](slides.pdf) · [Метрики](results/scores.csv) · [Парные переходы](results/pairs.csv) · [Пилот детектора](results/detector.jsonl) · [Контроли по норме](results/bracket.jsonl)
+[Отчёт](report.pdf) · [Презентация](slides.pdf) · [Метрики](results/scores.csv) · [Парные переходы](results/pairs.csv) · [Признаки детектора](results/detector.jsonl) · [Контроли по норме](results/bracket.jsonl)
 
 ## CPU
 
@@ -20,11 +20,11 @@ bash scripts/check.sh
 Для CPU replay по опубликованным признакам веса не нужны.
 
 ~~~bash
-bash scripts/detector.sh replay
 python -m detector.bracket_eval
+python -m detector.normalization
 ~~~
 
-Первая команда сохраняет результаты пилота в `runs/replay/` (для повтора укажите входной JSONL и новый каталог). Вторая сравнивает пилот с контролями разной нормы и создаёт локальный `results/bracket_summary.json`.
+В локальном `results/bracket_summary.json` используйте разделы `bracket.lofo` и `bracket.strict` для 110 вариантов. Вторая команда выводит сравнение нормализаций. Для исходной серии доступен `bash scripts/detector.sh replay` с выводом в `runs/replay/`.
 
 Для проверки D1 на локальном Hugging Face checkpoint нужны PyTorch и веса в формате BF16 или FP16 safetensors.
 

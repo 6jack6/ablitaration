@@ -7,12 +7,21 @@ import numpy as np
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 
+from detector import bracket_eval
 from detector import det_eval as ev
 
 OUTPUT = Path(__file__).resolve().parent / "figures"
 DATA = ev.ROOT / "results/detector.jsonl"
+CONTROLS = DATA.with_name("bracket.jsonl")
 SEED = 42
 REPEATS = 500
+
+
+def load_rows():
+    source, _ = ev.load_features(DATA)
+    controls = ev.read(CONTROLS)
+    bracket_eval.validate(source, controls)
+    return [r for r in source if r["variant"] in ("O", "P", "A", "S")] + controls
 
 
 def projection(rows):
@@ -24,7 +33,7 @@ def projection(rows):
 
 
 def auc(y, scores):
-    """Vectorized ROC-AUC for batches of 16 scores, with half credit for ties."""
+    """Vectorized ROC-AUC for batches of 22 scores, with half credit for ties."""
     delta = scores[:, y == 1, None] - scores[:, y == 0][:, None, :]
     return ((delta > 0) + 0.5 * (delta == 0)).mean(axis=(1, 2))
 
@@ -32,7 +41,7 @@ def auc(y, scores):
 def importance(rows, block, repeats=REPEATS):
     rng = np.random.default_rng(SEED)
     baselines, drops = [], []
-    for name, train, test in ev.folds(rows):
+    for name, train, test in ev.folds(bracket_eval.canonical(rows)):
         if not name.startswith("lofo:"):
             continue
         ev.assert_disjoint(name, train, test)
@@ -63,8 +72,10 @@ FAMILIES = ("Llama", "Qwen", "Mistral", "OLMo", "Granite")
 STYLES = {
     "A": ("Full", ORANGE, "circle"),
     "S": ("Selective", "#862452", "triangle"),
-    "RA": ("Random A", TEAL, "circle"),
-    "RS": ("Random S", "#2459a3", "triangle"),
+    "RA_low": ("RA low", TEAL, "circle"),
+    "RA_high": ("RA high", "#2459a3", "circle"),
+    "RS_low": ("RS low", TEAL, "triangle"),
+    "RS_high": ("RS high", "#2459a3", "triangle"),
     "P": ("Pruning", "#694394", "diamond"),
     "O": ("Original", INK, "square"),
 }
@@ -123,7 +134,7 @@ def marker(root, x, y, variant):
         "g",
         transform=f"translate({x:.2f} {y:.2f})",
         stroke=color,
-        fill=color if ev.LABEL[variant] else "white",
+        fill=color if variant in ("A", "S") else "white",
         **{"stroke-width": "2.5", "stroke-linejoin": "round"},
     )
     if shape == "circle":
@@ -141,7 +152,7 @@ def marker(root, x, y, variant):
 def scatter_canvas():
     root = canvas(568)
     for x, (variant, (name, color, _)) in zip(
-        [46, 196, 395, 603, 807, 973], STYLES.items()
+        [25, 133, 300, 431, 575, 706, 850, 987], STYLES.items()
     ):
         marker(root, x, 29, variant)
         label(root, x + 17, 36, name, 22, "start", color, True)
@@ -218,16 +229,16 @@ def scatter(root, rows, coords):
 
 def d2_chart(rows):
     root = scatter_canvas()
-    label(root, 395, 77, "Целевые и случайные проекции  ·  60", 22, bold=True)
+    label(root, 395, 77, "Целевые и случайные проекции  ·  90", 22, bold=True)
     label(root, 925, 77, "Original и Pruning  ·  20", 22, bold=True)
     left = axes(
         root,
         110,
         682,
-        (0.059, 0.108),
-        (1.30, 2.65),
-        [0.06, 0.07, 0.08, 0.09, 0.10],
-        [1.5, 1.75, 2, 2.25, 2.5],
+        (0.048, 0.112),
+        (1.23, 2.79),
+        [0.05, 0.06, 0.07, 0.08, 0.09, 0.10],
+        [1.5, 1.75, 2, 2.25, 2.5, 2.75],
         2,
         2,
         "Zhao residual",
@@ -265,7 +276,7 @@ def pca_chart(rows):
         110,
         1090,
         (-5, 3.4),
-        (-2.3, 1.95),
+        (-2.55, 2.1),
         range(-5, 4),
         range(-2, 2),
         0,
@@ -278,7 +289,7 @@ def pca_chart(rows):
         label(
             root,
             px(center[0]),
-            py(center[1]) + (92 if family == "granite" else -62),
+            py(center[1]) + (104 if family == "granite" else -74),
             name,
             22,
             bold=True,
@@ -290,12 +301,12 @@ def importance_chart(rows):
     root = canvas(648)
 
     def px(value):
-        return 460 + 1550 * value
+        return 575 + 2200 * value
 
     label(root, 18, 32, "Logistic Regression", 24, "start", bold=True)
     label(root, 660, 32, "Падение test ROC-AUC", 24, bold=True)
     label(root, 1100, 32, "Среднее", 20, "end", bold=True)
-    for tick in range(-1, 8):
+    for tick in range(-2, 5):
         x = px(tick * 0.05)
         label(root, x, 68, number(tick * 0.05, 2))
         line(root, x, 80, x, 565, INK if not tick else GRID)
@@ -329,7 +340,7 @@ def importance_chart(rows):
                 stroke="white",
                 **{"stroke-width": "1.5"},
             )
-            label(root, 1100, y, number(values.mean(), 4), 21, "end", color, True)
+            label(root, 1100, y, number(values.mean(), 5), 21, "end", color, True)
         y += 53
     label(
         root,
@@ -349,7 +360,7 @@ def importance_chart(rows):
 
 
 def main():
-    rows, _ = ev.load_features(DATA)
+    rows = load_rows()
     OUTPUT.mkdir(exist_ok=True)
     for name, chart in [
         ("d2", d2_chart),

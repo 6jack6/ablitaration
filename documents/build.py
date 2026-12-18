@@ -6,7 +6,7 @@ from pathlib import Path
 
 import typst
 
-from detector import bracket_eval, det_eval
+from detector import bracket_eval, normalization
 from documents import detector_figures, paired
 from study.analysis import read, verify
 
@@ -29,12 +29,20 @@ def main():
         "cc81ef447cd75c96eb1288e94682b6dc54bff5a36123b56150b2a7bad8d762d6"
     ):
         raise ValueError("Bracket controls changed. Review the reported results before rebuilding.")
-    pilot, historical = det_eval.load_features(features)
-    report = det_eval.evaluate(pilot, historical)
-    comparison = bracket_eval.evaluate(pilot, det_eval.read(controls))
+    rows = normalization.dataset()
+    results = bracket_eval.run(rows, rows)
+    scaling = normalization.evaluate()
+    for split, count in (("lofo", 5), ("strict", 15)):
+        if len(results[split]["folds"]) != count or scaling[split]["n_folds"] != count:
+            raise ValueError(f"Unexpected fold count in {split}")
+        for block in ("d1", "d2"):
+            baseline = results[split]["macro"]["overall"][block + "_lr"]
+            scaled = scaling[split]["macro"][block + "_standard"]
+            if any(abs(baseline[key] - value) > 1e-10 for key, value in scaled.items()):
+                raise ValueError(f"Inconsistent baseline in {split} for {block}")
     inputs = {
-        "pilot": json.dumps(report, allow_nan=False),
-        "bracket": json.dumps(comparison, allow_nan=False),
+        "bracket": json.dumps(results, allow_nan=False),
+        "scaling": json.dumps(scaling, allow_nan=False),
     }
     detector_figures.main()
     for name in ("report", "slides"):

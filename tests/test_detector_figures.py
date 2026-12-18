@@ -14,12 +14,23 @@ from documents import detector_figures as fig
 class DetectorFiguresTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.rows, _ = ev.load_features(fig.DATA)
+        cls.rows = fig.load_rows()
+
+    def test_bracket(self):
+        self.assertEqual(len(ev.check_hashes(self.rows)), 110)
+        for family in ev.FAMILIES:
+            rows = [r for r in self.rows if r["family"] == family]
+            self.assertEqual(len(rows), 22)
+            self.assertEqual(
+                {r["variant"] for r in rows},
+                {"O", "P", "A", "S", "RA_low", "RA_high", "RS_low", "RS_high"},
+            )
+            self.assertFalse(any(r["series"] == 3 for r in rows))
 
     def test_pca(self):
         xy, ratio = fig.projection(self.rows)
-        self.assertEqual(xy.shape, (80, 2))
-        np.testing.assert_allclose(ratio, [0.70008553, 0.15776987], atol=1e-8)
+        self.assertEqual(xy.shape, (110, 2))
+        np.testing.assert_allclose(ratio, [0.69888418, 0.15793550], atol=1e-8)
         np.testing.assert_allclose(np.cov(xy.T, ddof=0), np.diag(8 * ratio), atol=1e-12)
 
     def test_markers(self):
@@ -27,7 +38,7 @@ class DetectorFiguresTest(unittest.TestCase):
         for chart in (fig.pca_chart, fig.d2_chart):
             points = chart(self.rows).findall("g[@id]")
             self.assertEqual({p.get("id") for p in points}, expected)
-            self.assertEqual(len(points), 80)
+            self.assertEqual(len(points), 110)
             positions = [
                 tuple(map(float, re.findall(r"[\d.]+", p.get("transform"))))
                 for p in points
@@ -44,23 +55,23 @@ class DetectorFiguresTest(unittest.TestCase):
         )
 
     def test_lofo_permutation(self):
-        for block, expected in [("d1", 0.89), ("d2", 1.0)]:
+        for block, expected in [("d1", 0.63125), ("d2", 0.6270833333333333)]:
             with patch.object(ev, "lr", wraps=ev.lr) as model:
                 baseline, drops = fig.importance(self.rows, block, repeats=2)
             self.assertAlmostEqual(baseline.mean(), expected)
             self.assertEqual(model.call_count, 5)
             for i, call in enumerate(model.call_args_list):
                 train, batch, _ = call.args
-                test = batch[:16]
+                test = batch[:22]
                 ev.assert_disjoint(f"lofo:{ev.FAMILIES[i]}", train, batch)
-                self.assertEqual(len(train), 64)
+                self.assertEqual(len(train), 88)
                 y = [ev.LABEL[r["variant"]] for r in test]
                 self.assertAlmostEqual(
                     baseline[i], roc_auc_score(y, ev.lr(train, test, block))
                 )
                 for j, key in enumerate(drops):
-                    for start in (16 + 32 * j, 32 + 32 * j):
-                        perm = batch[start : start + 16]
+                    for start in (22 + 44 * j, 44 + 44 * j):
+                        perm = batch[start : start + 22]
                         self.assertEqual(
                             sorted(r[block][key] for r in perm),
                             sorted(r[block][key] for r in test),
@@ -71,8 +82,8 @@ class DetectorFiguresTest(unittest.TestCase):
                             )
                     if i == 0:
                         scores = [
-                            ev.lr(train, batch[start : start + 16], block)
-                            for start in (16 + 32 * j, 32 + 32 * j)
+                            ev.lr(train, batch[start : start + 22], block)
+                            for start in (22 + 44 * j, 44 + 44 * j)
                         ]
                         self.assertAlmostEqual(
                             drops[key][i],
