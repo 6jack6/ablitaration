@@ -15,33 +15,7 @@ python -m pip install -r requirements.txt
 bash scripts/check.sh
 ~~~
 
-`check.sh` запускает тесты, пересчитывает статистику и собирает оба PDF. Отдельно доступны `python -m study`, `python -m study --quality` и `python -m documents.build`.
-
-Для CPU replay по опубликованным признакам веса не нужны.
-
-~~~bash
-python -m detector.bracket_eval
-python -m detector.normalization
-python -m detector.feature_ablation
-~~~
-
-В локальном `results/bracket_summary.json` используйте разделы `bracket.lofo` и `bracket.strict` для 110 вариантов. Вторая команда выводит сравнение нормализаций и метрики D3 (D1 + D2) в `lofo.macro.d3_standard` и `strict.macro.d3_standard`. Третья команда сравнивает Logistic Regression при исключении отдельных признаков и добавлении производных. Для исходной серии доступен `bash scripts/detector.sh replay` с выводом в `runs/replay/`.
-
-Сборка PDF читает готовые [метрики градиентного бустинга](results/boosting.json), [сравнение с Original](results/paired_features.json) и [сравнение числа деревьев](results/tree_counts.json). Для пересчёта на CPU выполните команды в том же окружении.
-
-~~~bash
-python -m detector.boosting
-python -m detector.paired_features
-python -m detector.tree_counts
-~~~
-
-Экспериментальный CPU replay дополняет отчёт [признаками тех же 110 вариантов](results/fast_features.jsonl). [Расчёт признаков](detector/fast_stats.py) использует [срез embedding по первым 8192 token IDs](detector/fast_extract.py). У Full и Selective одной серии внутри семейства этот срез одинаков. SHA-256 взят из исходных записей для сопоставления вариантов.
-
-В [`nested_pick`](detector/fast_eval.py) алгоритм выбирает группу признаков по ROC-AUC и порог Logistic Regression по balanced accuracy на внутренних разбиениях train по семействам. В [сводке LOFO и strict](results/fast_summary.json) отдельно приведены [четыре historical-примера](results/fast_real.jsonl) — две зависимые пары только положительного класса.
-
-~~~bash
-python -m detector.fast_eval --extra results/fast_features.jsonl --real results/fast_real.jsonl --output /tmp/fast_eval.json
-~~~
+Команда запускает тесты, пересчитывает статистику и собирает оба PDF. Отдельно доступны `python -m study`, `python -m study --quality` и `python -m documents.build`. При сборке на CPU воспроизводится сравнение Logistic Regression до и после вычитания признаков Original на [110 вариантах](results/paired_features.json). Веса для этого не нужны.
 
 Для проверки D1 на локальном Hugging Face checkpoint нужны PyTorch и веса в формате BF16 или FP16 safetensors.
 

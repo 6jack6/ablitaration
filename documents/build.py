@@ -4,9 +4,10 @@ import hashlib
 import json
 from pathlib import Path
 
+import numpy as np
 import typst
 
-from detector import bracket_eval, normalization
+from detector import det_eval, fast_eval, paired_features
 from documents import detector_figures, paired
 from study.analysis import read, verify
 
@@ -29,29 +30,27 @@ def main():
         "cc81ef447cd75c96eb1288e94682b6dc54bff5a36123b56150b2a7bad8d762d6"
     ):
         raise ValueError("Bracket controls changed. Review the reported results before rebuilding.")
-    rows = normalization.dataset()
-    results = bracket_eval.run(rows, rows)
-    scaling = normalization.evaluate()
-    if len(rows) != 110 or scaling["n"] != len(rows):
-        raise ValueError("Expected 110 checkpoints")
-    for split, count in (("lofo", 5), ("strict", 15)):
-        if len(results[split]["folds"]) != count or scaling[split]["n_folds"] != count:
-            raise ValueError(f"Unexpected fold count in {split}")
-        for block in ("d1", "d2"):
-            baseline = results[split]["macro"]["overall"][block + "_lr"]
-            scaled = scaling[split]["macro"][block + "_standard"]
-            baseline = dict(baseline)
-            baseline["projection_roc_auc"] = results[split]["macro"]["A_S_vs_all_R"][block + "_lr"]["roc_auc"]
-            errors = results[split]["fp_by_variant"][block + "_lr"]
-            baseline["fp_O"] = errors["O"]["fp"]
-            baseline["fp_P"] = errors["P"]["fp"]
-            baseline["fp_R"] = baseline["fp"] - baseline["fp_O"] - baseline["fp_P"]
-            if any(abs(baseline[key] - value) > 1e-10 for key, value in scaled.items()):
-                raise ValueError(f"Inconsistent baseline in {split} for {block}")
-    inputs = {
-        "bracket": json.dumps(results, allow_nan=False),
-        "scaling": json.dumps(scaling, allow_nan=False),
-    }
+    rows = detector_figures.load_rows()
+    prepared, _ = paired_features.prepare(rows)
+    folds = [(tr, te) for name, tr, te in det_eval.folds(rows) if name.startswith("lofo:")]
+    if len(folds) != 5 or any((len(tr), len(te)) != (88, 22) for tr, te in folds):
+        raise ValueError("Expected five LOFO folds of 88/22 checkpoints")
+    saved = json.loads((ROOT / "results/paired_features.json").read_text())["lofo"]["lr"]
+    results = {}
+    for block in ("d3", "signed_d2"):
+        metrics = []
+        for train, test in folds:
+            tr = [prepared[r["sha256"]] for r in train]
+            te = [prepared[r["sha256"]] for r in test]
+            scores = det_eval.lr(tr, te, block)
+            metrics.append(fast_eval.metrics(np.array([r["variant"] for r in test]), scores, 0.0))
+        results[block] = {
+            k: sum(m[k] for m in metrics) if k in fast_eval.COUNTS else float(np.mean([m[k] for m in metrics]))
+            for k in saved[block]
+        }
+        if any(abs(v - saved[block][k]["mean"]) > 1e-10 for k, v in results[block].items()):
+            raise ValueError(f"Stale LOFO metrics for {block}")
+    inputs = {"lofo": json.dumps(results, allow_nan=False)}
     detector_figures.main()
     for name in ("report", "slides"):
         typst.compile(
