@@ -5,23 +5,20 @@ from xml.etree import ElementTree as ET
 
 import numpy as np
 from sklearn.decomposition import PCA
+from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
-from detector import bracket_eval
 from detector import det_eval as ev
+from detector import normalization, paired_features
 
 OUTPUT = Path(__file__).resolve().parent / "figures"
-DATA = ev.ROOT / "results/detector.jsonl"
-RANDOM_EDITS = DATA.with_name("bracket.jsonl")
+BLOCK = "signed_d2"
 SEED = 42
 REPEATS = 500
 
 
 def load_rows():
-    source, _ = ev.load_features(DATA)
-    random_edits = ev.read(RANDOM_EDITS)
-    bracket_eval.validate(source, random_edits)
-    return [r for r in source if r["variant"] in ("O", "P", "A", "S")] + random_edits
+    return normalization.dataset()
 
 
 def projection(rows):
@@ -38,10 +35,12 @@ def auc(y, scores):
     return ((delta > 0) + 0.5 * (delta == 0)).mean(axis=(1, 2))
 
 
-def importance(rows, block, repeats=REPEATS):
+def importance(rows, repeats=REPEATS):
+    block = BLOCK
+    prepared, _ = paired_features.prepare(rows)
     rng = np.random.default_rng(SEED)
     baselines, drops = [], []
-    for name, train, test in ev.folds(bracket_eval.canonical(rows)):
+    for name, train, test in ev.folds(list(prepared.values())):
         if not name.startswith("lofo:"):
             continue
         ev.assert_disjoint(name, train, test)
@@ -150,18 +149,11 @@ def marker(root, x, y, variant):
     return node
 
 
-def scatter_canvas():
-    root = canvas(568)
+def scatter_canvas(height):
+    root = canvas(height)
     for x, (variant, (name, color, _)) in zip([24, 237, 498, 852, 986], STYLES.items()):
         marker(root, x, 29, variant)
         label(root, x + 17, 36, name, 22, "start", color, True)
-    label(
-        root,
-        560,
-        552,
-        "Я объединил 60 случайных ортогонализаций в одну группу. Серые линии ведут к исходным координатам.",
-        19,
-    )
     return root
 
 
@@ -169,27 +161,37 @@ def number(value, digits):
     return f"{value:.{digits}f}".replace(".", ",").replace("-", "−")
 
 
-def axes(root, left, right, xlim, ylim, xticks, yticks, xd, yd, xlabel, ylabel):
+def axes(root, left, right, xlim, ylim, xticks, yticks, xlabel, ylabel, plane=None):
     def px(x):
         return left + (x - xlim[0]) / (xlim[1] - xlim[0]) * (right - left)
 
     def py(y):
         return 438 - (y - ylim[0]) / (ylim[1] - ylim[0]) * 340
 
+    if plane is not None:
+        w, bias = plane
+        y1, y2 = [py(-(w[0] * x + bias) / w[1]) for x in xlim]
+        regions(root, left, right, y1, y2, w[1] < 0)
     for x in xticks:
         line(root, px(x), 98, px(x), 438)
-        label(root, px(x), 466, number(x, xd))
+        label(root, px(x), 466, number(x, 0))
     for y in yticks:
         line(root, left, py(y), right, py(y))
-        label(root, left - 12, py(y) + 7, number(y, yd), anchor="end")
+        label(root, left - 12, py(y) + 7, number(y, 0), anchor="end")
     line(root, left, 98, left, 438, INK)
     line(root, left, 438, right, 438, INK)
     label(root, (left + right) / 2, 506, xlabel, 23, bold=True)
     label(root, left - 78, 268, ylabel, 22, bold=True, rotate=True)
-    return px, py
+    if plane is not None:
+        line(root, left, y1, right, y2, INK, 3)
+
+    def boundary(u):
+        return y1 + (u - left) * (y2 - y1) / (right - left)
+
+    return px, py, boundary if plane is not None else None
 
 
-def scatter(root, rows, coords):
+def scatter(root, rows, coords, left=110, right=1090, boundary=None):
     # Keep isolated points fixed. For dense clusters, choose the nearest
     # available spot on concentric rings and retain an anchor at the true value.
     positions = []
@@ -197,14 +199,21 @@ def scatter(root, rows, coords):
     for x, y in coords:
         candidates = [(x, y)] + [
             (x + r * np.cos(a), y + r * np.sin(a))
-            for r in range(20, 101, 5)
+            for r in range(20, 161, 5)
             for a in angles
         ]
         u, v = next(
             (u, v)
             for u, v in candidates
             if 108 < v < 428
-            and 120 < u < 1080
+            and left + 10 < u < right - 10
+            and (
+                boundary is None
+                or (
+                    abs(v - boundary(u)) > 10
+                    and (v - boundary(u)) * (y - boundary(x)) >= 0
+                )
+            )
             and all((u - i) ** 2 + (v - j) ** 2 >= 18**2 for i, j in positions)
             and all(
                 (u - i) ** 2 + (v - j) ** 2 >= 11**2
@@ -228,53 +237,20 @@ def scatter(root, rows, coords):
         node.set("data-anchor", f"{x:.2f} {y:.2f}")
 
 
-def d2_chart(rows):
-    root = scatter_canvas()
+def families_chart(rows):
+    root = scatter_canvas(568)
     label(
-        root, 395, 77, "Abliteration и случайная ортогонализация  ·  90", 22, bold=True
-    )
-    label(root, 925, 77, "Original и Pruning  ·  20", 22, bold=True)
-    left = axes(
         root,
-        110,
-        682,
-        (0.048, 0.112),
-        (1.23, 2.79),
-        [0.05, 0.06, 0.07, 0.08, 0.09, 0.10],
-        [1.5, 1.75, 2, 2.25, 2.5, 2.75],
-        2,
-        2,
-        "Zhao residual",
-        "Норма правки, %",
+        560,
+        552,
+        "Я объединил 60 случайных ортогонализаций в одну группу. Серые линии ведут к исходным координатам.",
+        19,
     )
-    right = axes(
-        root,
-        790,
-        1080,
-        (0.9999988, 1.00000035),
-        (-0.42, 2.65),
-        [0.999999, 1],
-        [0, 0.5, 1, 1.5, 2, 2.5],
-        6,
-        1,
-        "Zhao residual",
-        "Норма правки, %",
-    )
-    coords = []
-    for row in rows:
-        px, py = right if row["variant"] in ("O", "P") else left
-        coords.append((px(row["d2"]["zhao"]), py(100 * row["d2"]["norm"])))
-    scatter(root, rows, coords)
-    return root
-
-
-def pca_chart(rows):
-    root = scatter_canvas()
     xy, ratio = projection(rows)
     titles = [
         f"PC{i}  ·  {number(100 * r, 2)}% дисперсии" for i, r in enumerate(ratio, 1)
     ]
-    px, py = axes(
+    px, py, _ = axes(
         root,
         110,
         1090,
@@ -282,8 +258,6 @@ def pca_chart(rows):
         (-2.55, 2.1),
         range(-5, 4),
         range(-2, 2),
-        0,
-        0,
         *titles,
     )
     scatter(root, rows, [(px(x), py(y)) for x, y in xy])
@@ -300,63 +274,188 @@ def pca_chart(rows):
     return root
 
 
-def importance_chart(rows):
-    root = canvas(648)
+def section(train, test):
+    """Restrict the fitted 10D decision score to the first two train PCs."""
+    ev.assert_disjoint("lofo:llama", train, test)
+    x, keys = ev.feature_matrix(train, BLOCK)
+    z, other = ev.feature_matrix(test, BLOCK)
+    if keys != other:
+        raise ValueError("train/test feature mismatch")
+    scaler = StandardScaler().fit(x)
+    x, z = scaler.transform(x), scaler.transform(z)
+    y = [ev.LABEL[r["variant"]] for r in train]
+    model = LogisticRegression(
+        alpha=1.0,
+        class_weight="balanced",
+        solver="lbfgs",
+        random_state=0,
+        max_iter=2000,
+    ).fit(x, y)
+    pca = PCA(n_components=2, svd_solver="full").fit(x)
+    # Inverse PCA with omitted components zero maps (u,v) to the train
+    # center plus the two loadings. The classifier itself stays in 10D.
+    weights = pca.components_ @ model.coef_[0]
+    intercept = model.decision_function(pca.mean_[None, :])[0]
+    return (
+        pca.transform(x),
+        pca.transform(z),
+        pca.explained_variance_ratio_,
+        weights,
+        intercept,
+        model.decision_function(z),
+    )
 
-    def px(value):
-        return 575 + 2200 * value
 
-    label(root, 18, 32, "Logistic Regression", 24, "start", bold=True)
-    label(root, 660, 32, "Падение test ROC-AUC", 24, bold=True)
-    label(root, 1100, 32, "Среднее", 20, "end", bold=True)
-    for tick in range(-2, 5):
-        x = px(tick * 0.05)
-        label(root, x, 68, number(tick * 0.05, 2))
-        line(root, x, 80, x, 565, INK if not tick else GRID)
-    y = 99
-    for block, color in [("d1", TEAL), ("d2", ORANGE)]:
-        baseline, drops = importance(rows, block)
-        label(
-            root,
-            18,
-            y,
-            f"{block.upper()}   ·   baseline {number(baseline.mean(), 3)}",
-            22,
-            "start",
-            color,
-            True,
+def pca_chart(rows):
+    prepared, _ = paired_features.prepare(rows)
+    train = [r for r in prepared.values() if r["family"] != "llama"]
+    test = [r for r in prepared.values() if r["family"] == "llama"]
+    a, b, ratio, w, bias, scores = section(train, test)
+    root = scatter_canvas(650)
+    titles = [f"PC{i}  ·  {number(100 * r, 2)}%" for i, r in enumerate(ratio, 1)]
+    panels = [
+        (
+            train,
+            a,
+            100,
+            538,
+            (-5.5, 8.5),
+            (-5, 5),
+            range(-4, 9, 2),
+            range(-4, 5, 2),
+            "Train  ·  4 семейства  ·  88",
+        ),
+        (
+            test,
+            b,
+            665,
+            1090,
+            (-4, 12),
+            (-13, 4),
+            range(-4, 13, 4),
+            range(-12, 5, 4),
+            "Test  ·  Llama  ·  22",
+        ),
+    ]
+    for subset, xy, left, right, xlim, ylim, xt, yt, title in panels:
+        label(root, (left + right) / 2, 78, title, 23, bold=True)
+        px, py, boundary = axes(
+            root, left, right, xlim, ylim, xt, yt, *titles, plane=(w, bias)
         )
-        for key, values in sorted(drops.items(), key=lambda item: -item[1].mean()):
-            y += 40
-            label(root, 32, y, key, 22, "start")
-            lo, hi = px(values.min()), px(values.max())
-            line(root, lo, y - 7, hi, y - 7, color, 3)
-            for x in (lo, hi):
-                line(root, x, y - 14, x, y, color, 2)
-            ET.SubElement(
-                root,
-                "circle",
-                cx=f"{px(values.mean()):.2f}",
-                cy=str(y - 7),
-                r="8",
-                fill=color,
-                stroke="white",
-                **{"stroke-width": "1.5"},
-            )
-            label(root, 1100, y, number(values.mean(), 5), 21, "end", color, True)
-        y += 53
+        scatter(root, subset, [(px(x), py(y)) for x, y in xy], left, right, boundary)
+    for x, fill, title in [
+        (60, POSITIVE, "Abliteration"),
+        (310, NEGATIVE, "Без abliteration"),
+    ]:
+        ET.SubElement(
+            root,
+            "rect",
+            x=str(x),
+            y="530",
+            width="34",
+            height="22",
+            fill=fill,
+            stroke=INK,
+        )
+        label(root, x + 45, 549, title, 22, "start")
+    line(root, 620, 541, 678, 541, INK, 3)
+    label(root, 695, 549, "Граница LR в сечении PC1–PC2", 22, "start", bold=True)
+    different = np.count_nonzero((b @ w + bias >= 0) != (scores >= 0))
     label(
         root,
         560,
-        600,
-        "Точка — среднее по пяти семействам. Отрезок — от минимума до максимума.",
+        590,
+        "Я обнулил PC3–PC10 для сечения. Серые линии ведут к проекциям точек.",
         21,
     )
     label(
         root,
         560,
-        632,
-        f"В каждом LOFO fold я {REPEATS} раз перемешал один признак внутри test family. Seed {SEED}.",
+        627,
+        f"У {different} из {len(test)} примеров Llama класс в сечении отличается от решения LR по 10 признакам.",
+        21,
+        bold=True,
+    )
+    return root
+
+
+POSITIVE = "#ffe3cc"
+NEGATIVE = "#d6f1ed"
+
+
+def regions(root, left, right, y1, y2, positive_below):
+    if not (98 < min(y1, y2) and max(y1, y2) < 438):
+        raise ValueError("Review plot limits: section must meet both vertical edges")
+    for edge, fill in [(98, NEGATIVE), (438, POSITIVE)]:
+        if not positive_below:
+            fill = NEGATIVE if fill == POSITIVE else POSITIVE
+        ET.SubElement(
+            root,
+            "polygon",
+            fill=fill,
+            points=f"{left},{edge} {right},{edge} {right},{y2:.2f} {left},{y1:.2f}",
+        )
+
+
+def importance_chart(rows):
+    baseline, drops = importance(rows)
+    root = canvas(634)
+
+    def px(value):
+        return 420 + 1660 * value
+
+    label(root, 18, 32, "Logistic Regression  ·  signed_d2", 22, "start", bold=True)
+    label(root, 680, 32, "Падение test ROC-AUC", 24, bold=True)
+    label(root, 1100, 32, "Среднее", 20, "end", bold=True)
+    label(
+        root, 18, 72, f"Baseline ROC-AUC  ·  {number(baseline.mean(), 3)}", 21, "start"
+    )
+    for tick in range(-1, 8):
+        x = px(tick * 0.05)
+        label(root, x, 72, number(tick * 0.05, 2))
+        line(root, x, 86, x, 535, INK if not tick else GRID)
+    for i, (key, values) in enumerate(
+        sorted(drops.items(), key=lambda item: -item[1].mean())
+    ):
+        y = 115 + 45 * i
+        prefix, name = key.split("_", 1)
+        color = TEAL if prefix == "d1" else ORANGE
+        label(root, 18, y, prefix.upper(), 20, "start", color, True)
+        label(root, 65, y, name, 21, "start")
+        lo, hi = px(values.min()), px(values.max())
+        line(root, lo, y - 7, hi, y - 7, color, 3)
+        for x in (lo, hi):
+            line(root, x, y - 14, x, y, color, 2)
+        ET.SubElement(
+            root,
+            "circle",
+            cx=f"{px(values.mean()):.2f}",
+            cy=str(y - 7),
+            r="8",
+            fill=color,
+            stroke="white",
+            **{"stroke-width": "1.5"},
+        )
+        label(root, 1100, y, number(values.mean(), 4), 21, "end", color, True)
+    label(
+        root,
+        560,
+        560,
+        "Для D1 я вычел признаки Original того же семейства. D2 содержит norm и zhao.",
+        20,
+    )
+    label(
+        root,
+        560,
+        591,
+        f"Я перемешивал каждый признак внутри test family по {REPEATS} раз. Seed {SEED}.",
+        20,
+    )
+    label(
+        root,
+        560,
+        621,
+        "Точка — среднее по пяти семействам. Отрезок — от минимума до максимума.",
         20,
     )
     return root
@@ -366,7 +465,7 @@ def main():
     rows = load_rows()
     OUTPUT.mkdir(exist_ok=True)
     for name, chart in [
-        ("d2", d2_chart),
+        ("families", families_chart),
         ("pca", pca_chart),
         ("importance", importance_chart),
     ]:

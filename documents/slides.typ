@@ -158,7 +158,7 @@
 #title[Как часто я обнаруживал abliteration]
 #detector-table(size:17pt,pad:6pt)
 #text(size:17pt)[ROC-AUC, average precision (AP) и BA я усреднил по пяти семействам. TP — сколько Full и Selective я нашёл. FP — сколько других вариантов ошибочно принял за abliteration.]
-#conclusion[У D3 лучший ROC-AUC, но на пороге я пропустил 14 из 30 правок. D2 LR нашёл все 30 и ошибочно отметил ещё 60 вариантов.]
+#conclusion[В основном сравнении у D3 ROC-AUC 0,696, но я пропустил 14 из 30 правок. D2 LR нашёл все 30 и ошибочно отметил ещё 60 вариантов.]
 #pagebreak()
 #title[Какие правки детектор принял за abliteration?]
 #lead[Ложные срабатывания на 60 других ортогонализациях]
@@ -182,16 +182,43 @@
   v(1fr)
   text(size:19pt,weight:"bold",fill:teal,caption)
 }
-#visual("d2", [D2 · два признака для 110 вариантов], [Слева я показал все 90 ортогонализаций. Справа у Original и pruning остаток близок к единице. Шкалы панелей различаются.])
+#title[Помогла ли замена Logistic Regression на MLP?]
+#text(size:19pt)[Я сохранил признаки, StandardScaler и разбиения LOFO. В MLP два скрытых слоя на 16 и 8 нейронов с GELU. Для десяти инициализаций я показал среднее и стандартное отклонение.]
+#v(10pt)
+#let mlp = json("../results/mlp.json").lofo.macro
+#let spread(r) = fixed(r.mean,3) + " ± " + fixed(r.std,3)
+#let compare = ("Модель", "ROC-AUC", "Среди 90", "BA")
+#for (key, label, auc, proj, ba) in (("d3","D3","0,696","0,594","0,567"), ("d3_without_norm","D3 без нормы","0,788","0,717","0,600")) {
+  let row = mlp.at(key)
+  compare += (label + " · LR",auc,proj,ba,label + " · MLP",spread(row.roc_auc),spread(row.projection_roc_auc),spread(row.balanced_accuracy))
+}
+#gridtable((1.55fr,1fr,1fr,1fr),compare,size:18pt,pad:7pt)
+#text(size:17pt)[«Среди 90» — ROC-AUC тех же предсказаний только для ортогонализаций. При обучении я сохранил Original и pruning. В двух нижних строках я убрал только норму правки.]
+#conclusion[Без нормы MLP повысил ROC-AUC с 0,788 до 0,821, но при нулевом пороге BA снизилась с 0,600 до 0,556.]
 #pagebreak()
-#visual("pca", [D1 · восемь признаков в двух измерениях], [Две компоненты объясняют 85,68% дисперсии. Я применил PCA для визуализации. Детектор обучал на всех восьми признаках.])
+#visual("families", [Что скрывают исходные признаки D1?], [В PCA я показал все 110 вариантов. Среди 90 ортогонализаций у семи из восьми признаков D1 на различия между семействами приходится не менее 99,64% дисперсии.])
 #pagebreak()
-#visual("importance", [Что влияет на ROC-AUC Logistic Regression?], [Я переставлял значения внутри тестового семейства. В D1 сильнее всего повлияла доля нулей, в D2 — Zhao residual.])
+#title[Что изменится, если вычесть свой Original?]
+#text(size:19pt)[Я сравнил каждый checkpoint с исходной моделью того же семейства. В LR заменил восемь признаков D1 разностями и сохранил два признака D2. Проверил также деление разности на модуль исходного значения и на средний модуль пары.]
+#v(8pt)
+#let pairs = json("../results/paired_features.json").lofo.lr
+#let paired-cells = ("Признаки D1", "ROC-AUC", "BA", "TP / 30", "FP / 80")
+#for (key,label) in (("d3","Исходные"),("signed_d2","Разность"),("relative_d2","Относительная разность"),("symmetric_d2","Симметричная разность")) {
+  let row = pairs.at(key)
+  paired-cells += (label,metric(row.roc_auc.mean),metric(row.balanced_accuracy.mean),str(int(row.tp.mean)),str(int(row.fp.mean)))
+}
+#gridtable((2.5fr,1fr,.88fr,.85fr,.85fr),paired-cells,size:18pt,pad:6pt)
+#text(size:17pt)[Для всех четырёх вариантов нужен точный Original. На тех же разностях и признаках D2 я получил у MLP средний ROC-AUC 0,751 против 0,850 у LR в LOFO.]
+#conclusion[С простой разностью я получил наибольший ROC-AUC. Среди 90 ортогонализаций ROC-AUC составил 0,803, а BA на пороге ноль — 0,508.]
+#pagebreak()
+#visual("pca", [Граница LR с разностями D1 и признаками D2], [Я зафиксировал PC3–PC10 на нуле. Фон в этом сечении расходится с решением по десяти признакам у 17 из 22 вариантов Llama. Две оси объясняют 61,67% дисперсии train.])
+#pagebreak()
+#visual("importance", [Какие признаки важны для этой LR?], [При перемешивании нормы правки ROC-AUC упал в среднем на 0,178. Для разности spectral entropy падение составило 0,155. Я усреднил результаты пяти LOFO folds.])
 #pagebreak()
 #set page(header: section-header(4))
 #title[Что я выяснил]
 #let finding(label,body) = block(above:19pt,below:12pt,inset:(y:7pt),grid(columns:(200pt,1fr),gutter:16pt,lead(label),body))
 #finding[Выбор блоков][При 25% блоков я получил меньший RR по приросту ROC-AUC, чем по уровню. Даже при 75% RR выше, чем у Full V2.]
 #finding[Качество][На Qwen я получил меньшее снижение IFEval у Full V2, чем у Full V1. Отделить вклад направления от других изменений я не смог.]
-#finding[Детектор][Среди 48 срабатываний D3 я нашёл 16 случаев abliteration. Остальные 32 — ортогонализации по другим направлениям.]
+#finding[Детектор][После вычитания Original ROC-AUC вырос с 0,696 до 0,850. При нулевом пороге я нашёл 18 из 30 правок и получил 35 ложных срабатываний.]
 #conclusion[У Full V2 я подтвердил снижение RR на новых запросах. По весам надёжно определить назначение правки не удалось.]

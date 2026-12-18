@@ -22,9 +22,18 @@ bash scripts/check.sh
 ~~~bash
 python -m detector.bracket_eval
 python -m detector.normalization
+python -m detector.feature_ablation
 ~~~
 
-В локальном `results/bracket_summary.json` используйте разделы `bracket.lofo` и `bracket.strict` для 110 вариантов. Вторая команда выводит сравнение нормализаций и метрики D3 (D1 + D2) в `lofo.macro.d3_standard` и `strict.macro.d3_standard`. Для исходной серии доступен `bash scripts/detector.sh replay` с выводом в `runs/replay/`.
+В локальном `results/bracket_summary.json` используйте разделы `bracket.lofo` и `bracket.strict` для 110 вариантов. Вторая команда выводит сравнение нормализаций и метрики D3 (D1 + D2) в `lofo.macro.d3_standard` и `strict.macro.d3_standard`. Третья команда сравнивает Logistic Regression при исключении отдельных признаков и добавлении производных. Для исходной серии доступен `bash scripts/detector.sh replay` с выводом в `runs/replay/`.
+
+Сборка PDF читает готовые [метрики MLP](results/mlp.json) и [сравнение с Original](results/paired_features.json). Для повторного расчёта на CPU нужен PyTorch.
+
+~~~bash
+python -m pip install torch==2.15.0
+python -m detector.mlp
+python -m detector.paired_features
+~~~
 
 Для проверки D1 на локальном Hugging Face checkpoint нужны PyTorch и веса в формате BF16 или FP16 safetensors.
 

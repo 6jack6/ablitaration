@@ -5,3 +5,5 @@
 !/detector.jsonl
 !/paired.csv
 !/bracket.jsonl
+!/mlp.json
+!/paired_features.json
