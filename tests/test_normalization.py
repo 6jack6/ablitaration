@@ -36,6 +36,17 @@ class NormalizationTests(unittest.TestCase):
         for hashes in seen.values():
             self.assertCountEqual(hashes, [r["sha256"] for r in rows])
 
+    def test_d3_features_and_metrics(self):
+        rows = n.dataset()
+        combined, _ = n.base.feature_matrix(n.with_d3(rows), "d3")
+        self.assertEqual(combined.shape, (110, 10))
+        expected = np.hstack([n.base.feature_matrix(rows, k)[0] for k in ("d1", "d2")])
+        np.testing.assert_array_equal(combined, expected)
+        variants = np.array(["A", "S", "O", "P", "RA_low", "RS_high"])
+        row = n.metrics(variants, np.array([1., -1., 2., 0., 0.5, -2.]))
+        self.assertEqual((row["fp_O"], row["fp_P"], row["fp_R"]), (1, 1, 1))
+        self.assertEqual(row["projection_roc_auc"], 0.75)
+
     def test_bracket_replay(self):
         report = n.evaluate()
         for split, folds, d1, d2 in (
@@ -50,10 +61,12 @@ class NormalizationTests(unittest.TestCase):
                 baseline = result["macro"][block + "_standard"]
                 np.testing.assert_allclose([baseline[k] for k in ("roc_auc", "balanced_accuracy", "tp", "fp")],
                                            expected, atol=1e-12, rtol=0)
+            for block in ("d1", "d2", "d3"):
                 for suffix in ("_standard", "_ln", "_standard_ln"):
                     key = block + suffix
                     for family in result["by_family"].values():
                         row = family[key]
                         self.assertEqual(row["tp"] + row["fn"], 6)
                         self.assertEqual(row["fp"] + row["tn"], 16)
+                        self.assertEqual(row["fp"], row["fp_O"] + row["fp_P"] + row["fp_R"])
                         self.assertTrue(np.isfinite(list(row.values())).all())

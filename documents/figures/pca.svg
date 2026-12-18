@@ -1,39 +1,27 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="568" viewBox="0 0 1120 568">
   <rect width="1120" height="568" fill="white" />
-  <g transform="translate(25.00 29.00)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round">
+  <g transform="translate(24.00 29.00)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round">
     <circle r="6" />
   </g>
-  <text x="42" y="36" fill="#b43b13" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold">Full</text>
-  <g transform="translate(133.00 29.00)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round">
+  <text x="41" y="36" fill="#b43b13" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold">Full abliteration</text>
+  <g transform="translate(237.00 29.00)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round">
     <polygon points="0,-7 -7,5 7,5" />
   </g>
-  <text x="150" y="36" fill="#862452" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold">Selective</text>
-  <g transform="translate(300.00 29.00)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round">
+  <text x="254" y="36" fill="#862452" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold">Selective abliteration</text>
+  <g transform="translate(498.00 29.00)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round">
     <circle r="6" />
   </g>
-  <text x="317" y="36" fill="#006f69" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold">RA low</text>
-  <g transform="translate(431.00 29.00)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round">
-    <circle r="6" />
-  </g>
-  <text x="448" y="36" fill="#2459a3" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold">RA high</text>
-  <g transform="translate(575.00 29.00)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <text x="592" y="36" fill="#006f69" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold">RS low</text>
-  <g transform="translate(706.00 29.00)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <text x="723" y="36" fill="#2459a3" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold">RS high</text>
-  <g transform="translate(850.00 29.00)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round">
+  <text x="515" y="36" fill="#006f69" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold">Случайная ортогонализация</text>
+  <g transform="translate(852.00 29.00)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round">
     <polygon points="0,-8 -7,0 0,8 7,0" />
   </g>
-  <text x="867" y="36" fill="#694394" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold">Pruning</text>
-  <g transform="translate(987.00 29.00)" stroke="#132e46" fill="white" stroke-width="2.5" stroke-linejoin="round">
+  <text x="869" y="36" fill="#694394" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold">Pruning</text>
+  <g transform="translate(986.00 29.00)" stroke="#132e46" fill="white" stroke-width="2.5" stroke-linejoin="round">
     <polygon points="-6,-6 6,-6 6,6 -6,6" />
   </g>
-  <text x="1004" y="36" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold">Original</text>
-  <text x="560" y="552" fill="#132e46" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="normal">Я разнёс близкие маркеры и соединил их с исходными координатами (серые точки).</text>
+  <text x="1003" y="36" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold">Original</text>
+  <text x="560" y="552" fill="#132e46" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="normal">Я объединил 60 случайных ортогонализаций в одну группу. Серые линии ведут к исходным координатам.</text>
   <line x1="110.00" y1="98.00" x2="110.00" y2="438.00" stroke="#dce5ec" stroke-width="1.4" />
   <text x="110.0" y="466" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="normal">−5</text>
   <line x1="226.67" y1="98.00" x2="226.67" y2="438.00" stroke="#dce5ec" stroke-width="1.4" />
@@ -284,335 +272,335 @@
   <circle cx="769.00" cy="209.66" r="2.7" fill="#526778" />
   <circle cx="767.35" cy="208.48" r="2.7" fill="#526778" />
   <circle cx="768.61" cy="209.36" r="2.7" fill="#526778" />
-  <g transform="translate(842.46 194.12)" stroke="#132e46" fill="white" stroke-width="2.5" stroke-linejoin="round" id="llama-O--1" data-anchor="822.46 194.12">
+  <g transform="translate(842.46 194.12)" stroke="#132e46" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="O" id="point-58c2449a346208e9" data-anchor="822.46 194.12">
     <polygon points="-6,-6 6,-6 6,6 -6,6" />
   </g>
-  <g transform="translate(822.36 213.27)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" id="llama-P-0" data-anchor="822.36 193.27">
+  <g transform="translate(822.36 213.27)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="P" id="point-9ad574fe5dd68fbf" data-anchor="822.36 193.27">
     <polygon points="0,-8 -7,0 0,8 7,0" />
   </g>
-  <g transform="translate(804.65 199.89)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" id="llama-P-1" data-anchor="821.97 189.89">
+  <g transform="translate(804.65 199.89)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="P" id="point-cf0b64c6f5d35078" data-anchor="821.97 189.89">
     <polygon points="0,-8 -7,0 0,8 7,0" />
   </g>
-  <g transform="translate(802.32 180.48)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" id="llama-P-2" data-anchor="821.64 185.65">
+  <g transform="translate(802.32 180.48)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="P" id="point-e84c8864e07ad5c0" data-anchor="821.64 185.65">
     <polygon points="0,-8 -7,0 0,8 7,0" />
   </g>
-  <g transform="translate(831.19 179.49)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" id="llama-A-0" data-anchor="831.19 199.49">
+  <g transform="translate(831.19 179.49)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" data-group="A" id="point-361eff8b1de6c5a6" data-anchor="831.19 199.49">
     <circle r="6" />
   </g>
-  <g transform="translate(857.15 205.14)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" id="llama-A-1" data-anchor="828.18 197.37">
+  <g transform="translate(857.15 205.14)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" data-group="A" id="point-1be894c433bf2150" data-anchor="828.18 197.37">
     <circle r="6" />
   </g>
-  <g transform="translate(841.52 223.47)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" id="llama-A-2" data-anchor="836.34 204.15">
+  <g transform="translate(841.52 223.47)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" data-group="A" id="point-f059e8d185d06189" data-anchor="836.34 204.15">
     <circle r="6" />
   </g>
-  <g transform="translate(804.12 220.88)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" id="llama-S-0" data-anchor="825.33 199.66">
+  <g transform="translate(804.12 220.88)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" data-group="S" id="point-eda1a2e222782faf" data-anchor="825.33 199.66">
     <polygon points="0,-7 -7,5 7,5" />
   </g>
-  <g transform="translate(825.17 232.91)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" id="llama-S-1" data-anchor="825.17 197.91">
+  <g transform="translate(825.17 232.91)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" data-group="S" id="point-430dbc0d0e516f65" data-anchor="825.17 197.91">
     <polygon points="0,-7 -7,5 7,5" />
   </g>
-  <g transform="translate(854.14 176.70)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" id="llama-S-2" data-anchor="829.39 201.45">
+  <g transform="translate(854.14 176.70)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" data-group="S" id="point-b442875cf2b6683f" data-anchor="829.39 201.45">
     <polygon points="0,-7 -7,5 7,5" />
   </g>
-  <g transform="translate(679.67 173.59)" stroke="#132e46" fill="white" stroke-width="2.5" stroke-linejoin="round" id="qwen-O--1" data-anchor="669.67 156.27">
+  <g transform="translate(679.67 173.59)" stroke="#132e46" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="O" id="point-7631fa2f7cd36ce4" data-anchor="669.67 156.27">
     <polygon points="-6,-6 6,-6 6,6 -6,6" />
   </g>
-  <g transform="translate(659.58 172.75)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" id="qwen-P-0" data-anchor="669.58 155.43">
+  <g transform="translate(659.58 172.75)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="P" id="point-d35efb6de3d69ffc" data-anchor="669.58 155.43">
     <polygon points="0,-8 -7,0 0,8 7,0" />
   </g>
-  <g transform="translate(649.89 157.23)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" id="qwen-P-1" data-anchor="669.21 152.05">
+  <g transform="translate(649.89 157.23)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="P" id="point-91d24d7b79021365" data-anchor="669.21 152.05">
     <polygon points="0,-8 -7,0 0,8 7,0" />
   </g>
-  <g transform="translate(688.88 147.82)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" id="qwen-P-2" data-anchor="668.88 147.82">
+  <g transform="translate(688.88 147.82)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="P" id="point-03f2a7645c9ee3ac" data-anchor="668.88 147.82">
     <polygon points="0,-8 -7,0 0,8 7,0" />
   </g>
-  <g transform="translate(660.53 139.38)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" id="qwen-A-0" data-anchor="670.53 156.70">
+  <g transform="translate(660.53 139.38)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" data-group="A" id="point-60e2a95022668043" data-anchor="670.53 156.70">
     <circle r="6" />
   </g>
-  <g transform="translate(696.68 164.15)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" id="qwen-A-1" data-anchor="677.36 158.97">
+  <g transform="translate(696.68 164.15)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" data-group="A" id="point-6f0f67e0148c26e3" data-anchor="677.36 158.97">
     <circle r="6" />
   </g>
-  <g transform="translate(677.38 127.32)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" id="qwen-A-2" data-anchor="669.61 156.29">
+  <g transform="translate(677.38 127.32)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" data-group="A" id="point-5ab7ec5aa1be442f" data-anchor="669.61 156.29">
     <circle r="6" />
   </g>
-  <g transform="translate(670.43 191.67)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" id="qwen-S-0" data-anchor="670.43 156.67">
+  <g transform="translate(670.43 191.67)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" data-group="S" id="point-c3b9c5a32068abb6" data-anchor="670.43 156.67">
     <polygon points="0,-7 -7,5 7,5" />
   </g>
-  <g transform="translate(699.54 184.53)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" id="qwen-S-1" data-anchor="674.79 159.78">
+  <g transform="translate(699.54 184.53)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" data-group="S" id="point-2b7d0e735b1bfa11" data-anchor="674.79 159.78">
     <polygon points="0,-7 -7,5 7,5" />
   </g>
-  <g transform="translate(639.30 173.79)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" id="qwen-S-2" data-anchor="669.61 156.29">
+  <g transform="translate(639.30 173.79)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" data-group="S" id="point-d74b340f8ba29fcb" data-anchor="669.61 156.29">
     <polygon points="0,-7 -7,5 7,5" />
   </g>
-  <g transform="translate(1028.97 378.15)" stroke="#132e46" fill="white" stroke-width="2.5" stroke-linejoin="round" id="mistral-O--1" data-anchor="1008.97 378.15">
+  <g transform="translate(1028.97 378.15)" stroke="#132e46" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="O" id="point-aee6f105c882d0f4" data-anchor="1008.97 378.15">
     <polygon points="-6,-6 6,-6 6,6 -6,6" />
   </g>
-  <g transform="translate(1018.86 394.62)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" id="mistral-P-0" data-anchor="1008.86 377.30">
+  <g transform="translate(1018.86 394.62)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="P" id="point-59642d0422b0e1f2" data-anchor="1008.86 377.30">
     <polygon points="0,-8 -7,0 0,8 7,0" />
   </g>
-  <g transform="translate(998.48 391.23)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" id="mistral-P-1" data-anchor="1008.48 373.91">
+  <g transform="translate(998.48 391.23)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="P" id="point-b7e2b3a28759e6d8" data-anchor="1008.48 373.91">
     <polygon points="0,-8 -7,0 0,8 7,0" />
   </g>
-  <g transform="translate(988.80 374.84)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" id="mistral-P-2" data-anchor="1008.12 369.66">
+  <g transform="translate(988.80 374.84)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="P" id="point-8263205f90b7e8c9" data-anchor="1008.12 369.66">
     <polygon points="0,-8 -7,0 0,8 7,0" />
   </g>
-  <g transform="translate(1015.60 360.47)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" id="mistral-A-0" data-anchor="1010.42 379.79">
+  <g transform="translate(1015.60 360.47)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" data-group="A" id="point-bcef3fc25fd66258" data-anchor="1010.42 379.79">
     <circle r="6" />
   </g>
-  <g transform="translate(997.25 357.27)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" id="mistral-A-1" data-anchor="1009.75 378.93">
+  <g transform="translate(997.25 357.27)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" data-group="A" id="point-aa2639f7d7302815" data-anchor="1009.75 378.93">
     <circle r="6" />
   </g>
-  <g transform="translate(1040.02 396.32)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" id="mistral-A-2" data-anchor="1009.71 378.82">
+  <g transform="translate(1040.02 396.32)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" data-group="A" id="point-67021c4c8e3532ad" data-anchor="1009.71 378.82">
     <circle r="6" />
   </g>
-  <g transform="translate(1018.67 413.21)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" id="mistral-S-0" data-anchor="1009.62 379.41">
+  <g transform="translate(1018.67 413.21)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" data-group="S" id="point-53678d89311170ea" data-anchor="1009.62 379.41">
     <polygon points="0,-7 -7,5 7,5" />
   </g>
-  <g transform="translate(1000.23 412.54)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" id="mistral-S-1" data-anchor="1009.29 378.74">
+  <g transform="translate(1000.23 412.54)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" data-group="S" id="point-0cfe914c713cc967" data-anchor="1009.29 378.74">
     <polygon points="0,-7 -7,5 7,5" />
   </g>
-  <g transform="translate(984.63 403.43)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" id="mistral-S-2" data-anchor="1009.38 378.68">
+  <g transform="translate(984.63 403.43)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" data-group="S" id="point-d170dafacac35e69" data-anchor="1009.38 378.68">
     <polygon points="0,-7 -7,5 7,5" />
   </g>
-  <g transform="translate(199.60 325.90)" stroke="#132e46" fill="white" stroke-width="2.5" stroke-linejoin="round" id="olmo-O--1" data-anchor="182.28 315.90">
+  <g transform="translate(199.60 325.90)" stroke="#132e46" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="O" id="point-b8d949e82b12293a" data-anchor="182.28 315.90">
     <polygon points="-6,-6 6,-6 6,6 -6,6" />
   </g>
-  <g transform="translate(182.19 335.06)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" id="olmo-P-0" data-anchor="182.19 315.06">
+  <g transform="translate(182.19 335.06)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="P" id="point-c70823377b4f325d" data-anchor="182.19 315.06">
     <polygon points="0,-8 -7,0 0,8 7,0" />
   </g>
-  <g transform="translate(164.47 321.69)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" id="olmo-P-1" data-anchor="181.79 311.69">
+  <g transform="translate(164.47 321.69)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="P" id="point-ff1dac59aab56fdb" data-anchor="181.79 311.69">
     <polygon points="0,-8 -7,0 0,8 7,0" />
   </g>
-  <g transform="translate(161.95 302.34)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" id="olmo-P-2" data-anchor="181.27 307.52">
+  <g transform="translate(161.95 302.34)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="P" id="point-3038f47fc760a344" data-anchor="181.27 307.52">
     <polygon points="0,-8 -7,0 0,8 7,0" />
   </g>
-  <g transform="translate(182.27 295.95)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" id="olmo-A-0" data-anchor="182.27 315.95">
+  <g transform="translate(182.27 295.95)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" data-group="A" id="point-e60bc4226692f0ff" data-anchor="182.27 315.95">
     <circle r="6" />
   </g>
-  <g transform="translate(203.47 294.74)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" id="olmo-A-1" data-anchor="182.26 315.95">
+  <g transform="translate(203.47 294.74)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" data-group="A" id="point-0f89ddd117d71c73" data-anchor="182.26 315.95">
     <circle r="6" />
   </g>
-  <g transform="translate(199.75 346.27)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" id="olmo-A-2" data-anchor="182.25 315.96">
+  <g transform="translate(199.75 346.27)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" data-group="A" id="point-10f8d0978ba54219" data-anchor="182.25 315.96">
     <circle r="6" />
   </g>
-  <g transform="translate(164.77 346.24)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" id="olmo-S-0" data-anchor="182.27 315.93">
+  <g transform="translate(164.77 346.24)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" data-group="S" id="point-f21d88aff1d68e5e" data-anchor="182.27 315.93">
     <polygon points="0,-7 -7,5 7,5" />
   </g>
-  <g transform="translate(147.25 315.92)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" id="olmo-S-1" data-anchor="182.25 315.92">
+  <g transform="translate(147.25 315.92)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" data-group="S" id="point-afef42d6f3f42fd9" data-anchor="182.25 315.92">
     <polygon points="0,-7 -7,5 7,5" />
   </g>
-  <g transform="translate(220.87 326.29)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" id="olmo-S-2" data-anchor="182.24 315.94">
+  <g transform="translate(220.87 326.29)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" data-group="S" id="point-4e2246cb49f4c388" data-anchor="182.24 315.94">
     <polygon points="0,-7 -7,5 7,5" />
   </g>
-  <g transform="translate(787.26 208.42)" stroke="#132e46" fill="white" stroke-width="2.5" stroke-linejoin="round" id="granite-O--1" data-anchor="767.26 208.42">
+  <g transform="translate(787.26 208.42)" stroke="#132e46" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="O" id="point-92fa6a7d4ad43158" data-anchor="767.26 208.42">
     <polygon points="-6,-6 6,-6 6,6 -6,6" />
   </g>
-  <g transform="translate(777.16 224.89)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" id="granite-P-0" data-anchor="767.16 207.57">
+  <g transform="translate(777.16 224.89)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="P" id="point-7f26691c30da6c01" data-anchor="767.16 207.57">
     <polygon points="0,-8 -7,0 0,8 7,0" />
   </g>
-  <g transform="translate(756.76 221.51)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" id="granite-P-1" data-anchor="766.76 204.19">
+  <g transform="translate(756.76 221.51)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="P" id="point-148ac56ca4ca24f1" data-anchor="766.76 204.19">
     <polygon points="0,-8 -7,0 0,8 7,0" />
   </g>
-  <g transform="translate(747.06 205.17)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" id="granite-P-2" data-anchor="766.37 200.00">
+  <g transform="translate(747.06 205.17)" stroke="#694394" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="P" id="point-8631e74a9848d5ea" data-anchor="766.37 200.00">
     <polygon points="0,-8 -7,0 0,8 7,0" />
   </g>
-  <g transform="translate(762.67 189.30)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" id="granite-A-0" data-anchor="767.85 208.61">
+  <g transform="translate(762.67 189.30)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" data-group="A" id="point-a713806309a8ef27" data-anchor="767.85 208.61">
     <circle r="6" />
   </g>
-  <g transform="translate(781.33 187.30)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" id="granite-A-1" data-anchor="768.83 208.95">
+  <g transform="translate(781.33 187.30)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" data-group="A" id="point-dfb18a2b54b5aa2d" data-anchor="768.83 208.95">
     <circle r="6" />
   </g>
-  <g transform="translate(768.34 243.69)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" id="granite-A-2" data-anchor="768.34 208.69">
+  <g transform="translate(768.34 243.69)" stroke="#b43b13" fill="#b43b13" stroke-width="2.5" stroke-linejoin="round" data-group="A" id="point-d8281bcc54681a86" data-anchor="768.34 208.69">
     <circle r="6" />
   </g>
-  <g transform="translate(749.95 238.87)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" id="granite-S-0" data-anchor="767.45 208.56">
+  <g transform="translate(749.95 238.87)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" data-group="S" id="point-677054b63e229837" data-anchor="767.45 208.56">
     <polygon points="0,-7 -7,5 7,5" />
   </g>
-  <g transform="translate(733.92 217.99)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" id="granite-S-1" data-anchor="767.73 208.93">
+  <g transform="translate(733.92 217.99)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" data-group="S" id="point-54c3f2757979057a" data-anchor="767.73 208.93">
     <polygon points="0,-7 -7,5 7,5" />
   </g>
-  <g transform="translate(742.77 183.82)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" id="granite-S-2" data-anchor="767.52 208.57">
+  <g transform="translate(742.77 183.82)" stroke="#862452" fill="#862452" stroke-width="2.5" stroke-linejoin="round" data-group="S" id="point-300fa8b374dc2ef3" data-anchor="767.52 208.57">
     <polygon points="0,-7 -7,5 7,5" />
   </g>
-  <g transform="translate(819.54 161.17)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="llama-RA_low-0" data-anchor="829.89 199.81">
+  <g transform="translate(819.54 161.17)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-6c30cc667cc38070" data-anchor="829.89 199.81">
     <circle r="6" />
   </g>
-  <g transform="translate(866.33 222.01)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="llama-RA_high-0" data-anchor="836.02 204.51">
+  <g transform="translate(866.33 222.01)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-cb72e1addd98d678" data-anchor="836.02 204.51">
     <circle r="6" />
   </g>
-  <g transform="translate(838.45 153.79)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="llama-RA_low-1" data-anchor="826.80 197.26">
+  <g transform="translate(838.45 153.79)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-e4fb9e4eb1cb2265" data-anchor="826.80 197.26">
     <circle r="6" />
   </g>
-  <g transform="translate(871.07 188.59)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="llama-RA_high-1" data-anchor="832.44 198.94">
+  <g transform="translate(871.07 188.59)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-758c1ae88c1417fa" data-anchor="832.44 198.94">
     <circle r="6" />
   </g>
-  <g transform="translate(854.08 237.66)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="llama-RA_low-2" data-anchor="834.08 203.01">
+  <g transform="translate(854.08 237.66)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-f9c557060e2d3918" data-anchor="834.08 203.01">
     <circle r="6" />
   </g>
-  <g transform="translate(885.31 212.02)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="llama-RA_high-2" data-anchor="845.31 212.02">
+  <g transform="translate(885.31 212.02)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-271c631dafd62580" data-anchor="845.31 212.02">
     <circle r="6" />
   </g>
-  <g transform="translate(803.04 241.21)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="llama-RS_low-0" data-anchor="825.54 202.24">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(841.96 251.94)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="llama-RS_high-0" data-anchor="829.02 203.64">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(792.92 164.58)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="llama-RS_low-1" data-anchor="824.74 196.40">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(865.25 159.48)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="llama-RS_high-1" data-anchor="826.35 198.37">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(871.62 242.82)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="llama-RS_low-2" data-anchor="829.20 200.39">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(818.65 253.53)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="llama-RS_high-2" data-anchor="831.60 205.24">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(639.28 138.79)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="qwen-RA_low-0" data-anchor="669.59 156.29">
+  <g transform="translate(803.04 241.21)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-91846c51732d072e" data-anchor="825.54 202.24">
     <circle r="6" />
   </g>
-  <g transform="translate(652.74 122.76)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="qwen-RA_high-0" data-anchor="672.74 157.40">
+  <g transform="translate(841.96 251.94)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-bc37f97636390fea" data-anchor="829.02 203.64">
     <circle r="6" />
   </g>
-  <g transform="translate(708.52 148.95)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="qwen-RA_low-1" data-anchor="674.72 158.01">
+  <g transform="translate(792.92 164.58)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-fcf1ff31a303b854" data-anchor="824.74 196.40">
     <circle r="6" />
   </g>
-  <g transform="translate(716.72 169.53)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="qwen-RA_high-1" data-anchor="682.91 160.47">
+  <g transform="translate(865.25 159.48)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-bf506ac02bf7f24b" data-anchor="826.35 198.37">
     <circle r="6" />
   </g>
-  <g transform="translate(649.62 190.98)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="qwen-RA_low-2" data-anchor="669.62 156.34">
+  <g transform="translate(871.62 242.82)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-18e5c84593cd737b" data-anchor="829.20 200.39">
     <circle r="6" />
   </g>
-  <g transform="translate(700.82 129.06)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="qwen-RA_high-2" data-anchor="672.54 157.35">
+  <g transform="translate(818.65 253.53)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-86e663ce74ddda1b" data-anchor="831.60 205.24">
     <circle r="6" />
   </g>
-  <g transform="translate(629.68 156.25)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="qwen-RS_low-0" data-anchor="669.68 156.25">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(685.69 206.26)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="qwen-RS_high-0" data-anchor="672.75 157.96">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(660.86 207.35)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="qwen-RS_low-1" data-anchor="673.81 159.05">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(713.47 197.17)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="qwen-RS_high-1" data-anchor="678.12 161.81">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(634.33 120.99)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="qwen-RS_low-2" data-anchor="669.68 156.34">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(685.04 109.36)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="qwen-RS_high-2" data-anchor="672.09 157.66">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(975.10 387.18)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="mistral-RA_low-0" data-anchor="1008.91 378.12">
+  <g transform="translate(639.28 138.79)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-26de9191584179d8" data-anchor="669.59 156.29">
     <circle r="6" />
   </g>
-  <g transform="translate(1034.36 360.60)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="mistral-RA_high-0" data-anchor="1013.15 381.81">
+  <g transform="translate(652.74 122.76)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-a80472a1b56945cf" data-anchor="672.74 157.40">
     <circle r="6" />
   </g>
-  <g transform="translate(1008.88 343.18)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="mistral-RA_low-1" data-anchor="1008.88 378.18">
+  <g transform="translate(708.52 148.95)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-032b9ad42095488b" data-anchor="674.72 158.01">
     <circle r="6" />
   </g>
-  <g transform="translate(1053.38 382.01)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="mistral-RA_high-1" data-anchor="1013.38 382.01">
+  <g transform="translate(716.72 169.53)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-bdd4ecf6270b87cb" data-anchor="682.91 160.47">
     <circle r="6" />
   </g>
-  <g transform="translate(970.34 367.83)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="mistral-RA_low-2" data-anchor="1008.97 378.19">
+  <g transform="translate(649.62 190.98)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-daf9f3e8f6c038d6" data-anchor="669.62 156.34">
     <circle r="6" />
   </g>
-  <g transform="translate(1035.79 420.53)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="mistral-RA_high-2" data-anchor="1013.29 381.56">
+  <g transform="translate(700.82 129.06)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-8409ea68565e1d80" data-anchor="672.54 157.35">
     <circle r="6" />
   </g>
-  <g transform="translate(980.70 349.94)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="mistral-RS_low-0" data-anchor="1008.99 378.22">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(1032.86 342.32)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="mistral-RS_high-0" data-anchor="1010.36 381.29">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(983.95 421.46)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="mistral-RS_low-1" data-anchor="1008.95 378.16">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(1053.96 356.60)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="mistral-RS_high-1" data-anchor="1010.66 381.60">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(965.65 403.11)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="mistral-RS_low-2" data-anchor="1008.95 378.11">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(1057.91 407.44)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="mistral-RS_high-2" data-anchor="1010.28 379.94">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(182.25 355.93)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="olmo-RA_low-0" data-anchor="182.25 315.93">
+  <g transform="translate(629.68 156.25)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-754339ebb2e72400" data-anchor="669.68 156.25">
     <circle r="6" />
   </g>
-  <g transform="translate(233.85 312.20)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="olmo-RA_high-0" data-anchor="213.85 312.20">
+  <g transform="translate(685.69 206.26)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-996d32cec5fdcc75" data-anchor="672.75 157.96">
     <circle r="6" />
   </g>
-  <g transform="translate(147.60 335.93)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="olmo-RA_low-1" data-anchor="182.24 315.93">
+  <g transform="translate(660.86 207.35)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-0eaf319c8334f227" data-anchor="673.81 159.05">
     <circle r="6" />
   </g>
-  <g transform="translate(224.05 294.76)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="olmo-RA_high-1" data-anchor="214.05 312.08">
+  <g transform="translate(713.47 197.17)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-c42ffebe2d90abd4" data-anchor="678.12 161.81">
     <circle r="6" />
   </g>
-  <g transform="translate(162.21 281.30)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="olmo-RA_low-2" data-anchor="182.21 315.94">
+  <g transform="translate(634.33 120.99)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-3770bb9bf7190eb5" data-anchor="669.68 156.34">
     <circle r="6" />
   </g>
-  <g transform="translate(182.62 275.92)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="olmo-RA_high-2" data-anchor="182.62 315.92">
+  <g transform="translate(685.04 109.36)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-303befa22b6ce733" data-anchor="672.09 157.66">
     <circle r="6" />
   </g>
-  <g transform="translate(143.28 293.41)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="olmo-RS_low-0" data-anchor="182.25 315.91">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(238.13 333.59)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="olmo-RS_high-0" data-anchor="203.49 313.59">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(217.64 351.26)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="olmo-RS_low-1" data-anchor="182.28 315.91">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(203.47 273.59)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="olmo-RS_high-1" data-anchor="203.47 313.59">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(196.51 369.04)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="olmo-RS_low-2" data-anchor="182.28 315.91">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(223.34 267.45)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="olmo-RS_high-2" data-anchor="195.84 315.08">
-    <polygon points="0,-7 -7,5 7,5" />
-  </g>
-  <g transform="translate(757.08 169.84)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="granite-RA_low-0" data-anchor="767.43 208.48">
+  <g transform="translate(975.10 387.18)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-e2f3d33f6eaaf8e7" data-anchor="1008.91 378.12">
     <circle r="6" />
   </g>
-  <g transform="translate(783.15 257.45)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="granite-RA_high-0" data-anchor="770.21 209.15">
+  <g transform="translate(1034.36 360.60)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-fb5cbffea1b7fe28" data-anchor="1013.15 381.81">
     <circle r="6" />
   </g>
-  <g transform="translate(754.76 256.96)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="granite-RA_low-1" data-anchor="767.70 208.67">
+  <g transform="translate(1008.88 343.18)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-a406621618714504" data-anchor="1008.88 378.18">
     <circle r="6" />
   </g>
-  <g transform="translate(772.44 160.04)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="granite-RA_high-1" data-anchor="772.44 210.04">
+  <g transform="translate(1053.38 382.01)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-f3c77550177de3ad" data-anchor="1013.38 382.01">
     <circle r="6" />
   </g>
-  <g transform="translate(731.87 243.77)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="granite-RA_low-2" data-anchor="767.23 208.41">
+  <g transform="translate(970.34 367.83)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-8ddd13aaf6170750" data-anchor="1008.97 378.19">
     <circle r="6" />
   </g>
-  <g transform="translate(712.62 225.02)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="granite-RA_high-2" data-anchor="770.57 209.49">
+  <g transform="translate(1035.79 420.53)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-631a5bb963a20067" data-anchor="1013.29 381.56">
     <circle r="6" />
   </g>
-  <g transform="translate(739.75 160.77)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="granite-RS_low-0" data-anchor="767.25 208.41">
-    <polygon points="0,-7 -7,5 7,5" />
+  <g transform="translate(980.70 349.94)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-e46c01b8ffa71bb8" data-anchor="1008.99 378.22">
+    <circle r="6" />
   </g>
-  <g transform="translate(800.55 265.03)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="granite-RS_high-0" data-anchor="768.05 208.74">
-    <polygon points="0,-7 -7,5 7,5" />
+  <g transform="translate(1032.86 342.32)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-5b683307bdf734b8" data-anchor="1010.36 381.29">
+    <circle r="6" />
   </g>
-  <g transform="translate(767.38 273.54)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="granite-RS_low-1" data-anchor="767.38 208.54">
-    <polygon points="0,-7 -7,5 7,5" />
+  <g transform="translate(983.95 421.46)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-ab9fbfd47dc3b0ae" data-anchor="1008.95 378.16">
+    <circle r="6" />
   </g>
-  <g transform="translate(736.50 265.96)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="granite-RS_high-1" data-anchor="769.00 209.66">
-    <polygon points="0,-7 -7,5 7,5" />
+  <g transform="translate(1053.96 356.60)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-80eaee48c55045fa" data-anchor="1010.66 381.60">
+    <circle r="6" />
   </g>
-  <g transform="translate(750.53 145.69)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" id="granite-RS_low-2" data-anchor="767.35 208.48">
-    <polygon points="0,-7 -7,5 7,5" />
+  <g transform="translate(965.65 403.11)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-ae6379fc7bc9c3f8" data-anchor="1008.95 378.11">
+    <circle r="6" />
   </g>
-  <g transform="translate(785.43 146.57)" stroke="#2459a3" fill="white" stroke-width="2.5" stroke-linejoin="round" id="granite-RS_high-2" data-anchor="768.61 209.36">
-    <polygon points="0,-7 -7,5 7,5" />
+  <g transform="translate(1057.91 407.44)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-a613ee7ff5d7002a" data-anchor="1010.28 379.94">
+    <circle r="6" />
+  </g>
+  <g transform="translate(182.25 355.93)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-b4571bfcb21754d8" data-anchor="182.25 315.93">
+    <circle r="6" />
+  </g>
+  <g transform="translate(233.85 312.20)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-8ca556e0c4cb9f2c" data-anchor="213.85 312.20">
+    <circle r="6" />
+  </g>
+  <g transform="translate(147.60 335.93)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-5cc07f5abbf40255" data-anchor="182.24 315.93">
+    <circle r="6" />
+  </g>
+  <g transform="translate(224.05 294.76)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-c5b5d05a220c0e4e" data-anchor="214.05 312.08">
+    <circle r="6" />
+  </g>
+  <g transform="translate(162.21 281.30)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-58fd428b68a2caba" data-anchor="182.21 315.94">
+    <circle r="6" />
+  </g>
+  <g transform="translate(182.62 275.92)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-2c844edad303325b" data-anchor="182.62 315.92">
+    <circle r="6" />
+  </g>
+  <g transform="translate(143.28 293.41)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-6cdd2247888c728e" data-anchor="182.25 315.91">
+    <circle r="6" />
+  </g>
+  <g transform="translate(238.13 333.59)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-b504e81581e535a4" data-anchor="203.49 313.59">
+    <circle r="6" />
+  </g>
+  <g transform="translate(217.64 351.26)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-5dbceaa241d1763c" data-anchor="182.28 315.91">
+    <circle r="6" />
+  </g>
+  <g transform="translate(203.47 273.59)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-4bd6df0b9032bb4f" data-anchor="203.47 313.59">
+    <circle r="6" />
+  </g>
+  <g transform="translate(196.51 369.04)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-8d1436ca6eea005d" data-anchor="182.28 315.91">
+    <circle r="6" />
+  </g>
+  <g transform="translate(223.34 267.45)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-a65374084fff2e02" data-anchor="195.84 315.08">
+    <circle r="6" />
+  </g>
+  <g transform="translate(757.08 169.84)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-170535bb5b601e0d" data-anchor="767.43 208.48">
+    <circle r="6" />
+  </g>
+  <g transform="translate(783.15 257.45)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-950a0c3fd0e422b4" data-anchor="770.21 209.15">
+    <circle r="6" />
+  </g>
+  <g transform="translate(754.76 256.96)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-813a217f98ca90a9" data-anchor="767.70 208.67">
+    <circle r="6" />
+  </g>
+  <g transform="translate(772.44 160.04)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-8d3c47a725f92417" data-anchor="772.44 210.04">
+    <circle r="6" />
+  </g>
+  <g transform="translate(731.87 243.77)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-505b278f1041a5e8" data-anchor="767.23 208.41">
+    <circle r="6" />
+  </g>
+  <g transform="translate(712.62 225.02)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-237811d171493cdd" data-anchor="770.57 209.49">
+    <circle r="6" />
+  </g>
+  <g transform="translate(739.75 160.77)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-fdffc46256cc2e6d" data-anchor="767.25 208.41">
+    <circle r="6" />
+  </g>
+  <g transform="translate(800.55 265.03)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-11145b2b8d1dcbb9" data-anchor="768.05 208.74">
+    <circle r="6" />
+  </g>
+  <g transform="translate(767.38 273.54)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-43a3cab5c12035d1" data-anchor="767.38 208.54">
+    <circle r="6" />
+  </g>
+  <g transform="translate(736.50 265.96)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-bd53373c6ebbd68a" data-anchor="769.00 209.66">
+    <circle r="6" />
+  </g>
+  <g transform="translate(750.53 145.69)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-83892be9413c1c92" data-anchor="767.35 208.48">
+    <circle r="6" />
+  </g>
+  <g transform="translate(785.43 146.57)" stroke="#006f69" fill="white" stroke-width="2.5" stroke-linejoin="round" data-group="R" id="point-f278e39ae5bf9aed" data-anchor="768.61 209.36">
+    <circle r="6" />
   </g>
   <text x="828.8632039369221" y="125.30944500050308" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold">Llama</text>
   <text x="672.1784725841396" y="82.87417881642028" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold">Qwen</text>

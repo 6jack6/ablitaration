@@ -1,5 +1,6 @@
 import re
 import unittest
+from collections import Counter
 from itertools import combinations
 from math import dist
 from unittest.mock import patch
@@ -22,8 +23,8 @@ class DetectorFiguresTest(unittest.TestCase):
             rows = [r for r in self.rows if r["family"] == family]
             self.assertEqual(len(rows), 22)
             self.assertEqual(
-                {r["variant"] for r in rows},
-                {"O", "P", "A", "S", "RA_low", "RA_high", "RS_low", "RS_high"},
+                Counter(map(fig.display_group, rows)),
+                {"O": 1, "P": 3, "A": 3, "S": 3, "R": 12},
             )
             self.assertFalse(any(r["series"] == 3 for r in rows))
 
@@ -34,9 +35,28 @@ class DetectorFiguresTest(unittest.TestCase):
         np.testing.assert_allclose(np.cov(xy.T, ddof=0), np.diag(8 * ratio), atol=1e-12)
 
     def test_markers(self):
-        expected = {f"{r['family']}-{r['variant']}-{r['series']}" for r in self.rows}
+        expected = {f"point-{r['sha256'][:16]}" for r in self.rows}
         for chart in (fig.pca_chart, fig.d2_chart):
-            points = chart(self.rows).findall("g[@id]")
+            root = chart(self.rows)
+            points = root.findall("g[@id]")
+            legend = [node for node in root.findall("g") if "id" not in node.attrib]
+            self.assertEqual(len(legend), 5)
+            random_points = [p for p in points if p.get("data-group") == "R"]
+            self.assertEqual(len(random_points), 60)
+            for point in random_points:
+                self.assertEqual(point.get("stroke"), fig.TEAL)
+                self.assertEqual(point.get("fill"), "white")
+                self.assertIsNotNone(point.find("circle"))
+            self.assertEqual(
+                [node.text for node in root.findall("text")][:5],
+                [
+                    "Full abliteration",
+                    "Selective abliteration",
+                    "Случайная ортогонализация",
+                    "Pruning",
+                    "Original",
+                ],
+            )
             self.assertEqual({p.get("id") for p in points}, expected)
             self.assertEqual(len(points), 110)
             positions = [

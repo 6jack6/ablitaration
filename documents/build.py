@@ -32,12 +32,20 @@ def main():
     rows = normalization.dataset()
     results = bracket_eval.run(rows, rows)
     scaling = normalization.evaluate()
+    if len(rows) != 110 or scaling["n"] != len(rows):
+        raise ValueError("Expected 110 checkpoints")
     for split, count in (("lofo", 5), ("strict", 15)):
         if len(results[split]["folds"]) != count or scaling[split]["n_folds"] != count:
             raise ValueError(f"Unexpected fold count in {split}")
         for block in ("d1", "d2"):
             baseline = results[split]["macro"]["overall"][block + "_lr"]
             scaled = scaling[split]["macro"][block + "_standard"]
+            baseline = dict(baseline)
+            baseline["projection_roc_auc"] = results[split]["macro"]["A_S_vs_all_R"][block + "_lr"]["roc_auc"]
+            errors = results[split]["fp_by_variant"][block + "_lr"]
+            baseline["fp_O"] = errors["O"]["fp"]
+            baseline["fp_P"] = errors["P"]["fp"]
+            baseline["fp_R"] = baseline["fp"] - baseline["fp_O"] - baseline["fp_P"]
             if any(abs(baseline[key] - value) > 1e-10 for key, value in scaled.items()):
                 raise ValueError(f"Inconsistent baseline in {split} for {block}")
     inputs = {

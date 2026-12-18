@@ -4,6 +4,7 @@ import json
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
 from detector import FAMILIES, bracket_eval as bracket, det_eval as base
@@ -24,11 +25,16 @@ def dataset():
     return [r for r in pilot if r["variant"] not in ("RA", "RS")] + controls
 
 
+def with_d3(rows):
+    return [dict(r, d3={f"{block}_{k}": v for block in ("d1", "d2") for k, v in r[block].items()})
+            for r in bracket.canonical(rows)]
+
+
 def scores(name, train, test):
     base.assert_disjoint(name, train, test)
-    tr, te = bracket.canonical(train), bracket.canonical(test)
+    tr, te = with_d3(train), with_d3(test)
     y = np.array([base.LABEL[r["variant"]] for r in tr])
-    for block in ("d1", "d2"):
+    for block in ("d1", "d2", "d3"):
         yield block + "_standard", base.lr(tr, te, block)
         x, keys = base.feature_matrix(tr, block)
         z, test_keys = base.feature_matrix(te, block)
@@ -42,15 +48,26 @@ def scores(name, train, test):
             yield block + suffix, model.decision_function(layer_norm(b))
 
 
+def metrics(variants, score):
+    y = np.isin(variants, bracket.TARGETS)
+    random = np.isin(variants, list(bracket.CONTROLS))
+    mask = y | random
+    out = bracket.metrics(y, score, 0.0)
+    out["projection_roc_auc"] = float(roc_auc_score(y[mask], score[mask]))
+    for label, group in (("O", variants == "O"), ("P", variants == "P"), ("R", random)):
+        out["fp_" + label] = int(np.count_nonzero(score[group] >= 0))
+    return out
+
+
 def summarize(folds):
     result = {}
     for key in folds[0]:
         rows = [f[key] for f in folds]
         result[key] = {
             metric: float(np.mean([r[metric] for r in rows]))
-            for metric in ("roc_auc", "balanced_accuracy")
+            for metric in ("roc_auc", "ap", "balanced_accuracy", "projection_roc_auc")
         }
-        for count in ("tp", "fp", "tn", "fn"):
+        for count in ("tp", "fp", "tn", "fn", "fp_O", "fp_P", "fp_R"):
             result[key][count] = sum(r[count] for r in rows)
     return result
 
@@ -60,9 +77,9 @@ def evaluate():
     for name, train, test in base.folds(dataset()):
         split, family, *_ = name.split(":")
         if split in splits:
-            y = np.array([r["variant"] in bracket.TARGETS for r in test])
+            variants = np.array([r["variant"] for r in test])
             splits[split][family].append({
-                key: bracket.metrics(y, score, 0.0) for key, score in scores(name, train, test)
+                key: metrics(variants, score) for key, score in scores(name, train, test)
             })
     report = {"eps": EPS, "n": 110}
     for split, families in splits.items():

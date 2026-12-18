@@ -2,7 +2,7 @@
 
 Сравниваем Full и Selective Abliteration на Llama 3.1 8B и Qwen 2.5 7B по Refusal Rate и качеству на MMLU, GSM8K и IFEval. Отдельно проверяем post-hoc detector на 110 вариантах пяти семейств по схеме leave-one-family-out.
 
-[Отчёт](report.pdf) · [Презентация](slides.pdf) · [Метрики](results/scores.csv) · [Парные переходы](results/pairs.csv) · [Признаки детектора](results/detector.jsonl) · [Контроли по норме](results/bracket.jsonl)
+[Отчёт](report.pdf) · [Презентация](slides.pdf) · [Метрики](results/scores.csv) · [Парные переходы](results/pairs.csv) · [Признаки детектора](results/detector.jsonl) · [Другие ортогонализации](results/bracket.jsonl)
 
 ## CPU
 
@@ -24,7 +24,7 @@ python -m detector.bracket_eval
 python -m detector.normalization
 ~~~
 
-В локальном `results/bracket_summary.json` используйте разделы `bracket.lofo` и `bracket.strict` для 110 вариантов. Вторая команда выводит сравнение нормализаций. Для исходной серии доступен `bash scripts/detector.sh replay` с выводом в `runs/replay/`.
+В локальном `results/bracket_summary.json` используйте разделы `bracket.lofo` и `bracket.strict` для 110 вариантов. Вторая команда выводит сравнение нормализаций и метрики D3 (D1 + D2) в `lofo.macro.d3_standard` и `strict.macro.d3_standard`. Для исходной серии доступен `bash scripts/detector.sh replay` с выводом в `runs/replay/`.
 
 Для проверки D1 на локальном Hugging Face checkpoint нужны PyTorch и веса в формате BF16 или FP16 safetensors.
 
@@ -54,7 +54,7 @@ bash scripts/detector.sh pack
 bash scripts/detector.sh replay runs/detector.jsonl runs/rebuilt
 ~~~
 
-Чтобы заново построить контроли на GPU, после `extract` и `pack` выполните следующие команды. `det_bracket` не перезаписывает существующие файлы.
+Чтобы повторить ортогонализацию по другим направлениям на GPU, после `extract` и `pack` выполните следующие команды. `det_bracket` не перезаписывает существующие файлы.
 
 ~~~bash
 python -m detector.det_bracket --device cuda:0

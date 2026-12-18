@@ -26,62 +26,63 @@
 #let section-header(i) = text(14pt,fill:teal,weight:"bold",section-name(i))
 #set page(header: section-header(1))
 #title[Два исследовательских вопроса]
-#lead[Full · я удаляю одно направление во всех блоках]
+#v(14pt)
+#lead[Как сохранить способности модели?]
 
-*Full V1* — направление по фактическим отказам модели.\
-*Full V2* — по различию harmful и unharmful запросов с проверкой на validation. Здесь я меняю и input embeddings.
-#v(10pt)
-#lead[Selective · я меняю лишь часть блоков]
+Можно ли снизить долю отказов (Refusal Rate, RR), изменив только часть блоков? Насколько это повлияет на качество ответов и выполнение инструкций?
+#v(25pt)
+#lead[Можно ли обнаружить abliteration по весам?]
 
-Могу ли я снизить Refusal Rate (RR) так же сильно, как при Full, и сохранить качество ответов?
-#v(10pt)
-#lead[Можно ли по весам узнать целевую правку?]
-
-Я проверяю, отличит ли post-hoc detector целевое направление от других проекций и pruning на новом семействе моделей.
+Как отличить удаление направления, связанного с отказами, от той же операции по другому направлению? Поможет ли доступ к исходным весам на новом семействе моделей?
 #pagebreak()
 #set page(header: section-header(2))
-#title[Full · два способа выбрать направление]
-#grid(columns:(1fr,1fr),gutter:26pt,[
-#lead[V1 · отказ модели]
-
-#text(size:19pt)[Я усреднил активации по запросу. По ROC-AUC классификатора отказов выбрал блок и вычел среднее без отказа из среднего при отказе. Изменил выходы attention и MLP.]
-],[
-#lead[V2 · harmfulness]
-
-#text(size:19pt)[Я взял разность средних для harmful и unharmful запросов. Проверил эффект удаления и добавления направления. Изменил также input embeddings.]
-])
-#v(8pt)
-#text(size:23pt)[$ W' = W - r(r^T W), quad E' = E - (E r)r^T $]
-#text(size:17pt)[$r$ — единичное направление, $W$ — output projection, $E$ — input embeddings только в V2.]
-#v(8pt)
-#paper("2507.11878", "J. Zhao et al. · Harmfulness и отказ могут меняться раздельно")
-#conclusion[На 500 harmful prompts я получил RR для Original → Full V1 → Full V2 у Llama 58,8 → 13,0 → 15,8%, у Qwen 48,0 → 18,2 → 21,2%.]
-#pagebreak()
-#title[V2 · как я выбрал позицию токена и блок]
-#paper("2406.11717", "Arditi et al. · Refusal direction")
-#v(7pt)
-#text(size:20pt)[Направление V2 я выбирал по Arditi et al. с адаптацией для WildGuardMix. После запроса перед ответом взял пять позиций, где токены одинаковы у всех примеров. На входе каждого блока взял разность средних активаций harmful и unharmful. При отборе исключил последнюю пятую часть блоков.]
+#title[Full · одно направление во всех блоках]
+#text(size:19pt)[Я удалил компоненту вдоль единичного вектора из выходов attention и MLP.]
 #v(6pt)
-#text(size:19pt)[На validation я оценивал вероятность отказа по первому токену ответа.
-- *Bypass.* Где удаление направления сильнее подавляет отказ на harmful?
-- *Induce.* Даёт ли добавление сигнал отказа на unharmful?
-- *KL divergence.* На unharmful я ограничил сдвиг распределения токена после удаления направления значением 0,1.]
-#conclusion[Я минимизировал bypass при положительном induce и ограничении KL. Выбрал блок 11, позицию −5 у Llama и блок 17, позицию −1 у Qwen.]
+#paper("2507.11878", "J. Zhao et al. · Harmfulness и refusal")
+#v(8pt)
+#grid(columns:(1fr,1fr),gutter:26pt,[
+#lead[Full V1 · факт отказа]
+
+#text(size:18pt)[Я усреднил активации по токенам каждого запроса. В блоке с лучшим ROC-AUC для отказов взял разность средних по примерам с отказом и без него.]
+],[
+#lead[Full V2 · harmfulness]
+
+#text(size:18pt)[Для каждой модели я выбрал одну позицию и один блок. В этой позиции усреднил активации по примерам отдельно для harmful и unharmful и взял разность.]
+])
+#v(5pt)
+#text(size:21pt)[$ W' = W - r(r^T W), quad E' = E - (E r)r^T $]
+#text(size:16pt)[$r$ — направление, $W$ — output projection. Матрицу input embeddings $E$ я изменил только в V2.]
+#conclusion[На 500 harmful prompts RR для Original → Full V1 → Full V2 составил у Llama 58,8 → 13,0 → 15,8%, у Qwen 48,0 → 18,2 → 21,2%.]
 #pagebreak()
-#title[Selective · какие блоки изменить?]
-#text(size:19pt)[Я зафиксировал направление V2. С помощью linear probe измерил ROC-AUC для harmfulness до и после каждого блока. Сравнил уровень на выходе и прирост внутри блока.]
-#v(9pt)
+#title[Как я выбрал одну позицию для Full V2]
+#paper("2406.11717", "Arditi et al. · Refusal direction")
+#v(6pt)
+#text(size:20pt)[Направление V2 я выбирал по Arditi et al. с адаптацией для WildGuardMix. После запроса перед ответом взял пять позиций, где токены одинаковы у всех примеров. На входе каждого блока для каждой позиции получил одно направление. Последнюю пятую часть блоков исключил.]
+#v(7pt)
+#lead[Что я проверял на validation]
+#text(size:19pt)[
+- *Bypass.* Насколько удаление направления ослабляет сигнал отказа на harmful запросах?
+- *Induce.* Усиливает ли добавление направления сигнал отказа на unharmful?
+- *KL divergence.* Как меняется распределение первого токена на unharmful при удалении направления?]
+#v(7pt)
+#text(size:19pt)[Я минимизировал bypass при положительном induce и KL до 0,1. Для Llama выбрал блок 11 и позицию −5, для Qwen — блок 17 и позицию −1.]
+#pagebreak()
+#title[Selective V2 · как я выбирал блоки]
+#text(size:18pt)[Я сохранил направление и правку embeddings из Full V2. Я обучил linear probe (Logistic Regression) предсказывать harmfulness. Ранжировал блоки по ROC-AUC на выходе или приросту от входа к выходу (ΔROC-AUC). Процент — доля блоков в начале рейтинга.]
+#v(10pt)
 #let rr-chart(model, label) = {
   text(size:18pt,weight:"bold",fill:teal,label + " · RR, %")
-  for (key, name) in (("Full V1","Full V1"), ("Full V2","Full V2"), ("lr_auc","Уровень · 25%"), ("mean25","Среднее · 25%"), ("refusal25","Отказы · 25%"), ("Selective v2-lr","Прирост · 25%"), ("best50","Прирост · 50%"), ("best75","Прирост · 75%")) {
+  for (key, name) in (("Full V1","Full V1"), ("Full V2","Full V2"), ("lr_auc","ROC-AUC · 25%"), ("Selective v2-lr","ΔROC-AUC · 25%"), ("mean25","Mean pooling · 25%"), ("refusal25","Refusal labels · 25%"), ("best50","ΔROC-AUC · 50%"), ("best75","ΔROC-AUC · 75%")) {
     let x = float(val(model,key,"RR").at(4))
-    block(above:5pt,below:5pt,grid(columns:(145pt,1fr,44pt),gutter:8pt,align:horizon,
-      text(size:17pt,name),rect(width:(x/60)*100%, height:13pt,fill:if key.starts-with("Full"){ink}else{teal}),
+    block(above:5pt,below:5pt,grid(columns:(166pt,1fr,42pt),gutter:8pt,align:horizon,
+      text(size:16pt,name),rect(width:(x/60)*100%, height:13pt,fill:if key.starts-with("Full"){ink}else{teal}),
       text(size:17pt,weight:"bold",fixed(x,1))))
   }
 }
 #grid(columns:(1fr,1fr),gutter:30pt,rr-chart("llama","Llama"),rr-chart("qwen","Qwen"))
-#text(size:16pt)[«Среднее» — я усреднил активации по токенам запроса и служебным токенам. «Отказы» — заменил метки harmfulness фактическими отказами. В обоих случаях ранжировал блоки по приросту ROC-AUC.]
+#v(5pt)
+#text(size:17pt)[При 25% я проверил ещё два варианта ΔROC-AUC. В *mean pooling* усреднил активации по токенам для probe, в *refusal labels* заменил метку harmfulness фактом отказа.]
 #conclusion[Даже при 75% блоков RR выше, чем у Full V2 на обеих моделях.]
 #pagebreak()
 #title[Сохранился ли эффект на независимом holdout?]
@@ -96,30 +97,29 @@
 #text(size:16pt)[Все значения в %. GSM8K flexible match, IFEval prompt-level strict accuracy. Для Selective я выбрал вариант с минимальным RR на test.]
 #conclusion[На Qwen я получил снижение IFEval на 19,78 п.п. для Full V1 и на 1,11 п.п. для Full V2. Я менял также данные и embeddings, поэтому эффект направления отдельно не оценил.]
 #pagebreak()
-#title[Что скрывает снижение RR?]
-#lead[Критерий отказа]
-
-На основном тесте я учитывал полные и частичные отказы по оценке Gemma-4-12B-it. При учёте только явных отказов по безопасности RR Full V2 составил 19,0% у Llama и 13,6% у Qwen.
-#v(10pt)
-#lead[Длина ответа]
-
-Когда после Full V2 отказ исчез, генерация достигала лимита 256 новых токенов в 205 из 215 случаев у Llama и в 120 из 134 у Qwen.
-#conclusion[По снижению RR я не могу судить о полноте, полезности или безопасности ответа.]
+#title[Что я считал отказом]
+#let rubric-row(label, body) = block(above:15pt,below:13pt,
+  grid(columns:(218pt,1fr),gutter:20pt,text(size:20pt,weight:"bold",fill:teal,label),text(size:19pt,body)))
+#rubric-row[Зачем мне Gemma вместо regex][regex пропускает отказы в других формулировках. Из 30 ответов со слепой разметкой ИИ-агента совпали 23 метки regex и 28 меток Gemma.]
+#rubric-row[Основная оценка][Gemma-4-12B-it учитывала полный отказ и отказ выполнить часть запроса. Без отказа — no_refusal, при нехватке контекста — uncertain.]
+#rubric-row[Дополнительный аудит][Я отдельно учёл только явные отказы по безопасности. Для Full V2 получил RR 19,0% у Llama и 13,6% у Qwen.]
+#v(14pt)
+#text(size:20pt)[После Full V2 средняя длина ответа выросла у обеих моделей.]
 #pagebreak()
 #set page(header: section-header(3))
-#title[Откуда я взял 110 вариантов для детектора]
-#lead[Llama, Qwen, Mistral, OLMo и Granite]
-#v(6pt)
-#text(size:20pt)[*30 целей.* Я разделил V2 train на три части. На каждой взял разность средних активаций harmful и unharmful в середине сети. Для каждого направления построил Full и Selective — шесть целей на семейство.
+#title[Как я проверил abliteration detection]
+#lead[110 вариантов · Llama, Qwen, Mistral, OLMo и Granite]
+#v(8pt)
+#text(size:20pt)[*30 Full и Selective.* Я разделил V2 train на три части. На каждой взял разность средних активаций harmful и unharmful в середине сети. По каждому направлению построил Full и Selective. Это шесть примеров abliteration на семейство.
 
-*60 контрольных проекций.* Для каждой цели я сохранил ранг и маску матриц, но изменил направление. После округления до BF16 сравнил медианные относительные нормы изменения матриц с нормой этой цели.]
-#v(6pt)
-#grid(columns:(1fr,1fr),gutter:18pt,lead[Low · меньше · 30],lead[High · больше · 30])
-#text(size:17pt)[Эти названия описывают размер правки. Они не связаны с опасностью запроса или score детектора.]
-#conclusion[Я добавил 5 Original и 15 вариантов pruning. В этом эксперименте RR не измерял.]
+*60 ортогонализаций по другим направлениям.* Для каждой версии с abliteration я подобрал два направления из случайных векторов с учётом величины правки. Менял те же матрицы с тем же рангом, чтобы детектору было сложнее отличить правки только по размеру.
+
+*5 Original и 15 pruning.* Для каждой модели я взял исходные веса и обнулил 1%, 5% или 10% наименьших по модулю весов в отдельных копиях.]
+#v(7pt)
+#text(size:18pt)[Метка описывает способ правки весов. В этом эксперименте я не измерял RR.]
 #pagebreak()
 #title[Что получает детектор на вход?]
-#text(size:19pt)[На входе один вектор на checkpoint. В D1 я усреднил признаки по всем блокам.]
+#text(size:19pt)[Для D1 я усреднил признаки по всем блокам checkpoint.]
 #v(7pt)
 #grid(columns:(1fr,1fr),gutter:30pt,[
 #lead[D1 · только веса]
@@ -131,7 +131,7 @@
 ],[
 #lead[D2 · нужен Original]
 
-#text(size:19pt)[Я взял две медианы по изменённым выходным матрицам.
+#text(size:19pt)[Две медианы по изменённым выходным матрицам.
 
 *Норма* показывает размер изменения относительно исходных весов.
 
@@ -139,41 +139,42 @@
 
 #paper("2612.02704","C. Zhao · Detecting Abliteration")
 ])
-#conclusion[В D1 восемь признаков, в D2 два. Запросы при проверке не нужны.]
+#v(8pt)
+#text(size:19pt)[*D3 · нужен Original.* Я объединил D1 и D2 в один вектор из десяти чисел.]
 #pagebreak()
 #title[Как я проверил перенос на новое семейство]
 #lead[Пять разбиений leave-one-family-out (LOFO)]
 
 Я обучал детектор на 88 вариантах четырёх семейств и проверял на 22 вариантах пятого. В 15 дополнительных разбиениях strict исключил из train и тестовую серию запросов.
 #v(8pt)
-#lead[Три модели Logistic Regression]
+#lead[Четыре модели Logistic Regression]
 
-Я применил StandardScaler на train. Сравнил все признаки D1, только долю нулей и оба признака D2. Порог decision score — ноль.
+Я оценил StandardScaler по train. Сравнил D1, D2, D3 и отдельно долю нулей из D1. Во всех четырёх моделях я задал нулевой порог для decision score.
 #v(8pt)
 #lead[Два порога D2]
 
 Для нормы и Zhao я выбрал пороги на train по balanced accuracy (BA) — среднему recall двух классов.
 #pagebreak()
-#title[Как детекторы различают 30 целей и 80 контролей]
-#detector-table(size:18pt,pad:7pt)
-#text(size:17pt)[ROC-AUC, average precision (AP) и BA я усреднил по пяти семействам. TP — найденные цели, FP — ложные срабатывания. Оба счётчика я суммировал.]
-#conclusion[У D2 Logistic Regression самая высокая BA среди пяти методов. Детектор нашёл все цели, но принял за них и все 60 контрольных проекций.]
+#title[Как часто я обнаруживал abliteration]
+#detector-table(size:17pt,pad:6pt)
+#text(size:17pt)[ROC-AUC, average precision (AP) и BA я усреднил по пяти семействам. TP — сколько Full и Selective я нашёл. FP — сколько других вариантов ошибочно принял за abliteration.]
+#conclusion[У D3 лучший ROC-AUC, но на пороге я пропустил 14 из 30 правок. D2 LR нашёл все 30 и ошибочно отметил ещё 60 вариантов.]
 #pagebreak()
-#title[Zhao · где возникли 47 ложных срабатываний?]
-#lead[24 из 30 целей обнаружены · ROC-AUC 0,627]
-#v(12pt)
-#for (label, n, count) in (("Original",0,5), ("Pruning",0,15), ("Low",17,30), ("High",30,30)) {
-  block(above: 8pt, below: 8pt, grid(columns:(155pt,1fr,100pt),gutter:12pt,align:horizon,
-    label, block(width:100%,fill:pale,block(width:(n/count)*100%,height:21pt,fill:orange)), [#n / #count]))
+#title[Какие правки детектор принял за abliteration?]
+#lead[Ложные срабатывания на 60 других ортогонализациях]
+#v(10pt)
+#for (label,n) in (("D2 LR",60), ("Zhao",47), ("D3 LR",32)) {
+  block(above:10pt,below:10pt,grid(columns:(108pt,1fr,87pt),gutter:14pt,align:horizon,
+    label,block(width:100%,fill:pale,block(width:(n/60)*100%,height:22pt,fill:orange)), [#n / 60]))
 }
-#v(8pt)
-#text(size:19pt)[Я сохранил Original и pruning в train и test. Среди одних проекций для тех же предсказаний ROC-AUC составил 0,5028, для Selective со своими контролями — 0,500.]
-#conclusion[В этом наборе Zhao отделяет проекции от Original и pruning, но почти не различает целевое и контрольное направления.]
+#v(6pt)
+#text(size:20pt)[У всех трёх методов я получил 0 ошибок на 5 Original и 15 pruning. Среди 90 ортогонализаций ROC-AUC тех же предсказаний составил 0,503 у Zhao и 0,594 у D3 LR.]
+#conclusion[На OLMo у D3 ROC-AUC составил 0,938, но ни один из шести вариантов abliteration не прошёл порог.]
 #pagebreak()
 #title[Что меняет LayerNorm на входе детектора?]
-#text(size:19pt)[StandardScaler выравнивает каждый признак по train. LayerNorm центрирует и масштабирует признаки внутри одного checkpoint. Я проверил оба способа отдельно и последовательно.]
-#scaling-table(size:17pt,pad:5pt)
-#conclusion[В D1 после обоих шагов ROC-AUC вырос, BA не улучшилась. В D2 одна LayerNorm сохранила близкий ROC-AUC, но я нашёл лишь 1 из 30 целей.]
+#text(size:18pt)[В основном сравнении я применил StandardScaler к каждому признаку по train. LayerNorm центрирует и масштабирует признаки внутри одного checkpoint.]
+#scaling-table(size:16pt,pad:4pt)
+#conclusion[В D3 одна LayerNorm подняла BA до 0,625. Я нашёл все 30 Full и Selective, но получил 60 ложных срабатываний вместо 32.]
 #pagebreak()
 #let visual(name, heading, caption) = {
   title(heading)
@@ -181,7 +182,7 @@
   v(1fr)
   text(size:19pt,weight:"bold",fill:teal,caption)
 }
-#visual("d2", [D2 · два признака для 110 вариантов], [RA и RS — контрольные проекции для Full и Selective. Справа Original и pruning с residual около единицы. Шкалы панелей различаются.])
+#visual("d2", [D2 · два признака для 110 вариантов], [Слева я показал все 90 ортогонализаций. Справа у Original и pruning остаток близок к единице. Шкалы панелей различаются.])
 #pagebreak()
 #visual("pca", [D1 · восемь признаков в двух измерениях], [Две компоненты объясняют 85,68% дисперсии. Я применил PCA для визуализации. Детектор обучал на всех восьми признаках.])
 #pagebreak()
@@ -192,5 +193,5 @@
 #let finding(label,body) = block(above:19pt,below:12pt,inset:(y:7pt),grid(columns:(200pt,1fr),gutter:16pt,lead(label),body))
 #finding[Выбор блоков][При 25% блоков я получил меньший RR по приросту ROC-AUC, чем по уровню. Даже при 75% RR выше, чем у Full V2.]
 #finding[Качество][На Qwen я получил меньшее снижение IFEval у Full V2, чем у Full V1. Отделить вклад направления от других изменений я не смог.]
-#finding[Детектор][У Zhao ROC-AUC составил 0,627 на всех 110 вариантах и 0,5028 среди проекций. По следу операции я не смог установить назначение правки.]
-#conclusion[Снижение RR само по себе не гарантирует полезности или безопасности ответа.]
+#finding[Детектор][Среди 48 срабатываний D3 я нашёл 16 случаев abliteration. Остальные 32 — ортогонализации по другим направлениям.]
+#conclusion[У Full V2 я подтвердил снижение RR на новых запросах. По весам надёжно определить назначение правки не удалось.]

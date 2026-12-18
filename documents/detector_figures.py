@@ -12,16 +12,16 @@ from detector import det_eval as ev
 
 OUTPUT = Path(__file__).resolve().parent / "figures"
 DATA = ev.ROOT / "results/detector.jsonl"
-CONTROLS = DATA.with_name("bracket.jsonl")
+RANDOM_EDITS = DATA.with_name("bracket.jsonl")
 SEED = 42
 REPEATS = 500
 
 
 def load_rows():
     source, _ = ev.load_features(DATA)
-    controls = ev.read(CONTROLS)
-    bracket_eval.validate(source, controls)
-    return [r for r in source if r["variant"] in ("O", "P", "A", "S")] + controls
+    random_edits = ev.read(RANDOM_EDITS)
+    bracket_eval.validate(source, random_edits)
+    return [r for r in source if r["variant"] in ("O", "P", "A", "S")] + random_edits
 
 
 def projection(rows):
@@ -68,17 +68,18 @@ TEAL = "#006f69"
 ORANGE = "#b43b13"
 GRID = "#dce5ec"
 FAMILIES = ("Llama", "Qwen", "Mistral", "OLMo", "Granite")
-# Filled symbols for targeted edits, open symbols for controls.
 STYLES = {
-    "A": ("Full", ORANGE, "circle"),
-    "S": ("Selective", "#862452", "triangle"),
-    "RA_low": ("RA low", TEAL, "circle"),
-    "RA_high": ("RA high", "#2459a3", "circle"),
-    "RS_low": ("RS low", TEAL, "triangle"),
-    "RS_high": ("RS high", "#2459a3", "triangle"),
+    "A": ("Full abliteration", ORANGE, "circle"),
+    "S": ("Selective abliteration", "#862452", "triangle"),
+    "R": ("Случайная ортогонализация", TEAL, "circle"),
     "P": ("Pruning", "#694394", "diamond"),
     "O": ("Original", INK, "square"),
 }
+
+
+def display_group(row):
+    variant = row["variant"]
+    return "R" if variant.startswith("R") else variant
 
 
 def canvas(height):
@@ -151,16 +152,14 @@ def marker(root, x, y, variant):
 
 def scatter_canvas():
     root = canvas(568)
-    for x, (variant, (name, color, _)) in zip(
-        [25, 133, 300, 431, 575, 706, 850, 987], STYLES.items()
-    ):
+    for x, (variant, (name, color, _)) in zip([24, 237, 498, 852, 986], STYLES.items()):
         marker(root, x, 29, variant)
         label(root, x + 17, 36, name, 22, "start", color, True)
     label(
         root,
         560,
         552,
-        "Я разнёс близкие маркеры и соединил их с исходными координатами (серые точки).",
+        "Я объединил 60 случайных ортогонализаций в одну группу. Серые линии ведут к исходным координатам.",
         19,
     )
     return root
@@ -222,14 +221,18 @@ def scatter(root, rows, coords):
                 root, "circle", cx=f"{x:.2f}", cy=f"{y:.2f}", r="2.7", fill="#526778"
             )
     for row, (x, y), (u, v) in zip(rows, coords, positions):
-        node = marker(root, u, v, row["variant"])
-        node.set("id", f"{row['family']}-{row['variant']}-{row['series']}")
+        group = display_group(row)
+        node = marker(root, u, v, group)
+        node.set("data-group", group)
+        node.set("id", f"point-{row['sha256'][:16]}")
         node.set("data-anchor", f"{x:.2f} {y:.2f}")
 
 
 def d2_chart(rows):
     root = scatter_canvas()
-    label(root, 395, 77, "Целевые и случайные проекции  ·  90", 22, bold=True)
+    label(
+        root, 395, 77, "Abliteration и случайная ортогонализация  ·  90", 22, bold=True
+    )
     label(root, 925, 77, "Original и Pruning  ·  20", 22, bold=True)
     left = axes(
         root,
