@@ -11,3 +11,5 @@
 !/fast_features.jsonl
 !/fast_real.jsonl
 !/fast_summary.json
+!/delta.jsonl
+!/delta_summary.json

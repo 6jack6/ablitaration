@@ -110,14 +110,13 @@ def _fast_record(fam, variant, series, matrices, selected, direction):
     }
 
 
-def replay_family(root: Path, family: str, device="cuda:0"):
+def replay_inputs(root: Path, family: str, device="cuda:0", *, require_logs=False):
     controls, by_key = _targets(root, family)
     _, hidden, layers, _, _ = df._model_metadata(root, family)
-    directions, _ = df._read_series(
-        root / "results/detector/series" / f"{family}.npz", hidden, layers
-    )
     logs = _logged_seeds(root)
     check_seeds = any(key[0] == family for key in logs)
+    if require_logs and any((family, r["variant"], r["series"]) not in logs for r in controls):
+        raise ValueError(f"{family}: missing logged bracket labels")
     old_controls = {(r["variant"], r["series"]): r for r in controls}
     target_norms = {
         (r["variant"], r["series"]): float(r["d2"]["norm"])
@@ -259,16 +258,24 @@ def replay_family(root: Path, family: str, device="cuda:0"):
         or embedding.shape[0] != hidden
     ):
         raise ValueError(f"{family}: missing BF16 hidden-by-vocabulary embedding")
+    return by_key, captured, embedding
+
+
+def replay_family(root: Path, family: str, device="cuda:0"):
+    by_key, captured, embedding = replay_inputs(root, family, device)
+    _, hidden, layers, _, _ = df._model_metadata(root, family)
+    directions, _ = df._read_series(
+        root / "results/detector/series" / f"{family}.npz", hidden, layers
+    )
     original = embedding[:, :EMBED_COLS].contiguous()
-    del embedding
     # Build all requested embedding edits; P pruning uses the full matrix cutoff/tie order.
     edits = {}
     edits[("O", -1)] = original
     for s, ratio in enumerate(df.RATIOS):
-        full_pruned = df._prune_bf16(holder["embedding"], ratio)
+        full_pruned = df._prune_bf16(embedding, ratio)
         edits[("P", s)] = full_pruned[:, :EMBED_COLS].contiguous()
         del full_pruned
-    holder["embedding"] = None
+    del embedding
     for variant in ("A", "S"):
         for s in range(3):
             unit = torch.from_numpy(directions[s]).to(original.device)

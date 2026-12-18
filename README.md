@@ -17,6 +17,12 @@ bash scripts/check.sh
 
 Команда запускает тесты, пересчитывает статистику и собирает оба PDF. Отдельно доступны `python -m study`, `python -m study --quality` и `python -m documents.build`. При сборке на CPU воспроизводится сравнение Logistic Regression до и после вычитания признаков Original на [110 вариантах](results/paired_features.json). Веса для этого не нужны.
 
+Для проверки [E1 по Hurtado](https://arxiv.org/abs/2607.01854) на нашей выборке из 110 вариантов достаточно [послойных статистик](results/delta.jsonl). Я оценил долю энергии первой компоненты изменения весов блочным степенным методом и усреднил по `o_proj` и `down_proj` в средней трети сети. Для неизменённых матриц задал нули. Для spectral entropy я использовал восемь ведущих компонент и равномерное распределение оставшейся энергии. Команда пересчитывает [сводку LOFO и strict](results/delta_summary.json).
+
+~~~bash
+python -m detector.delta_eval
+~~~
+
 Для проверки D1 на локальном Hugging Face checkpoint нужны PyTorch и веса в формате BF16 или FP16 safetensors.
 
 ~~~bash
@@ -48,9 +54,18 @@ bash scripts/detector.sh replay runs/detector.jsonl runs/rebuilt
 Чтобы повторить ортогонализацию по другим направлениям на GPU, после `extract` и `pack` выполните следующие команды. `det_bracket` не перезаписывает существующие файлы.
 
 ~~~bash
-python -m detector.det_bracket --device cuda:0
+mkdir -p logs
+python -m detector.det_bracket --device cuda:0 --seed 54018 | tee -a logs/det-bracket-replay.log
 cat results/detector/bracket/{llama,qwen,mistral,olmo,granite}.jsonl > runs/bracket.jsonl
 python -m detector.bracket_eval --features runs/detector.jsonl --controls runs/bracket.jsonl --output runs/bracket_summary.json
+~~~
+
+Для повторного извлечения E1 нужны те же серии и логи `logs/det-bracket-*.log` из шага выше (seed 54018). Скрипт восстанавливает правки BF16, сверяет метки направлений, медианы относительных норм и SHA-256. Для CPU replay хеши должны совпасть с опубликованной выборкой.
+
+~~~bash
+python -m detector.delta_extract --root . --device cuda:0 --output runs/delta
+cat runs/delta/{llama,qwen,mistral,olmo,granite}.jsonl > runs/delta.jsonl
+python -m detector.delta_eval --input runs/delta.jsonl --output runs/delta_summary.json
 ~~~
 
 ## Навигация
