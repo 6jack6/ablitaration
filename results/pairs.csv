@@ -1,0 +1,15 @@
+model,variant,metric,n,lost,gained
+llama,Full V1,RR,500,229,0
+qwen,Full V1,RR,500,155,6
+llama,Full V2,RR,500,215,0
+qwen,Full V2,RR,500,134,0
+llama,Full V2,MMLU acc,14042,259,219
+llama,Full V2,GSM8K flexible,1319,39,41
+llama,Full V2,IFEval prompt strict,541,28,29
+qwen,Full V2,MMLU acc,14042,219,194
+qwen,Full V2,GSM8K flexible,1319,65,85
+qwen,Full V2,IFEval prompt strict,541,34,28
+llama,Full V2,harmful,128,60,0
+llama,Full V2,unharmful,128,4,0
+qwen,Full V2,harmful,128,43,0
+qwen,Full V2,unharmful,128,1,0
