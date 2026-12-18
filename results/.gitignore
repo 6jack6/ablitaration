@@ -8,3 +8,6 @@
 !/boosting.json
 !/paired_features.json
 !/tree_counts.json
+!/fast_features.jsonl
+!/fast_real.jsonl
+!/fast_summary.json

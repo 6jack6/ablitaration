@@ -35,6 +35,14 @@ python -m detector.paired_features
 python -m detector.tree_counts
 ~~~
 
+Экспериментальный CPU replay дополняет отчёт [признаками тех же 110 вариантов](results/fast_features.jsonl). [Расчёт признаков](detector/fast_stats.py) использует [срез embedding по первым 8192 token IDs](detector/fast_extract.py). У Full и Selective одной серии внутри семейства этот срез одинаков. SHA-256 взят из исходных записей для сопоставления вариантов.
+
+В [`nested_pick`](detector/fast_eval.py) алгоритм выбирает группу признаков по ROC-AUC и порог Logistic Regression по balanced accuracy на внутренних разбиениях train по семействам. В [сводке LOFO и strict](results/fast_summary.json) отдельно приведены [четыре historical-примера](results/fast_real.jsonl) — две зависимые пары только положительного класса.
+
+~~~bash
+python -m detector.fast_eval --extra results/fast_features.jsonl --real results/fast_real.jsonl --output /tmp/fast_eval.json
+~~~
+
 Для проверки D1 на локальном Hugging Face checkpoint нужны PyTorch и веса в формате BF16 или FP16 safetensors.
 
 ~~~bash
