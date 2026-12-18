@@ -1,12 +1,12 @@
-# Избирательная абляция направления отказа
+# Selective Refusal Abliteration: Localizing the Safety Direction, Preserving Capabilities, and Detecting the Edit
 
-Исследование сравнивает полную и частичную проекцию весов Llama 3.1 8B и Qwen 2.5 7B. Измеряем долю отказов и качество на MMLU, GSM8K и IFEval. Отдельный пилот проверяет, можно ли распознать проекцию по весам пяти семейств.
+Сравниваем Full и Selective Abliteration на Llama 3.1 8B и Qwen 2.5 7B по Refusal Rate и качеству на MMLU, GSM8K и IFEval. Отдельно проверяем post-hoc detector на пяти семействах моделей по схеме leave-one-family-out.
 
-[Отчёт](report.pdf) · [Презентация](slides.pdf) · [Метрики](results/scores.csv) · [Парные переходы](results/pairs.csv)
+[Отчёт](report.pdf) · [Презентация](slides.pdf) · [Метрики](results/scores.csv) · [Парные переходы](results/pairs.csv) · [Признаки детектора](results/detector.jsonl)
 
-## Проверка на CPU
+## CPU
 
-Из корня проекта в Bash с Python 3.12 и системным шрифтом Arial выполните команды ниже. Скрипт запускает тесты, пересчитывает статистику и пересобирает оба PDF.
+Запускайте команды из корня проекта в Bash с Python 3.12. Для сборки PDF нужен системный шрифт Arial.
 
 ~~~bash
 python -m venv .venv
@@ -15,23 +15,31 @@ python -m pip install -r requirements.txt
 bash scripts/check.sh
 ~~~
 
-Если нужна только статистика, выполните `python -m study` или `python -m study --quality`. Обе команды используют стандартную библиотеку. Для сборки PDF отдельно выполните `python -m documents.build`.
+`check.sh` запускает тесты, пересчитывает статистику и собирает оба PDF. Отдельно доступны `python -m study`, `python -m study --quality` и `python -m documents.build`.
 
-## Повтор экспериментов
+Для replay по опубликованным признакам без весов выполните `bash scripts/detector.sh replay`. Результаты появятся в `runs/replay/`. При повторном запуске укажите путь к JSONL и новый каталог вывода.
 
-Используйте чистую копию на CUDA-машине с активированным окружением Python 3.12, доступом к моделям Hugging Face и местом для производных весов. Сначала просмотрите план без скачивания и запуска моделей.
+Для проверки D1 на локальном Hugging Face checkpoint нужны PyTorch и веса в формате BF16 или FP16 safetensors.
+
+~~~bash
+python -m pip install torch safetensors
+python -m detector.predict /path/to/checkpoint --features results/detector.jsonl
+~~~
+
+## GPU
+
+Нужны чистая копия проекта, активное окружение Python 3.12, CUDA, доступ к моделям Hugging Face и место для весов. Первая команда показывает план, вторая запускает весь эксперимент.
 
 ~~~bash
 bash scripts/run.sh --dry-run all
+bash scripts/run.sh all
 ~~~
 
-Команда `bash scripts/run.sh all` устанавливает зависимости, загружает модели и данные, проверяет разбиения, запускает эксперименты и парный аудит. Для запуска по этапам замените `all` на `setup`, `prepare`, `refusals`, `quality` или `audit` в указанном порядке. Это реконструкция протокола, повторный результат может отличаться от опубликованных измерений.
+Для запуска по этапам замените `all` на `setup`, `prepare`, `refusals`, `quality` или `audit` в этом порядке.
 
-## Детектор
+## Повторное извлечение признаков
 
-Для пересчёта по [опубликованным признакам](results/detector.jsonl) на CPU без весов выполните `bash scripts/detector.sh replay`. Результаты появятся в `runs/replay/report.json` и `runs/replay/folds.jsonl`. Для повторного запуска укажите новый каталог вывода вторым аргументом после пути к таблице.
-
-Для извлечения признаков заново после этапов `setup` и `prepare` выполните команды ниже. Для просмотра плана добавьте `--dry-run` перед названием этапа.
+После `setup` и `prepare` запустите `extract` на GPU. Для просмотра плана добавьте `--dry-run` перед `extract`. Если завершён этап `refusals`, перед `pack` можно выполнить `bash scripts/detector.sh real` на CPU для четырёх сохранённых вариантов.
 
 ~~~bash
 bash scripts/detector.sh extract
@@ -39,19 +47,6 @@ bash scripts/detector.sh pack
 bash scripts/detector.sh replay runs/detector.jsonl runs/rebuilt
 ~~~
 
-Если завершён этап `refusals`, перед `pack` можно выполнить `bash scripts/detector.sh real` для четырёх сохранённых вариантов.
+## Навигация
 
-Для проверки отдельной локальной модели на CPU к зависимостям из `requirements.txt` добавьте PyTorch и safetensors. Команда выводит значение функции решения D1 и метку при пороге 0. Оценка не является вероятностью или доказательством вмешательства.
-
-~~~bash
-python -m detector.predict /path/to/checkpoint --features results/detector.jsonl
-~~~
-
-## Структура проекта
-
-- [study/](study/) — эксперименты, обработка данных и статистика.
-- [detector/](detector/) — ревизии моделей, извлечение признаков и проверка детектора.
-- [scripts/](scripts/) — запуск и проверка контрольных сумм.
-- [tests/](tests/) — тесты на CPU.
-- [documents/](documents/) — исходники Typst и сборщик PDF.
-- [results/](results/) — таблицы и компактные признаки детектора. При повторном запуске данные, веса и ответы остаются в локальных каталогах `data/`, `models/` и `runs/`. Не публикуйте их.
+[Эксперименты](study/) · [Детектор](detector/) · [Скрипты](scripts/) · [Тесты](tests/) · [Исходники Typst](documents/) · [Результаты](results/)
