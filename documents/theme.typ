@@ -15,7 +15,7 @@
 #let val(m,v,k) = scores.find(r => r.at(1)==m and r.at(0)==v and r.at(2)==k)
 
 #let author = "Цырентаров Антон"
-#let disclosure = "ИИ использовался для написания кода, запуска экспериментов, подготовки презентации и отчёта"
+#let disclosure = "Я использовал ИИ для написания кода, запуска экспериментов, подготовки презентации и отчёта"
 #let work = "Selective Refusal Abliteration: Localizing the Safety Direction, Preserving Capabilities, and Detecting the Edit"
 
 #let study-title = work.split(": ").first() + ":"
@@ -51,3 +51,11 @@
   }
   gridtable((2.55fr,1fr,.9fr,1fr,1fr),cells,size:size,pad:pad)
 }
+
+#let sections = (
+  "Постановка задачи",
+  "Эксперименты и результаты по Selective Abliteration",
+  "Эксперименты и результаты по детектору",
+  "Общие выводы",
+)
+#let section-name(i) = "0" + str(i) + "  /  " + sections.at(i - 1)
