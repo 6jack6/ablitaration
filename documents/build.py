@@ -33,19 +33,22 @@ def main():
         "49605d28aeb18882216cee35b17391161dfa69f5d2ee987985bcf8a8616fd0e3"
     ):
         raise ValueError("Delta features changed. Review the text and figures before rebuilding.")
-    replay = delta_eval.evaluate(det_eval.read(delta_eval.INPUT))
-    saved = json.loads(delta_eval.OUTPUT.read_text(encoding="utf-8"))
-    if replay["n"] != 110 or len(replay["columns"]["signed_d2_delta"]) != 17:
-        raise ValueError("Expected 110 checkpoints and 17 combined features")
-    results = {}
-    for split, count in (("lofo", 5), ("strict", 15)):
-        if replay[split]["n_folds"] != count:
-            raise ValueError(f"Unexpected number of {split} folds")
-        for group in ("macro", "by_family"):
-            if replay[split][group] != saved[split][group]:
-                raise ValueError(f"Stale delta summary for {split}/{group}")
-        results[split] = replay[split]["macro"]["overall"]
-    inputs = {"detector": json.dumps(results, allow_nan=False)}
+    rows = detector_figures.load_rows()
+    prepared, _ = delta_eval.prepare(rows, det_eval.read(delta_eval.INPUT))
+    folds = {}
+    for name, train, test in det_eval.folds(rows):
+        if not name.startswith("lofo:"):
+            continue
+        if (len(train), len(test)) != (88, 22):
+            raise ValueError(f"Unexpected LOFO sample sizes in {name}")
+        folds[name.split(":")[1]], _ = delta_eval.fold(name, train, test, prepared)
+    saved = json.loads(delta_eval.OUTPUT.read_text(encoding="utf-8"))["lofo"]
+    if len(folds) != 5 or set(folds) != set(saved["by_family"]):
+        raise ValueError("Expected five held-out families")
+    macro = delta_eval.summarize(list(folds.values()))
+    if macro != saved["macro"] or folds != saved["by_family"]:
+        raise ValueError("Stale LOFO summary")
+    inputs = {"detector": json.dumps(macro["overall"], allow_nan=False)}
     detector_figures.main()
     for name in ("report", "slides"):
         typst.compile(

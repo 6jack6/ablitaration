@@ -17,13 +17,13 @@ bash scripts/check.sh
 
 Команда запускает тесты, пересчитывает статистику и собирает оба PDF. Отдельно доступны `python -m study`, `python -m study --quality` и `python -m documents.build`. Сборка повторяет оценку детектора на CPU по опубликованным признакам без загрузки весов.
 
-Для проверки [E1 по Hurtado](https://arxiv.org/abs/2607.01854) на нашей выборке из 110 вариантов достаточно [послойных статистик](results/delta.jsonl). Я оценил долю энергии первой компоненты изменения весов блочным степенным методом и усреднил по `o_proj` и `down_proj` в средней трети сети. Для неизменённых матриц задал нули. Для spectral entropy я использовал восемь ведущих компонент и равномерное распределение оставшейся энергии. Команда пересчитывает [сводку LOFO и strict](results/delta_summary.json).
+Для проверки [E1 по Hurtado](https://arxiv.org/abs/2607.01854) на нашей выборке из 110 вариантов достаточно [послойных статистик](results/delta.jsonl). Я оценил долю энергии первой компоненты изменения весов блочным степенным методом и усреднил по `o_proj` и `down_proj` в средней трети сети. Для неизменённых матриц задал нули. Для spectral entropy я использовал восемь ведущих компонент и равномерное распределение оставшейся энергии. Команда пересчитывает [сводку с результатами LOFO](results/delta_summary.json).
 
 ~~~bash
 python -m detector.delta_eval
 ~~~
 
-В `delta_summary.json` откройте `lofo.macro.overall` или `strict.macro.overall`. D1 соответствует `signed_d2`, D2 — `delta`, D1 + D2 — `signed_d2_delta`. Всем трём вариантам нужен Original.
+В `delta_summary.json` для сравнения из отчёта откройте `lofo.macro.overall`. D1 соответствует `signed_d2`, D2 — `delta`, D1 + D2 — `signed_d2_delta`. Всем трём вариантам нужен Original.
 
 Для проверки по одному checkpoint без Original нужны PyTorch и локальные веса Hugging Face в формате BF16 или FP16 safetensors.
 
