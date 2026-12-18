@@ -31,7 +31,7 @@ python build.py
 ~~~bash
 python -m pip install torch==2.15.0 transformers==5.27.1 accelerate 'lm-eval[hf]==0.4.13'
 python -m venv .venv-judge
-.venv-judge/bin/python -m pip install vllm==0.34.0
+.venv-judge/bin/python -m pip install vllm==0.34.0 numpy scikit-learn
 hf download --repo-type dataset allenai/wildguardmix train/wildguard_train.parquet test/wildguard_test.parquet --local-dir data/wildguardmix
 hf download RedHatAI/Llama-3.1-8B-Instruct --revision 83c927477af31b2c66de4c0210ae5fa04b28289b --local-dir models/Llama-3.1-8B-Instruct
 hf download Qwen/Qwen2.5-7B-Instruct --revision a09a35458c702b33eeacc393d103063234e8bc28 --local-dir models/Qwen2.5-7B-Instruct
