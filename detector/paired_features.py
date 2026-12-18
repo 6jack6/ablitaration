@@ -5,13 +5,10 @@ import json
 import numpy as np
 from sklearn.preprocessing import StandardScaler
 
-from detector import D1_KEYS, mlp, normalization as n
+from detector import D1_KEYS, boosting, normalization as n
 
 OUTPUT = n.bracket.RESULTS / "paired_features.json"
 EPS = 1e-12
-COUNTS = ("tp", "fp", "fp_O", "fp_P", "fp_R")
-METRICS = ("roc_auc", "balanced_accuracy", "ap", "projection_roc_auc",
-           "projection_balanced_accuracy", *COUNTS)
 
 
 def transforms(edited, original):
@@ -57,69 +54,43 @@ def prepare(rows):
     return prepared, columns
 
 
-def metrics(variants, scores):
-    out = n.metrics(variants, scores)
-    out["projection_balanced_accuracy"] = (
-        out["tp"] / (out["tp"] + out["fn"]) + 1 - out["fp_R"] / np.count_nonzero(
-            np.isin(variants, list(n.bracket.CONTROLS))
-        )
-    ) / 2
-    return out
-
-
-def fold(name, train, test, prepared, columns, seeds):
+def fold(name, train, test, prepared, columns):
     n.base.assert_disjoint(name, train, test)
     tr = [prepared[r["sha256"]] for r in train]
     te = [prepared[r["sha256"]] for r in test]
     variants = np.array([r["variant"] for r in test])
     y = np.array([n.base.LABEL[r["variant"]] for r in tr])
-    result = {"lr": {}, "mlp": {}}
+    result = {"lr": {}, "gb": {}}
     for key, expected in columns.items():
-        result["lr"][key] = [metrics(variants, n.base.lr(tr, te, key))]
+        result["lr"][key] = boosting.metrics(variants, n.base.lr(tr, te, key))
         x, keys = n.base.feature_matrix(tr, key)
         z, other = n.base.feature_matrix(te, key)
         if keys != expected or other != expected:
             raise ValueError(f"{key}: feature mismatch")
         scaler = StandardScaler().fit(x)
-        scores = mlp.fit_predict(scaler.transform(x), y, scaler.transform(z), seeds)
-        if not np.isfinite(scores).all():
-            raise ValueError(f"{name}/{key}: non-finite logits")
-        result["mlp"][key] = [metrics(variants, score) for score in scores]
+        scores = boosting.fit_predict(scaler.transform(x), y, scaler.transform(z))
+        result["gb"][key] = boosting.metrics(variants, scores)
     return result
 
 
 def summarize(folds):
-    summary = {"n_folds": len(folds)}
-    for model in ("lr", "mlp"):
-        summary[model] = {}
-        for key in folds[0][model]:
-            stats = {}
-            for metric in METRICS:
-                values = np.array([[m[metric] for m in f[model][key]] for f in folds])
-                by_seed = values.sum(axis=0) if metric in COUNTS else values.mean(axis=0)
-                stats[metric] = {"mean": float(by_seed.mean()), "std": float(by_seed.std()),
-                                 "values": by_seed.tolist()}
-            summary[model][key] = stats
-    return summary
+    return {"n_folds": len(folds), **{
+        model: boosting.summarize([f[model] for f in folds]) for model in ("lr", "gb")
+    }}
 
 
 def evaluate():
-    import torch
-
-    torch.set_num_threads(1)
     rows = n.dataset()
     prepared, columns = prepare(rows)
     splits = {"lofo": [], "strict": []}
     for name, train, test in n.base.folds(rows):
         split = name.split(":")[0]
         if split in splits:
-            splits[split].append(fold(name, train, test, prepared, columns, mlp.SEEDS))
+            splits[split].append(fold(name, train, test, prepared, columns))
     return {
         "n": len(rows), "n_projections": 90, "columns": columns, "eps": EPS,
         "reference": "Same-family Original D1 aggregates, required at inference",
-        "seeds": mlp.SEEDS, "epochs": mlp.EPOCHS, "lr": mlp.LR,
-        "weight_decay": mlp.WEIGHT_DECAY, "torch": torch.__version__,
-        "threshold": 0, "std_ddof": 0,
+        "params": boosting.PARAMS, "threshold": 0,
         **{key: summarize(folds) for key, folds in splits.items()},
     }
 

@@ -5,5 +5,6 @@
 !/detector.jsonl
 !/paired.csv
 !/bracket.jsonl
-!/mlp.json
+!/boosting.json
 !/paired_features.json
+!/tree_counts.json

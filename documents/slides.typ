@@ -37,7 +37,7 @@
 #pagebreak()
 #set page(header: section-header(2))
 #title[Full · одно направление во всех блоках]
-#text(size:19pt)[Я удалил компоненту вдоль единичного вектора из выходов attention и MLP.]
+#text(size:19pt)[Я удалил компоненту вдоль единичного вектора из выходов attention и FFN.]
 #v(6pt)
 #paper("2507.11878", "J. Zhao et al. · Harmfulness и refusal")
 #v(8pt)
@@ -124,7 +124,7 @@
 #grid(columns:(1fr,1fr),gutter:30pt,[
 #lead[D1 · только веса]
 #text(size:19pt)[
-- Три средних RMS — масштаб весов embeddings, attention и MLP.
+- Три средних RMS — масштаб весов embeddings, attention и FFN.
 - Средняя доля нулей.
 - Три средних по спектру — эффективное число направлений, равномерность и доля энергии главного направления.
 - Среднее сходство ведущих направлений соседних блоков.]
@@ -182,20 +182,6 @@
   v(1fr)
   text(size:19pt,weight:"bold",fill:teal,caption)
 }
-#title[Помогла ли замена Logistic Regression на MLP?]
-#text(size:19pt)[Я сохранил признаки, StandardScaler и разбиения LOFO. В MLP два скрытых слоя на 16 и 8 нейронов с GELU. Для десяти инициализаций я показал среднее и стандартное отклонение.]
-#v(10pt)
-#let mlp = json("../results/mlp.json").lofo.macro
-#let spread(r) = fixed(r.mean,3) + " ± " + fixed(r.std,3)
-#let compare = ("Модель", "ROC-AUC", "Среди 90", "BA")
-#for (key, label, auc, proj, ba) in (("d3","D3","0,696","0,594","0,567"), ("d3_without_norm","D3 без нормы","0,788","0,717","0,600")) {
-  let row = mlp.at(key)
-  compare += (label + " · LR",auc,proj,ba,label + " · MLP",spread(row.roc_auc),spread(row.projection_roc_auc),spread(row.balanced_accuracy))
-}
-#gridtable((1.55fr,1fr,1fr,1fr),compare,size:18pt,pad:7pt)
-#text(size:17pt)[«Среди 90» — ROC-AUC тех же предсказаний только для ортогонализаций. При обучении я сохранил Original и pruning. В двух нижних строках я убрал только норму правки.]
-#conclusion[Без нормы MLP повысил ROC-AUC с 0,788 до 0,821, но при нулевом пороге BA снизилась с 0,600 до 0,556.]
-#pagebreak()
 #visual("families", [Что скрывают исходные признаки D1?], [В PCA я показал все 110 вариантов. Среди 90 ортогонализаций у семи из восьми признаков D1 на различия между семействами приходится не менее 99,64% дисперсии.])
 #pagebreak()
 #title[Что изменится, если вычесть свой Original?]
@@ -208,8 +194,40 @@
   paired-cells += (label,metric(row.roc_auc.mean),metric(row.balanced_accuracy.mean),str(int(row.tp.mean)),str(int(row.fp.mean)))
 }
 #gridtable((2.5fr,1fr,.88fr,.85fr,.85fr),paired-cells,size:18pt,pad:6pt)
-#text(size:17pt)[Для всех четырёх вариантов нужен точный Original. На тех же разностях и признаках D2 я получил у MLP средний ROC-AUC 0,751 против 0,850 у LR в LOFO.]
+#text(size:17pt)[Для всех четырёх вариантов нужен точный Original. Я обучал Logistic Regression на четырёх семействах и усреднял метрики по пяти разбиениям LOFO.]
 #conclusion[С простой разностью я получил наибольший ROC-AUC. Среди 90 ортогонализаций ROC-AUC составил 0,803, а BA на пороге ноль — 0,508.]
+#pagebreak()
+#title[Помог ли градиентный бустинг?]
+#text(size:19pt)[Я сравнил Logistic Regression (LR) и градиентный бустинг (GB) на одних и тех же признаках и разбиениях LOFO. В ансамбле 40 деревьев глубины до двух.]
+#v(8pt)
+#let paired = json("../results/paired_features.json").lofo
+#let compare = ("Вход", "Метод", "ROC-AUC", "Среди 90", "BA", "TP", "FP")
+#for (key, label) in (("signed_only","Разности D1"), ("signed_d2","Разности D1 + D2")) {
+  for model in ("lr", "gb") {
+    let row = paired.at(model).at(key)
+    compare += (label,upper(model),metric(row.roc_auc.mean),metric(row.projection_roc_auc.mean),metric(row.balanced_accuracy.mean),str(int(row.tp.mean)),str(int(row.fp.mean)))
+  }
+}
+#gridtable((1.9fr,.8fr,1.05fr,1.05fr,.72fr,.55fr,.55fr),compare,size:18pt,pad:7pt)
+#text(size:17pt)[«Среди 90» — ROC-AUC тех же предсказаний только для ортогонализаций. В strict у GB лучший ROC-AUC дал D2 с двумя производными признаками — 0,745 против 0,622 у LR.]
+#conclusion[При 40 деревьях в LOFO у GB лидируют разности D1. На них я получил 8 TP и 12 FP у GB против 15 TP и 28 FP у LR.]
+#pagebreak()
+#title[Что меняется, если взять меньше деревьев?]
+#text(size:20pt)[Я зафиксировал восемь разностей D1 с Original и разбиения LOFO. Менял только число деревьев. Порог оставил на нуле.]
+#v(12pt)
+#let trees = json("../results/tree_counts.json")
+#let tree-cells = ("Деревьев", "ROC-AUC", "BA", "TP / 30", "FP / 80")
+#let bar(value,color) = grid(columns:(1fr,56pt),gutter:7pt,align:horizon,
+  block(width:100%,fill:pale,block(width:value * 100%,height:18pt,fill:color)),metric(value))
+#for count in trees.counts {
+  let r = trees.lofo.paired.at(str(count)).signed_only
+  tree-cells += (str(count),bar(r.roc_auc,ink),bar(r.balanced_accuracy,teal),str(r.tp),str(r.fp))
+}
+#text(size:18pt,grid(columns:(110pt,1fr,1fr,84pt,84pt),column-gutter:12pt,row-gutter:9pt,
+  align:(center+horizon,left+horizon,left+horizon,center+horizon,center+horizon),..tree-cells))
+#v(12pt)
+#text(size:17pt)[Я сравнил варианты на одних данных. Выбор числа деревьев требует независимой проверки.]
+#conclusion[У 40 деревьев выше ROC-AUC, у 10 — BA. С десятью деревьями я получил на 5 TP и 5 FP больше.]
 #pagebreak()
 #visual("pca", [Граница LR с разностями D1 и признаками D2], [Я зафиксировал PC3–PC10 на нуле. Фон в этом сечении расходится с решением по десяти признакам у 17 из 22 вариантов Llama. Две оси объясняют 61,67% дисперсии train.])
 #pagebreak()

@@ -61,25 +61,24 @@ class PairedFeatureTests(unittest.TestCase):
             if name == "strict:llama:1":
                 self.assertFalse(any(r["variant"] == "O" for r in te))
                 key = "signed_d2"
-                with patch.object(p.mlp, "fit_predict", return_value=np.zeros((1, len(te)))) as fit:
-                    result = p.fold(name, tr, te, prepared, {key: columns[key]}, (0,))
-                x, y, z, _ = fit.call_args.args
+                with patch.object(p.boosting, "fit_predict", return_value=np.zeros(len(te))) as fit:
+                    result = p.fold(name, tr, te, prepared, {key: columns[key]})
+                x, y, z = fit.call_args.args
                 self.assertEqual(x.shape, (60, 10))
                 self.assertEqual(y.sum(), 16)
                 self.assertEqual(z.shape, (7, 10))
                 np.testing.assert_allclose(x.mean(axis=0), 0., atol=1e-12)
-                self.assertEqual(result["mlp"][key][0]["fp_R"], 4)
+                self.assertEqual(result["gb"][key]["fp_R"], 4)
                 with self.assertRaises(ValueError):
-                    p.fold(name, tr + [te[0]], te, prepared, columns, (0,))
+                    p.fold(name, tr + [te[0]], te, prepared, columns)
         for hashes in seen.values():
             self.assertCountEqual(hashes, [r["sha256"] for r in rows])
 
-    def test_seed_summary(self):
+    def test_fold_summary(self):
         variants = np.array(["O", "P", "A", "S", "RA_low", "RS_high"])
-        a = p.metrics(variants, np.array([2, 2, 1, 1, -1, -1]))
-        b = p.metrics(variants, np.array([-2, -2, -1, -1, 1, 1]))
-        fold = {"lr": {"d3": [a]}, "mlp": {"d3": [a, b]}}
-        report = p.summarize([fold, fold])
-        self.assertEqual(report["mlp"]["d3"]["projection_balanced_accuracy"]["values"], [1, 0])
-        self.assertEqual(report["mlp"]["d3"]["tp"]["values"], [4, 0])
+        a = p.boosting.metrics(variants, np.array([2, 2, 1, 1, -1, -1]))
+        b = p.boosting.metrics(variants, np.array([-2, -2, -1, -1, 1, 1]))
+        report = p.summarize([{"lr": {"d3": a}, "gb": {"d3": row}} for row in (a, b)])
+        self.assertEqual(report["gb"]["d3"]["projection_balanced_accuracy"]["values"], [0.5])
+        self.assertEqual(report["gb"]["d3"]["tp"]["values"], [2])
         self.assertEqual(report["lr"]["d3"]["fp_R"]["mean"], 0)
