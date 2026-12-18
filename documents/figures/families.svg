@@ -21,7 +21,7 @@
     <polygon points="-6,-6 6,-6 6,6 -6,6" />
   </g>
   <text x="1003" y="36" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="start" font-weight="bold">Original</text>
-  <text x="560" y="552" fill="#132e46" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="normal">Я объединил 60 случайных ортогонализаций в одну группу. Серые линии ведут к исходным координатам.</text>
+  <text x="560" y="552" fill="#132e46" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="normal">Я увидел пять кластеров по семействам и решил вычесть признаки Original каждого семейства.</text>
   <line x1="110.00" y1="98.00" x2="110.00" y2="438.00" stroke="#dce5ec" stroke-width="1.4" />
   <text x="110.0" y="466" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="normal">−5</text>
   <line x1="226.67" y1="98.00" x2="226.67" y2="438.00" stroke="#dce5ec" stroke-width="1.4" />

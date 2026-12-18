@@ -8,11 +8,11 @@ from sklearn.decomposition import PCA
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
+from detector import delta_eval, normalization
 from detector import det_eval as ev
-from detector import normalization, paired_features
 
 OUTPUT = Path(__file__).resolve().parent / "figures"
-BLOCK = "signed_d2"
+BLOCK = "signed_d2_delta"
 SEED = 42
 REPEATS = 500
 
@@ -37,7 +37,7 @@ def auc(y, scores):
 
 def importance(rows, repeats=REPEATS):
     block = BLOCK
-    prepared, _ = paired_features.prepare(rows)
+    prepared, _ = delta_eval.prepare(rows, ev.read(delta_eval.INPUT))
     rng = np.random.default_rng(SEED)
     baselines, drops = [], []
     for name, train, test in ev.folds(list(prepared.values())):
@@ -243,7 +243,7 @@ def families_chart(rows):
         root,
         560,
         552,
-        "Я объединил 60 случайных ортогонализаций в одну группу. Серые линии ведут к исходным координатам.",
+        "Я увидел пять кластеров по семействам и решил вычесть признаки Original каждого семейства.",
         19,
     )
     xy, ratio = projection(rows)
@@ -275,7 +275,7 @@ def families_chart(rows):
 
 
 def section(train, test):
-    """Restrict the fitted 10D decision score to the first two train PCs."""
+    """Restrict the fitted 17D decision score to the first two train PCs."""
     ev.assert_disjoint("lofo:llama", train, test)
     x, keys = ev.feature_matrix(train, BLOCK)
     z, other = ev.feature_matrix(test, BLOCK)
@@ -293,7 +293,7 @@ def section(train, test):
     ).fit(x, y)
     pca = PCA(n_components=2, svd_solver="full").fit(x)
     # Inverse PCA with omitted components zero maps (u,v) to the train
-    # center plus the two loadings. The classifier itself stays in 10D.
+    # center plus the two loadings. The classifier itself stays in 17D.
     weights = pca.components_ @ model.coef_[0]
     intercept = model.decision_function(pca.mean_[None, :])[0]
     return (
@@ -307,7 +307,7 @@ def section(train, test):
 
 
 def pca_chart(rows):
-    prepared, _ = paired_features.prepare(rows)
+    prepared, _ = delta_eval.prepare(rows, ev.read(delta_eval.INPUT))
     train = [r for r in prepared.values() if r["family"] != "llama"]
     test = [r for r in prepared.values() if r["family"] == "llama"]
     a, b, ratio, w, bias, scores = section(train, test)
@@ -319,10 +319,10 @@ def pca_chart(rows):
             a,
             100,
             538,
-            (-5.5, 8.5),
-            (-5, 5),
-            range(-4, 9, 2),
-            range(-4, 5, 2),
+            (-8, 8),
+            (-10, 7),
+            range(-8, 9, 4),
+            range(-9, 7, 3),
             "Train  ·  4 семейства  ·  88",
         ),
         (
@@ -330,10 +330,10 @@ def pca_chart(rows):
             b,
             665,
             1090,
-            (-4, 12),
-            (-13, 4),
-            range(-4, 13, 4),
-            range(-12, 5, 4),
+            (-10, 7),
+            (-6, 6),
+            range(-9, 7, 3),
+            range(-6, 7, 3),
             "Test  ·  Llama  ·  22",
         ),
     ]
@@ -365,14 +365,14 @@ def pca_chart(rows):
         root,
         560,
         590,
-        "Я обнулил PC3–PC10 для сечения. Серые линии ведут к проекциям точек.",
+        "Для сечения D1 + D2 я обнулил PC3–PC17. Серые линии ведут к проекциям точек.",
         21,
     )
     label(
         root,
         560,
         627,
-        f"У {different} из {len(test)} примеров Llama класс в сечении отличается от решения LR по 10 признакам.",
+        f"У {different} из {len(test)} примеров Llama класс в сечении отличается от решения LR по 17 признакам.",
         21,
         bold=True,
     )
@@ -397,31 +397,53 @@ def regions(root, left, right, y1, y2, positive_below):
         )
 
 
+# Public groups differ from the historical prefixes in the evaluator.
+FEATURES = {
+    "d1_neighbor_alignment": ("D1", "Δ Neighbor alignment"),
+    "d1_rms_down": ("D1", "Δ RMS down"),
+    "d1_rms_embed": ("D1", "Δ RMS embeddings"),
+    "d1_rms_o": ("D1", "Δ RMS output"),
+    "d1_spectral_concentration": ("D1", "Δ Spectral concentration"),
+    "d1_spectral_entropy_norm": ("D1", "Δ Spectral entropy (norm.)"),
+    "d1_stable_rank_norm": ("D1", "Δ Stable rank (norm.)"),
+    "d1_zero_frac": ("D1", "Δ Доля нулей"),
+    "d2_zhao": ("D1", "Zhao residual"),
+    "d2_norm": ("D1", "Норма правки"),
+    "e1": ("D2", "E1 в средней части сети"),
+    "energy_0": ("D2", "Доля энергии в первой трети"),
+    "energy_1": ("D2", "Доля энергии в средней трети"),
+    "energy_2": ("D2", "Доля энергии в последней трети"),
+    "pair": ("D2", "Cosine внутри слоя (модуль)"),
+    "prev": ("D2", "Cosine соседних слоёв (модуль)"),
+    "h": ("D2", "Spectral entropy правки"),
+}
+
+
 def importance_chart(rows):
     baseline, drops = importance(rows)
-    root = canvas(634)
+    root = canvas(784)
 
     def px(value):
-        return 420 + 1660 * value
+        return 486 + 1990 * value
 
-    label(root, 18, 32, "Logistic Regression  ·  signed_d2", 22, "start", bold=True)
-    label(root, 680, 32, "Падение test ROC-AUC", 24, bold=True)
+    label(root, 18, 32, "Logistic Regression  ·  D1 + D2", 22, "start", bold=True)
+    label(root, 710, 32, "Падение test ROC-AUC", 24, bold=True)
     label(root, 1100, 32, "Среднее", 20, "end", bold=True)
     label(
-        root, 18, 72, f"Baseline ROC-AUC  ·  {number(baseline.mean(), 3)}", 21, "start"
+        root, 18, 72, f"Baseline ROC-AUC  ·  {number(baseline.mean(), 5)}", 21, "start"
     )
-    for tick in range(-1, 8):
+    for tick in range(6):
         x = px(tick * 0.05)
         label(root, x, 72, number(tick * 0.05, 2))
-        line(root, x, 86, x, 535, INK if not tick else GRID)
+        line(root, x, 86, x, 669, INK if not tick else GRID)
     for i, (key, values) in enumerate(
         sorted(drops.items(), key=lambda item: -item[1].mean())
     ):
-        y = 115 + 45 * i
-        prefix, name = key.split("_", 1)
-        color = TEAL if prefix == "d1" else ORANGE
-        label(root, 18, y, prefix.upper(), 20, "start", color, True)
-        label(root, 65, y, name, 21, "start")
+        y = 113 + 34 * i
+        prefix, name = FEATURES[key]
+        color = TEAL if prefix == "D1" else ORANGE
+        label(root, 18, y, prefix, 20, "start", color, True)
+        label(root, 65, y, name, 20, "start")
         lo, hi = px(values.min()), px(values.max())
         line(root, lo, y - 7, hi, y - 7, color, 3)
         for x in (lo, hi):
@@ -440,21 +462,21 @@ def importance_chart(rows):
     label(
         root,
         560,
-        560,
-        "Для D1 я вычел признаки Original того же семейства. D2 содержит norm и zhao.",
+        703,
+        "Знаком Δ я отметил разность с Original того же семейства.",
         20,
     )
     label(
         root,
         560,
-        591,
+        736,
         f"Я перемешивал каждый признак внутри test family по {REPEATS} раз. Seed {SEED}.",
         20,
     )
     label(
         root,
         560,
-        621,
+        769,
         "Точка — среднее по пяти семействам. Отрезок — от минимума до максимума.",
         20,
     )

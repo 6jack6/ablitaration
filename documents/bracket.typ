@@ -1,11 +1,19 @@
 #import "theme.typ": fixed, gridtable
 
 #let detector-table(size: 10pt, pad: 6pt) = {
-  let results = json(bytes(sys.inputs.at("lofo")))
-  let cells = ("Признаки LR", "ROC-AUC", "TP из 30", "FP из 80", "BA среди 90")
-  for (key, label) in (("d3", "D1 и D2"), ("signed_d2", "ΔD1 и D2")) {
-    let row = results.at(key)
-    cells += (label, fixed(row.roc_auc, 3), str(row.tp), str(row.fp), fixed(row.projection_balanced_accuracy, 3))
+  let results = json(bytes(sys.inputs.at("detector")))
+  let cells = ("Вход LR", "LOFO ROC-AUC", "LOFO BA", "Strict ROC-AUC", "Strict BA")
+  let methods = (("signed_d2", "D1"), ("delta", "D2"), ("signed_d2_delta", "D1 + D2"))
+  for (key, label) in methods {
+    cells.push(label)
+    for split in ("lofo", "strict") {
+      let row = results.at(split).at(key)
+      for metric in ("roc_auc", "balanced_accuracy") {
+        let best = methods.all(m => row.at(metric) >= results.at(split).at(m.first()).at(metric))
+        let value = fixed(row.at(metric), 3)
+        cells.push(if best { strong(value) } else { value })
+      }
+    }
   }
-  gridtable((1.9fr, 1.1fr, .9fr, .9fr, 1.35fr), cells, size:size, pad:pad)
+  gridtable((1fr, 1.55fr, 1fr, 1.55fr, 1fr), cells, size:size, pad:pad)
 }

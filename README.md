@@ -15,7 +15,7 @@ python -m pip install -r requirements.txt
 bash scripts/check.sh
 ~~~
 
-Команда запускает тесты, пересчитывает статистику и собирает оба PDF. Отдельно доступны `python -m study`, `python -m study --quality` и `python -m documents.build`. При сборке на CPU воспроизводится сравнение Logistic Regression до и после вычитания признаков Original на [110 вариантах](results/paired_features.json). Веса для этого не нужны.
+Команда запускает тесты, пересчитывает статистику и собирает оба PDF. Отдельно доступны `python -m study`, `python -m study --quality` и `python -m documents.build`. Сборка повторяет оценку детектора на CPU по опубликованным признакам без загрузки весов.
 
 Для проверки [E1 по Hurtado](https://arxiv.org/abs/2607.01854) на нашей выборке из 110 вариантов достаточно [послойных статистик](results/delta.jsonl). Я оценил долю энергии первой компоненты изменения весов блочным степенным методом и усреднил по `o_proj` и `down_proj` в средней трети сети. Для неизменённых матриц задал нули. Для spectral entropy я использовал восемь ведущих компонент и равномерное распределение оставшейся энергии. Команда пересчитывает [сводку LOFO и strict](results/delta_summary.json).
 
@@ -23,7 +23,9 @@ bash scripts/check.sh
 python -m detector.delta_eval
 ~~~
 
-Для проверки D1 на локальном Hugging Face checkpoint нужны PyTorch и веса в формате BF16 или FP16 safetensors.
+В `delta_summary.json` откройте `lofo.macro.overall` или `strict.macro.overall`. D1 соответствует `signed_d2`, D2 — `delta`, D1 + D2 — `signed_d2_delta`. Всем трём вариантам нужен Original.
+
+Для проверки по одному checkpoint без Original нужны PyTorch и локальные веса Hugging Face в формате BF16 или FP16 safetensors.
 
 ~~~bash
 python -m pip install torch safetensors

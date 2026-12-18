@@ -4,10 +4,9 @@ import hashlib
 import json
 from pathlib import Path
 
-import numpy as np
 import typst
 
-from detector import det_eval, fast_eval, paired_features
+from detector import delta_eval, det_eval
 from documents import detector_figures, paired
 from study.analysis import read, verify
 
@@ -30,27 +29,23 @@ def main():
         "cc81ef447cd75c96eb1288e94682b6dc54bff5a36123b56150b2a7bad8d762d6"
     ):
         raise ValueError("Bracket controls changed. Review the reported results before rebuilding.")
-    rows = detector_figures.load_rows()
-    prepared, _ = paired_features.prepare(rows)
-    folds = [(tr, te) for name, tr, te in det_eval.folds(rows) if name.startswith("lofo:")]
-    if len(folds) != 5 or any((len(tr), len(te)) != (88, 22) for tr, te in folds):
-        raise ValueError("Expected five LOFO folds of 88/22 checkpoints")
-    saved = json.loads((ROOT / "results/paired_features.json").read_text())["lofo"]["lr"]
+    if hashlib.sha256(delta_eval.INPUT.read_bytes()).hexdigest() != (
+        "49605d28aeb18882216cee35b17391161dfa69f5d2ee987985bcf8a8616fd0e3"
+    ):
+        raise ValueError("Delta features changed. Review the text and figures before rebuilding.")
+    replay = delta_eval.evaluate(det_eval.read(delta_eval.INPUT))
+    saved = json.loads(delta_eval.OUTPUT.read_text(encoding="utf-8"))
+    if replay["n"] != 110 or len(replay["columns"]["signed_d2_delta"]) != 17:
+        raise ValueError("Expected 110 checkpoints and 17 combined features")
     results = {}
-    for block in ("d3", "signed_d2"):
-        metrics = []
-        for train, test in folds:
-            tr = [prepared[r["sha256"]] for r in train]
-            te = [prepared[r["sha256"]] for r in test]
-            scores = det_eval.lr(tr, te, block)
-            metrics.append(fast_eval.metrics(np.array([r["variant"] for r in test]), scores, 0.0))
-        results[block] = {
-            k: sum(m[k] for m in metrics) if k in fast_eval.COUNTS else float(np.mean([m[k] for m in metrics]))
-            for k in saved[block]
-        }
-        if any(abs(v - saved[block][k]["mean"]) > 1e-10 for k, v in results[block].items()):
-            raise ValueError(f"Stale LOFO metrics for {block}")
-    inputs = {"lofo": json.dumps(results, allow_nan=False)}
+    for split, count in (("lofo", 5), ("strict", 15)):
+        if replay[split]["n_folds"] != count:
+            raise ValueError(f"Unexpected number of {split} folds")
+        for group in ("macro", "by_family"):
+            if replay[split][group] != saved[split][group]:
+                raise ValueError(f"Stale delta summary for {split}/{group}")
+        results[split] = replay[split]["macro"]["overall"]
+    inputs = {"detector": json.dumps(results, allow_nan=False)}
     detector_figures.main()
     for name in ("report", "slides"):
         typst.compile(

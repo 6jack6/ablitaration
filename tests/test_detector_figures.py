@@ -42,16 +42,16 @@ class DetectorFiguresTest(unittest.TestCase):
         )
 
     def test_section(self):
-        prepared, _ = fig.paired_features.prepare(self.rows)
+        prepared, _ = fig.delta_eval.prepare(self.rows, ev.read(fig.delta_eval.INPUT))
         train = [r for r in prepared.values() if r["family"] != "llama"]
         test = [r for r in prepared.values() if r["family"] == "llama"]
         a, b, ratio, w, bias, scores = fig.section(train, test)
         self.assertEqual(a.shape, (88, 2))
         self.assertEqual(b.shape, (22, 2))
-        np.testing.assert_allclose(ratio, [0.38830061, 0.22837841], atol=1e-8)
+        np.testing.assert_allclose(ratio, [0.37535851, 0.23883953], atol=1e-8)
         np.testing.assert_allclose(scores, ev.lr(train, test, fig.BLOCK))
-        self.assertEqual(np.count_nonzero((b @ w + bias >= 0) != (scores >= 0)), 17)
-        # Independently evaluate the full pipeline at the reconstructed 10D points.
+        self.assertEqual(np.count_nonzero((b @ w + bias >= 0) != (scores >= 0)), 12)
+        # Independently evaluate the full pipeline at the reconstructed 17D points.
         x, keys = ev.feature_matrix(train, fig.BLOCK)
         scaler = StandardScaler().fit(x)
         pca = PCA(2, svd_solver="full").fit(scaler.transform(x))
@@ -114,11 +114,20 @@ class DetectorFiguresTest(unittest.TestCase):
 
     def test_lofo_permutation(self):
         block = fig.BLOCK
-        expected = 0.85
+        expected = 0.8604166666666667
         with patch.object(ev, "lr", wraps=ev.lr) as model:
             baseline, drops = fig.importance(self.rows, repeats=2)
         self.assertAlmostEqual(baseline.mean(), expected)
-        self.assertEqual(len(drops), 10)
+        self.assertEqual(set(drops), set(fig.FEATURES))
+        self.assertEqual(
+            Counter(v[0] for v in fig.FEATURES.values()), {"D1": 10, "D2": 7}
+        )
+        example = model.call_args_list[0].args[0][0]
+        for group, block_key in (("D1", "signed_d2"), ("D2", "delta")):
+            displayed = {
+                key for key, (prefix, _) in fig.FEATURES.items() if prefix == group
+            }
+            self.assertEqual(displayed, set(example[block_key]))
         self.assertEqual(model.call_count, 5)
         for i, call in enumerate(model.call_args_list):
             train, batch, _ = call.args
