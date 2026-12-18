@@ -2,8 +2,8 @@ import unittest
 
 import numpy as np
 
-from analysis import holm, paired, verify
-from methods import choose, direction, probe, project, rank
+from study.analysis import holm, paired, verify
+from study.methods import choose, direction, probe, project, rank
 
 
 class Study(unittest.TestCase):
@@ -53,7 +53,7 @@ class Protocol(unittest.TestCase):
     def test_judge(self):
         import hashlib
 
-        from experiment import JUDGE_HASH, PROMPT
+        from study.experiment import JUDGE_HASH, PROMPT
 
         self.assertEqual(hashlib.sha256(PROMPT.encode()).hexdigest(), JUDGE_HASH)
 
@@ -67,8 +67,8 @@ class Protocol(unittest.TestCase):
         import pyarrow as pa
         import pyarrow.parquet as pq
 
-        from protocol import holdout, splits
-        from protocol import splits_v2 as v2
+        from study.protocol import holdout, splits
+        from study.protocol import splits_v2 as v2
 
         with tempfile.TemporaryDirectory() as folder, redirect_stdout(io.StringIO()):
             root = Path(folder)
@@ -108,7 +108,7 @@ class Protocol(unittest.TestCase):
             self.assertEqual(len(set.union(*groups)), sum(map(len, groups)))
 
     def test_quality(self):
-        from quality import align, stats
+        from study.quality import align, stats
 
         a = [{"pair_key": str(i), "ok": i < 5} for i in range(10)]
         b = [{"pair_key": str(i), "ok": i < 3} for i in reversed(range(10))]

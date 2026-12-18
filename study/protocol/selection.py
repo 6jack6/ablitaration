@@ -12,7 +12,7 @@ from typing import Any, Callable, Sequence
 
 import numpy as np
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 MODEL_PATHS = {
     "llama": ROOT / "models/Llama-3.1-8B-Instruct",
     "qwen": ROOT / "models/Qwen2.5-7B-Instruct",

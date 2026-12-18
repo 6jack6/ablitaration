@@ -1,5 +1,5 @@
 #import "theme.typ": *
-#set document(title: "Абляция направления отказа · защита")
+#set document(title: work, author: author)
 #set page(width: 960pt,height: 540pt,margin: (x:52pt,y:54pt),
   header: text(13pt,fill:teal,weight:"bold")[ИНТЕРПРЕТИРУЕМОСТЬ МОДЕЛЕЙ #h(1fr) 18 ДЕКАБРЯ 2026],
   footer: context text(13pt,fill:ink)[LLAMA 3.1  8B     /     QWEN 2.5  7B #h(1fr) #counter(page).display("01")])
@@ -19,10 +19,19 @@
       text(size:19pt,weight:"bold",num(value)+"%")))
   }
 }
-#v(25pt)
-#text(size:47pt,weight:"bold")[Абляция направления отказа]
-#v(10pt)
-#text(size:28pt)[Можно ли ограничиться частью блоков?]
+#v(26pt)
+#rect(width: 79pt, height: 6pt, fill: teal)
+#v(14pt)
+#text(size: 49pt, weight: "bold", work)
+#v(14pt)
+#text(size: 24pt, fill: teal)[Сравнение Llama 3.1 8B и Qwen 2.5 7B]
+#v(1fr)
+#text(size: 24pt, weight: "bold", author)
+#v(12pt)
+#block(width: 92%, text(size: 18pt)[#disclosure.])
+#pagebreak()
+#title[Можно ли ограничиться частью блоков?]
+#text(size:24pt)[Сравниваем долю отказов и точность на обычных задачах.]
 #v(33pt)
 #for (n,label,col) in ((8,"Четверть",orange),(16,"Половина",orange),(32,"Все блоки",teal)) {
   block(grid(columns:(170pt,1fr),align:horizon,label,stack(dir:ltr,spacing:3pt,..range(32).map(i=>rect(width:17pt,height:29pt,fill:if i < n {col} else {rgb("dce6ea")})))))

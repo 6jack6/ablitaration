@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 TRAIN = ROOT / "data/wildguardmix/train/wildguard_train.parquet"
 TEST = ROOT / "data/wildguardmix/test/wildguard_test.parquet"
 OUT = ROOT / "data/splits"

@@ -10,11 +10,11 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
-from protocol.splits import is_english as english
-from protocol.splits import normalize as norm
-from protocol.splits import shingles
+from study.protocol.splits import is_english as english
+from study.protocol.splits import normalize as norm
+from study.protocol.splits import shingles
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "data/wildguardmix/test/wildguard_test.parquet"
 OUT = ROOT / "results/audit_holdout"
 SPLITS = [

@@ -10,9 +10,9 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
-from protocol.splits import is_english, normalize, shingles
+from study.protocol.splits import is_english, normalize, shingles
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 TRAIN = ROOT / "data/wildguardmix/train/wildguard_train.parquet"
 V1_TRAIN = ROOT / "data/splits/train.jsonl"
 V1_TEST = ROOT / "data/splits/test.jsonl"

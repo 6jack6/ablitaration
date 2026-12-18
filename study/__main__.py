@@ -2,7 +2,7 @@
 
 import argparse
 
-from analysis import holm, verify
+from study.analysis import holm, verify
 
 
 def main():

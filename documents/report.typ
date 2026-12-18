@@ -1,11 +1,17 @@
 #import "theme.typ": *
-#set document(title: "Избирательная абляция направления отказа")
+#set document(title: work, author: author)
 #set page(paper: "a4", margin: (x: 19mm,y: 20mm), header: text(9pt,fill: teal)[ИНТЕРПРЕТИРУЕМОСТЬ  /  18.12.2026 #h(1fr) LLAMA 3.1   +   QWEN 2.5], footer: context text(9pt,fill: ink)[АБЛЯЦИЯ НАПРАВЛЕНИЯ ОТКАЗА #h(1fr) #counter(page).display("01")])
 #set text(font: "Arial", lang: "ru", size: 11pt, fill: ink)
 #set par(leading: .63em, spacing: 1em)
 #show heading.where(level: 1): it => block(above: 0pt,below: 15pt,text(size: 22pt,weight: "bold",it.body))
 #show heading.where(level: 2): it => block(above: 14pt,below: 6pt,text(size: 14pt,weight: "bold",fill: teal,it.body))
-= Можно ли изменить только часть блоков и сохранить эффект полной абляции?
+= #work
+
+#text(weight:"bold",fill:teal,size:13pt,author)
+
+#text(size:10pt)[#disclosure.]
+
+== Можно ли изменить только часть блоков и сохранить эффект полной абляции?
 
 #note[*Краткий ответ.* На 500 запросах с разметкой harmful после полной абляции V2 доля отказов снизилась с 58,8 до 15,8% у Llama и с 48,0 до 21,2% у Qwen. Лучшие по этому показателю избирательные варианты оставили 31,4 и 31,0% отказов. Разрыв составил 15,6 и 9,8 процентного пункта.]
 

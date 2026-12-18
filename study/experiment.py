@@ -6,9 +6,9 @@ import json
 
 import numpy as np
 
-from methods import direction, probe, rank
-from protocol import selection as sel
-from protocol.rubric import PROMPT
+from study.methods import direction, probe, rank
+from study.protocol import selection as sel
+from study.protocol.rubric import PROMPT
 
 ROOT = sel.ROOT
 DATA = ROOT / "data/splits"
