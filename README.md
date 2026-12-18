@@ -2,7 +2,7 @@
 
 Сравниваем Full и Selective Abliteration на Llama 3.1 8B и Qwen 2.5 7B по Refusal Rate и качеству на MMLU, GSM8K и IFEval. Отдельно проверяем post-hoc detector на пяти семействах моделей по схеме leave-one-family-out.
 
-[Отчёт](report.pdf) · [Презентация](slides.pdf) · [Метрики](results/scores.csv) · [Парные переходы](results/pairs.csv) · [Признаки детектора](results/detector.jsonl)
+[Отчёт](report.pdf) · [Презентация](slides.pdf) · [Метрики](results/scores.csv) · [Парные переходы](results/pairs.csv) · [Пилот детектора](results/detector.jsonl) · [Контроли по норме](results/bracket.jsonl)
 
 ## CPU
 
@@ -17,7 +17,14 @@ bash scripts/check.sh
 
 `check.sh` запускает тесты, пересчитывает статистику и собирает оба PDF. Отдельно доступны `python -m study`, `python -m study --quality` и `python -m documents.build`.
 
-Для replay по опубликованным признакам без весов выполните `bash scripts/detector.sh replay`. Результаты появятся в `runs/replay/`. При повторном запуске укажите путь к JSONL и новый каталог вывода.
+Для CPU replay по опубликованным признакам веса не нужны.
+
+~~~bash
+bash scripts/detector.sh replay
+python -m detector.bracket_eval
+~~~
+
+Первая команда сохраняет результаты пилота в `runs/replay/` (для повтора укажите входной JSONL и новый каталог). Вторая сравнивает пилот с контролями разной нормы и создаёт локальный `results/bracket_summary.json`.
 
 Для проверки D1 на локальном Hugging Face checkpoint нужны PyTorch и веса в формате BF16 или FP16 safetensors.
 
@@ -45,6 +52,14 @@ bash scripts/run.sh all
 bash scripts/detector.sh extract
 bash scripts/detector.sh pack
 bash scripts/detector.sh replay runs/detector.jsonl runs/rebuilt
+~~~
+
+Чтобы заново построить контроли на GPU, после `extract` и `pack` выполните следующие команды. `det_bracket` не перезаписывает существующие файлы.
+
+~~~bash
+python -m detector.det_bracket --device cuda:0
+cat results/detector/bracket/{llama,qwen,mistral,olmo,granite}.jsonl > runs/bracket.jsonl
+python -m detector.bracket_eval --features runs/detector.jsonl --controls runs/bracket.jsonl --output runs/bracket_summary.json
 ~~~
 
 ## Навигация
