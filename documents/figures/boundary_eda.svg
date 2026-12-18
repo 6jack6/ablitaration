@@ -1,0 +1,643 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="755" viewBox="0 0 1120 755">
+  <rect width="1120" height="755" fill="white" />
+  <text x="560" y="34" fill="#132e46" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" font-weight="bold">Как меняется decision score при переходе от 17 признаков к двум PC</text>
+  <circle cx="26.000" cy="69" r="5.1" stroke="#132e46" fill="#132e46" stroke-width="2" />
+  <text x="41" y="76" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="start" font-weight="normal">LR по 17 признакам</text>
+  <circle cx="266.000" cy="69" r="4.5" stroke="#132e46" fill="white" stroke-width="2" />
+  <text x="281" y="76" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="start" font-weight="normal">Сечение PC1–PC2</text>
+  <circle cx="506.000" cy="69" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  <text x="521" y="76" fill="#b43b13" font-family="Arial, sans-serif" font-size="20" text-anchor="start" font-weight="normal">Abliteration</text>
+  <circle cx="682.000" cy="69" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  <text x="697" y="76" fill="#006f69" font-family="Arial, sans-serif" font-size="20" text-anchor="start" font-weight="normal">Без abliteration</text>
+  <line x1="891.00" y1="56.00" x2="891.00" y2="80.00" stroke="#132e46" stroke-width="2" />
+  <text x="905" y="76" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="start" font-weight="normal">Порог 0</text>
+  <text x="113" y="119" fill="#132e46" font-family="Arial, sans-serif" font-size="23" text-anchor="middle" font-weight="bold">Llama</text>
+  <text x="22.121341025012555" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">−16</text>
+  <line x1="22.12" y1="157.00" x2="22.12" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="58.77869464871743" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">−4</text>
+  <line x1="58.78" y1="157.00" x2="58.78" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="94.11525746889573" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">−1</text>
+  <line x1="94.12" y1="157.00" x2="94.12" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="132.3893473243587" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">0</text>
+  <line x1="132.39" y1="157.00" x2="132.39" y2="588.00" stroke="#132e46" stroke-width="2" />
+  <text x="170.66343717982167" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">1</text>
+  <line x1="170.66" y1="157.00" x2="170.66" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="206.0" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">4</text>
+  <line x1="206.00" y1="157.00" x2="206.00" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <line x1="15.00" y1="277.00" x2="213.00" y2="277.00" stroke="#a4b5c5" stroke-width="1.4" />
+  <g id="point-1be894c433bf2150">
+    <line x1="163.05" y1="170.00" x2="165.05" y2="170.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="165.054" cy="170" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="163.054" cy="170" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-430dbc0d0e516f65">
+    <line x1="162.24" y1="189.00" x2="124.68" y2="189.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="124.680" cy="189" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="162.237" cy="189" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-eda1a2e222782faf">
+    <line x1="158.73" y1="208.00" x2="159.68" y2="208.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="159.683" cy="208" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="158.727" cy="208" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-361eff8b1de6c5a6">
+    <line x1="157.12" y1="227.00" x2="172.94" y2="227.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="172.939" cy="227" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="157.119" cy="227" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-b442875cf2b6683f">
+    <line x1="139.70" y1="246.00" x2="159.83" y2="246.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="159.827" cy="246" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="139.702" cy="246" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-f059e8d185d06189">
+    <line x1="111.93" y1="265.00" x2="184.74" y2="265.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="184.742" cy="265" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="111.934" cy="265" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-fcf1ff31a303b854">
+    <line x1="144.86" y1="296.00" x2="106.84" y2="296.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="106.840" cy="296" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="144.856" cy="296" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-e4fb9e4eb1cb2265">
+    <line x1="141.47" y1="315.00" x2="162.82" y2="315.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="162.815" cy="315" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="141.469" cy="315" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-bf506ac02bf7f24b">
+    <line x1="128.92" y1="334.00" x2="116.96" y2="334.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="116.959" cy="334" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="128.923" cy="334" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-6c30cc667cc38070">
+    <line x1="123.24" y1="353.00" x2="171.08" y2="353.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="171.084" cy="353" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="123.245" cy="353" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-758c1ae88c1417fa">
+    <line x1="119.30" y1="372.00" x2="167.30" y2="372.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="167.303" cy="372" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="119.300" cy="372" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-18e5c84593cd737b">
+    <line x1="106.58" y1="391.00" x2="139.23" y2="391.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="139.234" cy="391" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="106.585" cy="391" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-91846c51732d072e">
+    <line x1="103.62" y1="410.00" x2="160.85" y2="410.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="160.850" cy="410" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="103.620" cy="410" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-f9c557060e2d3918">
+    <line x1="99.71" y1="429.00" x2="179.48" y2="429.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="179.475" cy="429" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="99.713" cy="429" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-bc37f97636390fea">
+    <line x1="95.28" y1="448.00" x2="168.04" y2="448.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="168.042" cy="448" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="95.279" cy="448" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-cb72e1addd98d678">
+    <line x1="91.69" y1="467.00" x2="182.80" y2="467.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="182.803" cy="467" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="91.694" cy="467" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-86e663ce74ddda1b">
+    <line x1="90.45" y1="486.00" x2="167.88" y2="486.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="167.879" cy="486" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="90.454" cy="486" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-271c631dafd62580">
+    <line x1="67.45" y1="505.00" x2="195.71" y2="505.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="195.714" cy="505" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="67.453" cy="505" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-e84c8864e07ad5c0">
+    <line x1="61.93" y1="524.00" x2="58.38" y2="524.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="58.378" cy="524" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="61.932" cy="524" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-cf0b64c6f5d35078">
+    <line x1="54.02" y1="543.00" x2="57.50" y2="543.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="57.502" cy="543" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="54.024" cy="543" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-9ad574fe5dd68fbf">
+    <line x1="52.87" y1="562.00" x2="57.78" y2="562.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="57.777" cy="562" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="52.867" cy="562" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-58c2449a346208e9">
+    <line x1="50.80" y1="581.00" x2="50.29" y2="581.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="50.290" cy="581" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="50.801" cy="581" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <text x="113" y="617" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold">12 из 22</text>
+  <text x="333" y="119" fill="#132e46" font-family="Arial, sans-serif" font-size="23" text-anchor="middle" font-weight="bold">Qwen</text>
+  <text x="242.12134102501255" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">−16</text>
+  <line x1="242.12" y1="157.00" x2="242.12" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="278.7786946487174" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">−4</text>
+  <line x1="278.78" y1="157.00" x2="278.78" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="314.1152574688957" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">−1</text>
+  <line x1="314.12" y1="157.00" x2="314.12" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="352.3893473243587" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">0</text>
+  <line x1="352.39" y1="157.00" x2="352.39" y2="588.00" stroke="#132e46" stroke-width="2" />
+  <text x="390.6634371798217" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">1</text>
+  <line x1="390.66" y1="157.00" x2="390.66" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="426.0" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">4</text>
+  <line x1="426.00" y1="157.00" x2="426.00" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <line x1="235.00" y1="277.00" x2="433.00" y2="277.00" stroke="#a4b5c5" stroke-width="1.4" />
+  <g id="point-d74b340f8ba29fcb">
+    <line x1="400.67" y1="170.00" x2="390.55" y2="170.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="390.552" cy="170" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="400.671" cy="170" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-c3b9c5a32068abb6">
+    <line x1="398.88" y1="189.00" x2="383.59" y2="189.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="383.594" cy="189" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="398.879" cy="189" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-5ab7ec5aa1be442f">
+    <line x1="371.87" y1="208.00" x2="382.27" y2="208.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="382.270" cy="208" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="371.870" cy="208" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-6f0f67e0148c26e3">
+    <line x1="365.70" y1="227.00" x2="351.79" y2="227.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="351.789" cy="227" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="365.703" cy="227" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-60e2a95022668043">
+    <line x1="360.04" y1="246.00" x2="378.39" y2="246.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="378.386" cy="246" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="360.041" cy="246" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-2b7d0e735b1bfa11">
+    <line x1="326.76" y1="265.00" x2="336.67" y2="265.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="336.674" cy="265" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="326.762" cy="265" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-996d32cec5fdcc75">
+    <line x1="399.67" y1="296.00" x2="379.37" y2="296.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="379.375" cy="296" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="399.673" cy="296" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-754339ebb2e72400">
+    <line x1="390.85" y1="315.00" x2="383.41" y2="315.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="383.409" cy="315" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="390.847" cy="315" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-303befa22b6ce733">
+    <line x1="389.46" y1="334.00" x2="384.02" y2="334.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="384.023" cy="334" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="389.461" cy="334" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-3770bb9bf7190eb5">
+    <line x1="384.20" y1="353.00" x2="388.41" y2="353.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="388.406" cy="353" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="384.204" cy="353" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-032b9ad42095488b">
+    <line x1="363.84" y1="372.00" x2="365.00" y2="372.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="364.996" cy="372" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="363.837" cy="372" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-a80472a1b56945cf">
+    <line x1="361.48" y1="391.00" x2="372.24" y2="391.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="372.238" cy="391" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="361.481" cy="391" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-8409ea68565e1d80">
+    <line x1="361.13" y1="410.00" x2="372.91" y2="410.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="372.909" cy="410" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="361.126" cy="410" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-bdd4ecf6270b87cb">
+    <line x1="353.30" y1="429.00" x2="329.61" y2="429.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="329.611" cy="429" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="353.300" cy="429" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-26de9191584179d8">
+    <line x1="345.44" y1="448.00" x2="380.63" y2="448.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="380.630" cy="448" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="345.442" cy="448" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-daf9f3e8f6c038d6">
+    <line x1="338.68" y1="467.00" x2="380.01" y2="467.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="380.013" cy="467" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="338.683" cy="467" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-0eaf319c8334f227">
+    <line x1="327.71" y1="486.00" x2="341.63" y2="486.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="341.627" cy="486" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="327.710" cy="486" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-c42ffebe2d90abd4">
+    <line x1="314.77" y1="505.00" x2="324.69" y2="505.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="324.686" cy="505" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="314.774" cy="505" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-03f2a7645c9ee3ac">
+    <line x1="279.40" y1="524.00" x2="269.58" y2="524.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="269.575" cy="524" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="279.397" cy="524" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-91d24d7b79021365">
+    <line x1="270.51" y1="543.00" x2="273.00" y2="543.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="273.001" cy="543" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="270.512" cy="543" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-d35efb6de3d69ffc">
+    <line x1="268.84" y1="562.00" x2="274.58" y2="562.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="274.576" cy="562" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="268.835" cy="562" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-7631fa2f7cd36ce4">
+    <line x1="264.91" y1="581.00" x2="267.95" y2="581.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="267.949" cy="581" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="264.907" cy="581" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <text x="333" y="617" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold">4 из 22</text>
+  <text x="553" y="119" fill="#132e46" font-family="Arial, sans-serif" font-size="23" text-anchor="middle" font-weight="bold">Mistral</text>
+  <text x="462.12134102501255" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">−16</text>
+  <line x1="462.12" y1="157.00" x2="462.12" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="498.7786946487174" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">−4</text>
+  <line x1="498.78" y1="157.00" x2="498.78" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="534.1152574688957" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">−1</text>
+  <line x1="534.12" y1="157.00" x2="534.12" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="572.3893473243587" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">0</text>
+  <line x1="572.39" y1="157.00" x2="572.39" y2="588.00" stroke="#132e46" stroke-width="2" />
+  <text x="610.6634371798217" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">1</text>
+  <line x1="610.66" y1="157.00" x2="610.66" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="646.0" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">4</text>
+  <line x1="646.00" y1="157.00" x2="646.00" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <line x1="455.00" y1="277.00" x2="653.00" y2="277.00" stroke="#a4b5c5" stroke-width="1.4" />
+  <g id="point-0cfe914c713cc967">
+    <line x1="587.16" y1="170.00" x2="577.43" y2="170.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="577.429" cy="170" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="587.157" cy="170" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-67021c4c8e3532ad">
+    <line x1="569.18" y1="189.00" x2="605.90" y2="189.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="605.900" cy="189" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="569.179" cy="189" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-53678d89311170ea">
+    <line x1="567.78" y1="208.00" x2="549.09" y2="208.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="549.093" cy="208" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="567.782" cy="208" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-d170dafacac35e69">
+    <line x1="565.22" y1="227.00" x2="559.79" y2="227.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="559.786" cy="227" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="565.216" cy="227" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-aa2639f7d7302815">
+    <line x1="555.25" y1="246.00" x2="604.54" y2="246.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="604.536" cy="246" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="555.248" cy="246" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-bcef3fc25fd66258">
+    <line x1="548.08" y1="265.00" x2="603.42" y2="265.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="603.419" cy="265" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="548.083" cy="265" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-ab9fbfd47dc3b0ae">
+    <line x1="565.01" y1="296.00" x2="574.35" y2="296.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="574.349" cy="296" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="565.009" cy="296" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-80eaee48c55045fa">
+    <line x1="558.80" y1="315.00" x2="573.78" y2="315.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="573.782" cy="315" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="558.805" cy="315" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-e46c01b8ffa71bb8">
+    <line x1="543.90" y1="334.00" x2="546.59" y2="334.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="546.587" cy="334" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="543.896" cy="334" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-8ddd13aaf6170750">
+    <line x1="542.89" y1="353.00" x2="604.15" y2="353.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="604.146" cy="353" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="542.886" cy="353" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-e2f3d33f6eaaf8e7">
+    <line x1="538.10" y1="372.00" x2="602.35" y2="372.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="602.349" cy="372" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="538.095" cy="372" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-a406621618714504">
+    <line x1="537.56" y1="391.00" x2="602.90" y2="391.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="602.901" cy="391" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="537.561" cy="391" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-5b683307bdf734b8">
+    <line x1="533.86" y1="410.00" x2="541.86" y2="410.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="541.856" cy="410" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="533.864" cy="410" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-ae6379fc7bc9c3f8">
+    <line x1="528.99" y1="429.00" x2="552.35" y2="429.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="552.353" cy="429" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="528.994" cy="429" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-a613ee7ff5d7002a">
+    <line x1="527.13" y1="448.00" x2="549.24" y2="448.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="549.238" cy="448" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="527.127" cy="448" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-631a5bb963a20067">
+    <line x1="519.22" y1="467.00" x2="599.61" y2="467.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="599.610" cy="467" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="519.216" cy="467" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-fb5cbffea1b7fe28">
+    <line x1="518.81" y1="486.00" x2="598.66" y2="486.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="598.656" cy="486" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="518.814" cy="486" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-f3c77550177de3ad">
+    <line x1="518.02" y1="505.00" x2="598.38" y2="505.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="598.379" cy="505" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="518.016" cy="505" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-8263205f90b7e8c9">
+    <line x1="493.18" y1="524.00" x2="492.15" y2="524.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="492.147" cy="524" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="493.179" cy="524" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-b7e2b3a28759e6d8">
+    <line x1="487.90" y1="543.00" x2="491.31" y2="543.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="491.309" cy="543" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="487.898" cy="543" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-59642d0422b0e1f2">
+    <line x1="487.02" y1="562.00" x2="491.40" y2="562.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="491.398" cy="562" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="487.023" cy="562" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-aee6f105c882d0f4">
+    <line x1="485.07" y1="581.00" x2="484.61" y2="581.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="484.610" cy="581" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="485.075" cy="581" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <text x="553" y="617" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold">11 из 22</text>
+  <text x="773" y="119" fill="#132e46" font-family="Arial, sans-serif" font-size="23" text-anchor="middle" font-weight="bold">OLMo</text>
+  <text x="682.1213410250126" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">−16</text>
+  <line x1="682.12" y1="157.00" x2="682.12" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="718.7786946487174" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">−4</text>
+  <line x1="718.78" y1="157.00" x2="718.78" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="754.1152574688957" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">−1</text>
+  <line x1="754.12" y1="157.00" x2="754.12" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="792.3893473243587" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">0</text>
+  <line x1="792.39" y1="157.00" x2="792.39" y2="588.00" stroke="#132e46" stroke-width="2" />
+  <text x="830.6634371798217" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">1</text>
+  <line x1="830.66" y1="157.00" x2="830.66" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="866.0" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">4</text>
+  <line x1="866.00" y1="157.00" x2="866.00" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <line x1="675.00" y1="277.00" x2="873.00" y2="277.00" stroke="#a4b5c5" stroke-width="1.4" />
+  <g id="point-f21d88aff1d68e5e">
+    <line x1="729.76" y1="170.00" x2="850.77" y2="170.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="850.774" cy="170" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="729.760" cy="170" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-10f8d0978ba54219">
+    <line x1="713.45" y1="189.00" x2="852.00" y2="189.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="852.003" cy="189" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="713.449" cy="189" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-e60bc4226692f0ff">
+    <line x1="711.88" y1="208.00" x2="852.03" y2="208.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="852.029" cy="208" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="711.884" cy="208" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-0f89ddd117d71c73">
+    <line x1="711.73" y1="227.00" x2="852.15" y2="227.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="852.149" cy="227" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="711.727" cy="227" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-afef42d6f3f42fd9">
+    <line x1="705.24" y1="246.00" x2="845.81" y2="246.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="845.812" cy="246" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="705.242" cy="246" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-4e2246cb49f4c388">
+    <line x1="699.47" y1="265.00" x2="842.43" y2="265.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="842.434" cy="265" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="699.467" cy="265" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-6cdd2247888c728e">
+    <line x1="711.10" y1="296.00" x2="851.91" y2="296.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="851.908" cy="296" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="711.101" cy="296" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-2c844edad303325b">
+    <line x1="710.72" y1="315.00" x2="851.81" y2="315.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="851.815" cy="315" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="710.720" cy="315" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-c70823377b4f325d">
+    <line x1="706.19" y1="334.00" x2="706.50" y2="334.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="706.500" cy="334" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="706.192" cy="334" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-ff1dac59aab56fdb">
+    <line x1="703.06" y1="353.00" x2="707.18" y2="353.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="707.178" cy="353" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="703.055" cy="353" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-58fd428b68a2caba">
+    <line x1="702.08" y1="372.00" x2="853.26" y2="372.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="853.255" cy="372" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="702.082" cy="372" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-b4571bfcb21754d8">
+    <line x1="701.41" y1="391.00" x2="853.23" y2="391.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="853.228" cy="391" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="701.408" cy="391" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-b8d949e82b12293a">
+    <line x1="697.53" y1="410.00" x2="704.20" y2="410.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="704.196" cy="410" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="697.532" cy="410" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-5cc07f5abbf40255">
+    <line x1="697.28" y1="429.00" x2="856.61" y2="429.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="856.614" cy="429" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="697.278" cy="429" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-5dbceaa241d1763c">
+    <line x1="696.22" y1="448.00" x2="848.10" y2="448.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="848.099" cy="448" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="696.216" cy="448" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-8d1436ca6eea005d">
+    <line x1="693.48" y1="467.00" x2="843.83" y2="467.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="843.830" cy="467" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="693.475" cy="467" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-a65374084fff2e02">
+    <line x1="681.92" y1="486.00" x2="815.21" y2="486.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="815.214" cy="486" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="681.923" cy="486" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-b504e81581e535a4">
+    <line x1="681.78" y1="505.00" x2="804.61" y2="505.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="804.608" cy="505" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="681.775" cy="505" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-3038f47fc760a344">
+    <line x1="681.67" y1="524.00" x2="727.84" y2="524.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="727.837" cy="524" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="681.669" cy="524" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-8ca556e0c4cb9f2c">
+    <line x1="681.06" y1="543.00" x2="804.05" y2="543.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="804.052" cy="543" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="681.057" cy="543" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-c5b5d05a220c0e4e">
+    <line x1="681.00" y1="562.00" x2="804.42" y2="562.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="804.418" cy="562" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="680.998" cy="562" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-4bd6df0b9032bb4f">
+    <line x1="680.56" y1="581.00" x2="794.45" y2="581.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="794.453" cy="581" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="680.557" cy="581" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <text x="773" y="617" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold">18 из 22</text>
+  <text x="993" y="119" fill="#132e46" font-family="Arial, sans-serif" font-size="23" text-anchor="middle" font-weight="bold">Granite</text>
+  <text x="902.1213410250126" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">−16</text>
+  <line x1="902.12" y1="157.00" x2="902.12" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="938.7786946487174" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">−4</text>
+  <line x1="938.78" y1="157.00" x2="938.78" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="974.1152574688957" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">−1</text>
+  <line x1="974.12" y1="157.00" x2="974.12" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="1012.3893473243587" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">0</text>
+  <line x1="1012.39" y1="157.00" x2="1012.39" y2="588.00" stroke="#132e46" stroke-width="2" />
+  <text x="1050.6634371798216" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">1</text>
+  <line x1="1050.66" y1="157.00" x2="1050.66" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <text x="1086.0" y="147" fill="#132e46" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">4</text>
+  <line x1="1086.00" y1="157.00" x2="1086.00" y2="588.00" stroke="#dce5ec" stroke-width="1.4" />
+  <line x1="895.00" y1="277.00" x2="1093.00" y2="277.00" stroke="#a4b5c5" stroke-width="1.4" />
+  <g id="point-54c3f2757979057a">
+    <line x1="1081.73" y1="170.00" x2="1034.48" y2="170.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="1034.476" cy="170" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="1081.727" cy="170" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-300fa8b374dc2ef3">
+    <line x1="1075.11" y1="189.00" x2="1011.42" y2="189.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="1011.422" cy="189" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="1075.108" cy="189" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-677054b63e229837">
+    <line x1="1065.65" y1="208.00" x2="1014.64" y2="208.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="1014.636" cy="208" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="1065.652" cy="208" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-a713806309a8ef27">
+    <line x1="1042.33" y1="227.00" x2="1044.92" y2="227.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="1044.921" cy="227" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="1042.335" cy="227" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-d8281bcc54681a86">
+    <line x1="1033.49" y1="246.00" x2="1045.29" y2="246.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="1045.285" cy="246" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="1033.491" cy="246" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-dfb18a2b54b5aa2d">
+    <line x1="1033.17" y1="265.00" x2="1045.37" y2="265.00" stroke="#b43b13" stroke-width="2" />
+    <circle cx="1045.371" cy="265" r="4.5" stroke="#b43b13" fill="white" stroke-width="2" />
+    <circle cx="1033.172" cy="265" r="5.1" stroke="#b43b13" fill="#b43b13" stroke-width="2" />
+  </g>
+  <g id="point-bd53373c6ebbd68a">
+    <line x1="1072.67" y1="296.00" x2="1024.12" y2="296.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="1024.116" cy="296" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="1072.669" cy="296" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-43a3cab5c12035d1">
+    <line x1="1066.08" y1="315.00" x2="1018.21" y2="315.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="1018.209" cy="315" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="1066.078" cy="315" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-f278e39ae5bf9aed">
+    <line x1="1061.80" y1="334.00" x2="997.72" y2="334.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="997.724" cy="334" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="1061.799" cy="334" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-83892be9413c1c92">
+    <line x1="1061.15" y1="353.00" x2="997.12" y2="353.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="997.122" cy="353" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="1061.148" cy="353" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-11145b2b8d1dcbb9">
+    <line x1="1052.12" y1="372.00" x2="1004.17" y2="372.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="1004.168" cy="372" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="1052.125" cy="372" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-fdffc46256cc2e6d">
+    <line x1="1043.81" y1="391.00" x2="1004.69" y2="391.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="1004.686" cy="391" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="1043.811" cy="391" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-813a217f98ca90a9">
+    <line x1="997.22" y1="410.00" x2="1038.70" y2="410.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="1038.697" cy="410" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="997.224" cy="410" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-170535bb5b601e0d">
+    <line x1="995.51" y1="429.00" x2="1039.18" y2="429.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="1039.178" cy="429" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="995.510" cy="429" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-237811d171493cdd">
+    <line x1="992.66" y1="448.00" x2="1035.22" y2="448.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="1035.222" cy="448" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="992.655" cy="448" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-950a0c3fd0e422b4">
+    <line x1="992.54" y1="467.00" x2="1037.65" y2="467.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="1037.651" cy="467" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="992.540" cy="467" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-505b278f1041a5e8">
+    <line x1="991.36" y1="486.00" x2="1038.99" y2="486.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="1038.989" cy="486" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="991.357" cy="486" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-8d3c47a725f92417">
+    <line x1="982.62" y1="505.00" x2="1037.19" y2="505.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="1037.191" cy="505" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="982.620" cy="505" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-8631e74a9848d5ea">
+    <line x1="937.74" y1="524.00" x2="934.07" y2="524.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="934.071" cy="524" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="937.738" cy="524" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-148ac56ca4ca24f1">
+    <line x1="930.72" y1="543.00" x2="933.97" y2="543.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="933.972" cy="543" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="930.717" cy="543" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-7f26691c30da6c01">
+    <line x1="929.45" y1="562.00" x2="934.58" y2="562.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="934.576" cy="562" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="929.447" cy="562" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <g id="point-92fa6a7d4ad43158">
+    <line x1="927.87" y1="581.00" x2="928.12" y2="581.00" stroke="#006f69" stroke-width="2" />
+    <circle cx="928.116" cy="581" r="4.5" stroke="#006f69" fill="white" stroke-width="2" />
+    <circle cx="927.872" cy="581" r="5.1" stroke="#006f69" fill="#006f69" stroke-width="2" />
+  </g>
+  <text x="993" y="617" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold">11 из 22</text>
+  <text x="560" y="649" fill="#132e46" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="normal">Под каждой панелью я указал число примеров, сменивших класс при пороге 0.</text>
+  <text x="560" y="683" fill="#132e46" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="normal">Каждая строка — один test checkpoint. Цвет показывает истинный класс. Шкала asinh растянута у нуля.</text>
+  <text x="560" y="729" fill="#132e46" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold">На OLMo я получил 0 положительных решений из 22 у полной LR и 18 в сечении.</text>
+</svg>

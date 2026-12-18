@@ -13,3 +13,5 @@
 !/fast_summary.json
 !/delta.jsonl
 !/delta_summary.json
+!/nonlinear.json
+!/boundary_eda.json

@@ -25,6 +25,13 @@ python -m detector.delta_eval
 
 В `delta_summary.json` для сравнения из отчёта откройте `lofo.macro.overall`. D1 соответствует `signed_d2`, D2 — `delta`, D1 + D2 — `signed_d2_delta`. Всем трём вариантам нужен Original.
 
+На CPU по опубликованным признакам можно воспроизвести [сравнение нелинейных детекторов](results/nonlinear.json) и [анализ границы решения со слайда 14](results/boundary_eda.json) с [графиком по пяти семействам](documents/figures/boundary_eda.svg). Варианты `clip3` и `without_rms_embed` служат для post-hoc диагностики на тех же данных. Независимый test для них не проводился.
+
+~~~bash
+python -m detector.nonlinear
+python -m documents.boundary_eda
+~~~
+
 Для проверки по одному checkpoint без Original нужны PyTorch и локальные веса Hugging Face в формате BF16 или FP16 safetensors.
 
 ~~~bash
