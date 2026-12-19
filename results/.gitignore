@@ -15,3 +15,6 @@
 !/delta_summary.json
 !/nonlinear.json
 !/boundary_eda.json
+!/weight_delta.jsonl
+!/weight_delta_summary.json
+!/depth.json

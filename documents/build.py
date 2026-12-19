@@ -2,16 +2,31 @@
 
 import hashlib
 import json
+import math
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 import typst
 
-from detector import delta_eval, det_eval
-from documents import detector_figures, paired
+from detector import delta_eval, depth, det_eval, weight_delta_eval
+from documents import detector_figures, extended_importance, legendre, paired
 from study.analysis import read, verify
 
 SOURCE = Path(__file__).resolve().parent
 ROOT = SOURCE.parent
+
+
+def agrees(actual, saved):
+    """Allow BLAS rounding in floating-point scores only."""
+    if type(actual) is not type(saved):
+        return False
+    if isinstance(actual, dict):
+        return actual.keys() == saved.keys() and all(agrees(v, saved[k]) for k, v in actual.items())
+    if isinstance(actual, list):
+        return len(actual) == len(saved) and all(agrees(a, b) for a, b in zip(actual, saved))
+    if isinstance(actual, float):
+        return math.isclose(actual, saved, abs_tol=1e-9, rel_tol=1e-10)
+    return actual == saved
 
 
 def main():
@@ -48,8 +63,27 @@ def main():
     macro = delta_eval.summarize(list(folds.values()))
     if macro != saved["macro"] or folds != saved["by_family"]:
         raise ValueError("Stale LOFO summary")
-    inputs = {"detector": json.dumps(macro["overall"], allow_nan=False)}
-    detector_figures.main()
+    weights = weight_delta_eval.evaluate(det_eval.read(weight_delta_eval.INPUT))
+    depth_report = depth.evaluate()
+    for path, current, keys in (
+        (weight_delta_eval.OUTPUT, weights, ("macro", "by_family", "columns", "nested")),
+        (depth.OUT, depth_report, ("names", "D2", "D1+D2")),
+    ):
+        published = json.loads(path.read_text(encoding="utf-8"))
+        if not all(agrees(current[key], published[key]) for key in keys):
+            raise ValueError(f"Stale detector results in {path.name}")
+    profiles = {
+        name: row["macro"]["overall"]
+        for name, row in depth_report["D2"]["variants"].items()
+    }
+    inputs = {"depth": json.dumps(profiles, allow_nan=False)}
+    families = detector_figures.families_chart(rows)
+    ET.indent(families)
+    (detector_figures.OUTPUT / "families.svg").write_bytes(
+        ET.tostring(families, encoding="utf-8", xml_declaration=True)
+    )
+    legendre.main()
+    extended_importance.OUTPUT.write_bytes(extended_importance.build())
     for name in ("report", "slides"):
         typst.compile(
             str(SOURCE / f"{name}.typ"),
