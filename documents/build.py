@@ -8,7 +8,7 @@ from xml.etree import ElementTree as ET
 
 import typst
 
-from detector import delta_eval, depth, det_eval, weight_delta_eval
+from detector import delta_eval, depth, det_eval
 from documents import detector_figures, extended_importance, legendre, paired
 from study.analysis import read, verify
 
@@ -63,15 +63,10 @@ def main():
     macro = delta_eval.summarize(list(folds.values()))
     if macro != saved["macro"] or folds != saved["by_family"]:
         raise ValueError("Stale LOFO summary")
-    weights = weight_delta_eval.evaluate(det_eval.read(weight_delta_eval.INPUT))
     depth_report = depth.evaluate()
-    for path, current, keys in (
-        (weight_delta_eval.OUTPUT, weights, ("macro", "by_family", "columns", "nested")),
-        (depth.OUT, depth_report, ("names", "D2", "D1+D2")),
-    ):
-        published = json.loads(path.read_text(encoding="utf-8"))
-        if not all(agrees(current[key], published[key]) for key in keys):
-            raise ValueError(f"Stale detector results in {path.name}")
+    published = json.loads(depth.OUT.read_text(encoding="utf-8"))
+    if not all(agrees(depth_report[k], published[k]) for k in ("names", "D2", "D1+D2")):
+        raise ValueError("Stale depth results")
     profiles = {
         name: row["macro"]["overall"]
         for name, row in depth_report["D2"]["variants"].items()

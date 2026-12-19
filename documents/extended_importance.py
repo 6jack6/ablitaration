@@ -1,4 +1,4 @@
-"""Top eight permutation drops for the fixed extended feature set."""
+"""Top eight permutation drops for D1 + D2 with shared depth thirds."""
 
 import json
 from pathlib import Path
@@ -6,35 +6,56 @@ from xml.etree import ElementTree as ET
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
 
-from detector import weight_delta_eval as w
+from detector import delta_eval, depth
+from detector import det_eval as ev
 from documents import detector_figures as fig
 
 OUTPUT = Path(__file__).with_name("figures") / "extended_importance.svg"
-BLOCK = "D1_append_all+D2"
+BLOCK = "k3"
 REPEATS = 500
 SEED = 42
 
 
-def fold_drops(train, test, record, columns, rng, repeats):
-    family = record["family"]
-    w.base.assert_disjoint("lofo:" + family, train, test)
-    if record["test_sha256s"] != [r["sha256"] for r in test]:
+def load_rows():
+    rows = fig.load_rows()
+    records = ev.read(delta_eval.INPUT)
+    prepared, _ = delta_eval.prepare(rows, records)
+    by_hash = {r["sha256"]: r for r in records}
+    result = []
+    for row in rows:
+        sha = row["sha256"]
+        item = prepared[sha]
+        profile = depth.blocks(by_hash[sha], item["delta"])[BLOCK]
+        result.append(item | {BLOCK: item["signed_d2"] | profile})
+    return result
+
+
+def fold_drops(train, test, report, family, rng, repeats):
+    ev.assert_disjoint("lofo:" + family, train, test)
+    if report["test_sha256"][family] != [r["sha256"] for r in test]:
         raise ValueError("held-out checkpoint mismatch")
-    if sorted(train[0][BLOCK]) != columns or len(columns) != 25:
-        raise ValueError("expected the recorded 25 columns")
-    params = record["selected"][BLOCK]["linear"]["params"]
-    x, z = w.scaled(train, test, BLOCK)
+    x, columns = ev.feature_matrix(train, BLOCK)
+    z, keys = ev.feature_matrix(test, BLOCK)
+    if keys != columns or columns != report["columns"][BLOCK] or len(columns) != 19:
+        raise ValueError("expected the recorded 19 columns")
+    scaler = StandardScaler().fit(x)
+    z = scaler.transform(z)
     model = LogisticRegression(
-        **params, class_weight="balanced", max_iter=2000, solver="lbfgs", random_state=0
+        alpha=1.0,
+        class_weight="balanced",
+        max_iter=2000,
+        solver="lbfgs",
+        random_state=0,
     )
-    model.fit(x, w.nl.labels(train))
-    y = w.nl.labels(test)
+    model.fit(scaler.transform(x), [ev.LABEL[r["variant"]] for r in train])
+    y = np.array([ev.LABEL[r["variant"]] for r in test])
     scores = model.decision_function(z)
     np.testing.assert_allclose(
-        scores, record["scores"][BLOCK]["linear"], atol=1e-12, rtol=0
+        scores, report["variants"][BLOCK]["scores"][family], atol=1e-9, rtol=1e-10
     )
-    baseline = w.nl.auc(y, scores)
+    baseline = float(fig.auc(y, scores[None, :])[0])
 
     # Use the same 500 permutations across columns within this test family.
     orders = np.stack([rng.permutation(len(test)) for _ in range(repeats)])
@@ -49,17 +70,16 @@ def fold_drops(train, test, record, columns, rng, repeats):
 
 
 def importance(report, rows, repeats=REPEATS):
-    records = {f["family"]: f for f in report["folds"]}
     columns = report["columns"][BLOCK]
     rng = np.random.default_rng(SEED)
     areas, drops = [], []
-    for name, train, test in w.base.folds(rows):
+    for name, train, test in ev.folds(rows):
         if name.startswith("lofo:"):
-            record = records[name.split(":")[1]]
-            area, values = fold_drops(train, test, record, columns, rng, repeats)
+            family = name.split(":")[1]
+            area, values = fold_drops(train, test, report, family, rng, repeats)
             areas.append(area)
             drops.append(values)
-    expected = report["macro"][BLOCK]["linear"]["overall"]["roc_auc"]
+    expected = report["variants"][BLOCK]["macro"]["overall"]["roc_auc"]
     np.testing.assert_allclose(np.mean(areas), expected, atol=1e-12, rtol=0)
     return float(np.mean(areas)), dict(zip(columns, np.asarray(drops).T, strict=True))
 
@@ -69,15 +89,15 @@ def top_eight(drops):
 
 
 def feature_name(key):
-    if key.startswith("weight_delta_"):
-        _, name = fig.FEATURES[key.replace("weight_delta_", "d1_")]
-        return "ΔW", name.removeprefix("Δ ")
+    if key.startswith("e1_"):
+        part = ("первой", "средней", "последней")[int(key[-1])]
+        return "D2", f"Среднее E₁ в {part} трети"
     return fig.FEATURES[key]
 
 
 def chart(baseline, drops):
     root = fig.canvas(600)
-    colors = {"D1": fig.TEAL, "D2": fig.ORANGE, "ΔW": "#62449b"}
+    colors = {"D1": fig.TEAL, "D2": fig.ORANGE}
     top = top_eight(drops)
     low = min(-1, int(np.floor(min(v.min() for _, v in top) / 0.05)))
     high = max(1, int(np.ceil(max(v.max() for _, v in top) / 0.05)))
@@ -85,7 +105,7 @@ def chart(baseline, drops):
     def px(value):
         return 474 + (value / 0.05 - low) * 513 / (high - low)
 
-    fig.label(root, 18, 35, "Топ-8 из 25 признаков", 26, "start", bold=True)
+    fig.label(root, 18, 35, "Топ-8 из 19 признаков", 26, "start", bold=True)
     fig.label(root, 730, 35, "Падение ROC-AUC", 25, bold=True)
     fig.label(root, 1100, 35, "Среднее", 22, "end", bold=True)
     fig.label(
@@ -148,7 +168,7 @@ def chart(baseline, drops):
         root,
         560,
         553,
-        "ΔW — признаки разности весов. Δ в D1 — разность значений признака.",
+        "Δ в D1 — разность значений признака. В D2 границы третей для E₁ и энергии совпадают.",
         20,
     )
     fig.label(
@@ -162,8 +182,8 @@ def chart(baseline, drops):
 
 
 def build():
-    report = json.loads(w.OUTPUT.read_text(encoding="utf-8"))
-    rows, _ = w.prepare(w.nl.dataset(), w.base.read(w.INPUT))
+    report = json.loads(depth.OUT.read_text(encoding="utf-8"))["D1+D2"]
+    rows = load_rows()
     root = chart(*importance(report, rows))
     ET.indent(root)
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)

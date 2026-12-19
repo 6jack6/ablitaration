@@ -140,25 +140,30 @@
 #v(1fr)
 #text(size:19pt)[Эти десять признаков D1 я подал на вход Logistic Regression (LR).]
 #pagebreak()
-#title[D2 · сколько энергии несёт одно направление?]
-#text(size:20pt)[По методу Hurtado я оценил долю энергии правки в первой сингулярной компоненте. $W$ — исходные веса, $W'$ — изменённые.]
-#text(size:24pt)[$ Delta W = W' - W, quad E_1(Delta W) = frac(sigma_1^2, sum_i sigma_i^2) = frac(sigma_1^2, norm(Delta W)_F^2). $]
-#text(size:19pt)[$sigma_i$ — сингулярные значения разности весов, от большего к меньшему. \ При $sigma_1=3$ и $sigma_2=1$ я получил #box[*9/(9 + 1) = 0,9*]. При ранге 1 есть только одно ненулевое значение, поэтому E₁ равен 1. Для нулевой правки я задал E₁ равным 0.]
-#block(above:16pt,below:7pt,lead[Семь признаков D2])
-#text(size:18pt)[Я усреднил E₁ по `o_proj` и `down_proj` в средней части сети. Добавил spectral entropy, сходство направлений внутри блока и между соседними блоками и доли энергии в каждой из трёх частей сети.]
+#title[Baseline по Hurtado · энергия одного направления]
+#text(size:19pt)[Я воспроизвёл весовой сигнал Hurtado без измерения активаций. E₁ показывает, какая доля энергии правки приходится на первую сингулярную компоненту.]
+#text(size:23pt)[$ Delta W = W' - W, quad E_1(Delta W) = frac(sigma_1^2, sum_i sigma_i^2) = frac(sigma_1^2, norm(Delta W)_F^2). $]
+#text(size:18pt)[$sigma_i$ — сингулярные значения разности весов. При $sigma_1=3$ и $sigma_2=1$ я получил #box[*9/(9 + 1) = 0,9*]. Для ранга 1 доля равна 1. Неизменённым матрицам я задал 0.
+
+*Оценка модели.* Я усреднил E₁ по `o_proj` и `down_proj` всех слоёв от $floor(0.33 L)$ до $floor(0.67 L)$ включительно. Слои считаю с нуля, $L$ — их число.
+
+*Моя проверка.* На четырёх семействах train я максимизировал balanced accuracy (BA). Из равноценных порогов взял наибольший. На пятом отмечал модели со средним E₁ не ниже порога.]
 #v(1fr)
 #paper("2607.01854","G. Hurtado · Has This Checkpoint Been Abliterated?")
 #pagebreak()
-#title[Детектор с лучшим ROC-AUC · 25 признаков]
-#grid(columns:(1fr, 315pt),gutter:16pt,
+#title[Как я учёл распределение правки по слоям]
+#text(size:18pt)[*Моё расширение D2.* К среднему E₁ я добавил spectral entropy, сходство направлений внутри слоя и между соседними слоями и три доли энергии правки по третям сети. Всего семь признаков.]
+#grid(columns:(1fr, 317pt),gutter:16pt,
   align(horizon,image("figures/extended_importance.svg",width:100%)),
-  text(size:18pt)[*10* признаков D1 и *7* признаков D2 я дополнил *8* характеристиками самой разности весов $Delta W$. Это те же характеристики, по которым я сравнивал модели в D1.
+  text(size:18pt)[*Единые трети.* Для каждой трети я взял среднее E₁ и долю энергии по одним и тем же слоям.
 
-  #text(size:21pt,weight:"bold",fill:teal)[ROC-AUC 0,915 \ Balanced accuracy 0,742]
+  Получил 9 признаков D2 с тремя средними E₁ и добавил 10 из D1.
 
-  При пороге 0 я нашёл 19 из 30 правок. Все 12 ложных срабатываний пришлись на другие ортогонализации.])
+  #text(size:20pt,weight:"bold",fill:teal)[19 признаков · ROC-AUC 0,898]
+
+  Все 10 ложных срабатываний пришлись на другие ортогонализации.])
 #v(1fr)
-#text(size:18pt)[Я обучал LR на четырёх семействах и проверял на пятом (leave-one-family-out). Метрики усреднил по пяти тестовым семействам. Результат исследовательский.]
+#text(size:17pt)[Среди 90 ортогонализаций на тех же предсказаниях я получил ROC-AUC 0,867 и BA 0,733.]
 #pagebreak()
 #title[Полиномы Лежандра · где меняются веса?]
 #text(size:18pt)[В отдельной модели D2 полином $P_k$ задаёт вес слоя. Для $k = 0, …, 4$ я взял по два признака.]
@@ -192,39 +197,15 @@
 #text(size:18pt,fill:teal)[D2 до P4 · ROC-AUC 0,894 и balanced accuracy 0,804 в среднем по пяти семействам LOFO.]
 #pagebreak()
 #title[Детектор · результаты на пяти семействах]
-#{
-  let w = json("../results/weight_delta_summary.json")
-  let depth = json("../results/depth.json")
-  let row(label, data, highlight: "") = {
-    let metric(key) = {
-      let value = fixed(data.at(key), 3)
-      if key == highlight { text(weight:"bold", fill:teal, value) } else { value }
-    }
-    (label, metric("roc_auc"), metric("balanced_accuracy"), str(data.tp), str(data.fp))
-  }
-  let full = w.macro.at("D1_append_all+D2")
-  let profile(key, model: "D2") = depth.at(model).variants.at(key).macro.overall
-  let cells = ("Признаки и регуляризация LR", "ROC-AUC", "BA", "TP из 30", "FP из 80")
-  cells += row("D1", w.macro.D1.fixed_lr.overall)
-  cells += row("D1 · подбор α", w.macro.D1.linear.overall)
-  cells += row("D2", profile("baseline"))
-  cells += row("D1 + D2", w.macro.at("D1+D2").fixed_lr.overall)
-  cells += row([25 признаков · D1 + D2 + 8 характеристик $Delta W$], full.fixed_lr.overall)
-  cells += row([25 признаков · подбор α], full.linear.overall, highlight:"roc_auc")
-  cells += row("Nested LOFO · 13 наборов, 3 значения α", w.nested.macro.overall)
-  cells += (table.cell(colspan:5, fill:ink, text(fill:white, weight:"bold")[Отдельный эксперимент · профиль глубины D2]),)
-  cells += row("D2 · E₁ также на краях", profile("edges"))
-  cells += row("D2 · E₁ и энергия по единым третям", profile("k3"))
-  cells += row("D1 + D2 · E₁ и энергия по единым третям", profile("k3", model:"D1+D2"))
-  cells += row("D2 · полиномы Лежандра P₀–P₄", profile("leg4"), highlight:"balanced_accuracy")
-  gridtable((3.6fr,1.05fr,.85fr,1fr,1fr), cells, size:18pt, pad:6pt)
-}
+#import "bracket.typ": detector-table
+#detector-table(size:20pt,pad:8pt)
+#text(size:18pt)[В leave-one-family-out (LOFO) я обучал детектор на четырёх семействах и проверял на пятом. Я усреднил ROC-AUC и BA по семействам, а TP и FP суммировал. Порог для LR равен 0, для E₁ я определял его на train.]
 #v(1fr)
-#text(size:17pt)[Я усреднил ROC-AUC и balanced accuracy по пяти семействам LOFO, а TP и FP суммировал при пороге 0. Подбор проводил внутри train. В строках без подбора α = 1.]
+#text(size:18pt)[Я также проверил восемь характеристик самой разности весов. Их добавление мало помогло.]
 #pagebreak()
 #set page(header: section-header(4))
 #title[Что я выяснил]
 #let finding(label,body) = block(above:15pt,below:10pt,inset:(y:5pt),grid(columns:(200pt,1fr),gutter:16pt,lead(label),text(size:21pt,body)))
 #finding[Full V2][На обеих моделях я получил меньше отказов при небольших изменениях основных метрик качества. Снижение RR подтвердилось на новых запросах из того же источника.]
 #finding[Selective][С увеличением охвата RR приблизился к Full V2, но остался выше. Убедительного выигрыша в качестве я не обнаружил.]
-#finding[Детектор][Я объединил характеристики исходной и изменённой модели с признаками самой правки. Детектор хорошо ранжировал варианты внутри семейств, но при общем пороге всё ещё путал ортогонализации по разным направлениям. Для независимой проверки нужно новое семейство.]
+#finding[Детектор][Лучшее ранжирование я получил с D1 и D2 по единым третям. При пороге 0 наибольшую BA дал D2 с полиномами Лежандра. Детектор всё ещё путает правки по разным направлениям. Для проверки переноса нужно новое семейство.]

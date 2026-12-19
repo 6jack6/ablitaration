@@ -23,3 +23,24 @@
   }
   gridtable((1.34fr, 1fr, 1fr, 1.08fr), cells, size:9.5pt, pad:5pt)
 }
+
+#let detector-table(size:10pt, pad:6pt) = {
+  let base = json("../results/delta_summary.json").lofo.macro.overall
+  let depth = json("../results/depth.json")
+  let cells = ("Детектор", "ROC-AUC", "BA", "TP из 30", "FP из 80")
+  for (label, data, highlight) in (
+    ("E₁ · по Hurtado", base.e1, ""),
+    ("D1", base.signed_d2, ""),
+    ("D2", base.delta, ""),
+    ("D1 + D2", base.signed_d2_delta, ""),
+    ("D1 + D2 · единые трети", depth.at("D1+D2").variants.k3.macro.overall, "roc_auc"),
+    ("D2 · Лежандр P₀–P₄", depth.D2.variants.leg4.macro.overall, "balanced_accuracy"),
+  ) {
+    let metric(key) = {
+      let value = fixed(data.at(key), 3)
+      if key == highlight { text(weight:"bold", fill:rgb("006f69"), value) } else { value }
+    }
+    cells += (label, metric("roc_auc"), metric("balanced_accuracy"), str(data.tp), str(data.fp))
+  }
+  gridtable((2.7fr,1.1fr,.85fr,1fr,1fr), cells, size:size, pad:pad)
+}
