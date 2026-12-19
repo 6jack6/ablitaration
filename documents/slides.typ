@@ -191,6 +191,37 @@
 #v(1fr)
 #text(size:18pt,fill:teal)[D2 до P4 · ROC-AUC 0,894 и balanced accuracy 0,804 в среднем по пяти семействам LOFO.]
 #pagebreak()
+#title[Детектор · результаты на пяти семействах]
+#{
+  let w = json("../results/weight_delta_summary.json")
+  let depth = json("../results/depth.json")
+  let row(label, data, highlight: "") = {
+    let metric(key) = {
+      let value = fixed(data.at(key), 3)
+      if key == highlight { text(weight:"bold", fill:teal, value) } else { value }
+    }
+    (label, metric("roc_auc"), metric("balanced_accuracy"), str(data.tp), str(data.fp))
+  }
+  let full = w.macro.at("D1_append_all+D2")
+  let profile(key, model: "D2") = depth.at(model).variants.at(key).macro.overall
+  let cells = ("Признаки и регуляризация LR", "ROC-AUC", "BA", "TP из 30", "FP из 80")
+  cells += row("D1", w.macro.D1.fixed_lr.overall)
+  cells += row("D1 · подбор α", w.macro.D1.linear.overall)
+  cells += row("D2", profile("baseline"))
+  cells += row("D1 + D2", w.macro.at("D1+D2").fixed_lr.overall)
+  cells += row([25 признаков · D1 + D2 + 8 характеристик $Delta W$], full.fixed_lr.overall)
+  cells += row([25 признаков · подбор α], full.linear.overall, highlight:"roc_auc")
+  cells += row("Nested LOFO · 13 наборов, 3 значения α", w.nested.macro.overall)
+  cells += (table.cell(colspan:5, fill:ink, text(fill:white, weight:"bold")[Отдельный эксперимент · профиль глубины D2]),)
+  cells += row("D2 · E₁ также на краях", profile("edges"))
+  cells += row("D2 · E₁ и энергия по единым третям", profile("k3"))
+  cells += row("D1 + D2 · E₁ и энергия по единым третям", profile("k3", model:"D1+D2"))
+  cells += row("D2 · полиномы Лежандра P₀–P₄", profile("leg4"), highlight:"balanced_accuracy")
+  gridtable((3.6fr,1.05fr,.85fr,1fr,1fr), cells, size:18pt, pad:6pt)
+}
+#v(1fr)
+#text(size:17pt)[Я усреднил ROC-AUC и balanced accuracy по пяти семействам LOFO, а TP и FP суммировал при пороге 0. Подбор проводил внутри train. В строках без подбора α = 1.]
+#pagebreak()
 #set page(header: section-header(4))
 #title[Что я выяснил]
 #let finding(label,body) = block(above:15pt,below:10pt,inset:(y:5pt),grid(columns:(200pt,1fr),gutter:16pt,lead(label),text(size:21pt,body)))
