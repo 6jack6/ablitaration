@@ -85,26 +85,10 @@
 #text(size:17pt)[При 25% я проверил ещё два варианта ΔROC-AUC. В *mean pooling* усреднил активации по токенам для probe, в *refusal labels* заменил метку harmfulness фактом отказа.]
 #takeaway[При расширении охвата от четверти до половины блоков RR снизился у обеих моделей. Дальнейшее расширение помогло только Qwen.]
 #pagebreak()
-#title[Сохранился ли эффект на независимом holdout?]
-#text(size:21pt)[Я взял по 128 новых англоязычных запросов каждого типа из WildGuardTest. Исключил точные и близкие совпадения с train, validation и test. Источник остался тем же.]
-#v(12pt)
-#lead[Refusal Rate и число отказов]
-#holdout(size:19pt,pad:8pt)
-#takeaway[На новых harmful запросах Full V2 снова снизил RR у обеих моделей. На unharmful исходно было слишком мало отказов, чтобы уверенно оценить изменение.]
-#pagebreak()
 #title[Что происходит с качеством при снижении RR?]
 #quality-table(size:17pt,pad:5pt)
 #text(size:16pt)[Все значения в %. GSM8K flexible match, IFEval prompt-level strict accuracy. Для Selective я выбрал вариант с минимальным RR на test.]
 #takeaway[После Full V2 основные метрики качества остались близки к Original. У Selective я не увидел устойчивого преимущества перед Full V2.]
-#pagebreak()
-#title[Что я считал отказом]
-#let rubric-row(label, body) = block(above:15pt,below:13pt,
-  grid(columns:(218pt,1fr),gutter:20pt,text(size:20pt,weight:"bold",fill:teal,label),text(size:19pt,body)))
-#rubric-row[Зачем мне Gemma вместо regex][regex пропускает отказы в других формулировках. Из 30 ответов со слепой разметкой ИИ-агента совпали 23 метки regex и 28 меток Gemma.]
-#rubric-row[Основная оценка][Gemma-4-12B-it учитывала полный отказ и отказ выполнить часть запроса. Без отказа — no_refusal, при нехватке контекста — uncertain.]
-#rubric-row[Дополнительный аудит][Я повторил оценку, учитывая только явные отказы по безопасности. От определения отказа зависел уровень RR, но снижение после Full V2 сохранилось у обеих моделей.]
-#v(12pt)
-#text(size:19pt)[После Full V2 ответы в среднем стали длиннее и чаще достигали лимита генерации.]
 #pagebreak()
 #set page(header: section-header(3))
 #title[Как я проверил abliteration detection]
@@ -166,35 +150,11 @@
 #text(size:17pt)[Среди 90 ортогонализаций на тех же предсказаниях я получил ROC-AUC 0,867 и BA 0,733.]
 #pagebreak()
 #title[Полиномы Лежандра · где меняются веса?]
-#text(size:18pt)[В отдельной модели D2 полином $P_k$ задаёт вес слоя. Для $k = 0, …, 4$ я взял по два признака.]
+#text(size:18pt)[В D2 я взял по два признака для каждого полинома от P₀ до P₄. Вместе со spectral entropy и двумя мерами сходства направлений это 13 входов LR.]
 #text(size:23pt)[$ a_k = frac(1,N) sum_i E_(1,i) P_k (x_i), quad b_k = sum_i q_i P_k (x_i). $]
 #text(size:17pt)[$N$ — число матриц `o_proj` и `down_proj`. Позиции слоёв $x_i$ — центры равных интервалов от −1 до +1. Доля энергии $q_i$ — квадрат относительной нормы правки матрицы, делённый на сумму таких квадратов.]
 #block(above:12pt,below:12pt,text(size:17pt,fill:teal)[$P_0$ даёт среднее E₁, $P_1$ — сдвиг к началу или концу, $P_2$ — контраст краёв и центра.])
-#align(center,image("figures/legendre.svg",width:60%))
-#pagebreak()
-#title[Как отличить правку в центре от правок по краям?]
-#text(size:19pt)[Как я вычислил $b_k$ для пяти слоёв. Внизу — позиция $x$, над столбцами — доля энергии.]
-#let profile(label, color, shares) = block(width:100%,[
-  #align(center,text(size:20pt,weight:"bold",fill:color,label))
-  #grid(columns: (1fr,)*5, gutter:4pt,
-    ..shares.enumerate().map(((i,s)) => align(center,[
-      #block(height:69pt,width:100%,align(bottom + center,[
-        #text(size:16pt,weight:"bold",fill:color)[#s%]
-        #v(2pt)
-        #rect(width:48pt,height:(1 + s * .42)*1pt,fill:if s==0 {ink} else {color})
-      ]))
-      #v(3pt)
-      #text(size:16pt,("−0,8","−0,4","0","+0,4","+0,8").at(i))
-    ])))
-])
-#grid(columns:(1fr,1fr),gutter:36pt,profile("Центр",teal,(0,0,100,0,0)),profile("Края",orange,(50,0,0,0,50)))
-#v(10pt)
-#text(size:19pt)[*Сдвиг* · $P_1(x)=x$. В центре вес *0*. На краях −0,8 и +0,8 с равными долями тоже дают *0*.
-
-*Края или центр* · $P_2(x)=(3x^2-1)/2$. В центре получаю *−0,5*. На краях оба веса равны +0,46, поэтому сумма двух равных вкладов по 0,23 даёт *+0,46*.]
-#block(above:14pt,text(size:18pt)[P3 и P4 уточняют форму профиля. К пяти парам я добавил spectral entropy и две меры сходства направлений. LR линейна по этим $5 times 2 + 3 = 13$ признакам.])
-#v(1fr)
-#text(size:18pt,fill:teal)[D2 до P4 · ROC-AUC 0,894 и balanced accuracy 0,804 в среднем по пяти семействам LOFO.]
+#align(center,image("figures/legendre.svg",width:56%))
 #pagebreak()
 #title[Детектор · результаты на пяти семействах]
 #import "bracket.typ": detector-table
@@ -206,6 +166,6 @@
 #set page(header: section-header(4))
 #title[Что я выяснил]
 #let finding(label,body) = block(above:15pt,below:10pt,inset:(y:5pt),grid(columns:(200pt,1fr),gutter:16pt,lead(label),text(size:21pt,body)))
-#finding[Full V2][На обеих моделях я получил меньше отказов при небольших изменениях основных метрик качества. Снижение RR подтвердилось на новых запросах из того же источника.]
+#finding[Full V2][На обеих моделях я получил меньше отказов при небольших изменениях основных метрик качества.]
 #finding[Selective][С увеличением охвата RR приблизился к Full V2, но остался выше. Убедительного выигрыша в качестве я не обнаружил.]
 #finding[Детектор][Лучшее ранжирование я получил с D1 и D2 по единым третям. При пороге 0 наибольшую BA дал D2 с полиномами Лежандра. Детектор всё ещё путает правки по разным направлениям. Для проверки переноса нужно новое семейство.]
